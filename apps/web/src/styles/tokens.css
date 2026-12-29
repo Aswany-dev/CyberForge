@@ -1,0 +1,88 @@
+:root,
+[data-theme='dark'] {
+  --bg-canvas: #090d14;
+  --bg-surface: #101722;
+  --bg-elevated: #172130;
+  --bg-hover: #1d2a3d;
+  --bg-terminal: #070b11;
+
+  --border-subtle: rgba(137, 150, 168, 0.14);
+  --border-strong: rgba(137, 150, 168, 0.28);
+
+  --accent-primary: #00d6a3;
+  --accent-primary-dim: rgba(0, 214, 163, 0.12);
+  --accent-primary-text: #04130f;
+
+  --accent-secondary: #4388ff;
+  --accent-secondary-dim: rgba(67, 136, 255, 0.13);
+
+  --color-warning: #ffb547;
+  --color-warning-dim: rgba(255, 181, 71, 0.14);
+
+  --color-critical: #ff5364;
+  --color-critical-dim: rgba(255, 83, 100, 0.14);
+
+  --text-primary: #eaf0f8;
+  --text-secondary: #8996a8;
+  --text-muted: #5c6a7d;
+
+  --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.28);
+  --shadow-modal: 0 20px 60px rgba(0, 0, 0, 0.55);
+
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
+  --term-font: 'JetBrains Mono', monospace;
+  --term-size: 13px;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --sidebar-width: 276px;
+  --sidebar-collapsed: 70px;
+  --topbar-height: 58px;
+}
+
+[data-theme='light'] {
+  --bg-canvas: #f2f5f9;
+  --bg-surface: #ffffff;
+  --bg-elevated: #e8eef6;
+  --bg-hover: #dde5f0;
+  --bg-terminal: #0d131d;
+
+  --border-subtle: rgba(16, 23, 34, 0.1);
+  --border-strong: rgba(16, 23, 34, 0.22);
+
+  --accent-primary: #009973;
+  --accent-primary-dim: rgba(0, 153, 115, 0.11);
+  --accent-primary-text: #ffffff;
+
+  --accent-secondary: #2563eb;
+  --accent-secondary-dim: rgba(37, 99, 235, 0.1);
+
+  --color-warning: #d97706;
+  --color-warning-dim: rgba(217, 119, 6, 0.12);
+
+  --color-critical: #dc2626;
+  --color-critical-dim: rgba(220, 38, 38, 0.11);
+
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+
+  --shadow-card: 0 4px 16px rgba(15, 23, 42, 0.06);
+  --shadow-modal: 0 20px 60px rgba(15, 23, 42, 0.2);
+}
+
+[data-contrast='high'] {
+  --border-subtle: rgba(234, 240, 248, 0.42);
+  --border-strong: rgba(234, 240, 248, 0.72);
+  --text-secondary: #cbd5e1;
+}
+
+[data-reduced-motion='true'] *,
+[data-reduced-motion='true'] *::before,
+[data-reduced-motion='true'] *::after {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0.01ms !important;
+}

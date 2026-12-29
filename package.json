@@ -1,0 +1,30 @@
+{
+  "name": "cyberforge",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CyberForge — Professional Cybersecurity Academy, Kali Linux Simulator & Interactive Virtual Cyber Range",
+  "license": "MIT",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run build --workspace=@cyberforge/sim-core && npm run dev --workspace=@cyberforge/server & npm run dev --workspace=@cyberforge/web",
+    "dev:server": "npm run dev --workspace=@cyberforge/server",
+    "dev:web": "npm run dev --workspace=@cyberforge/web",
+    "build": "npm run build --workspace=@cyberforge/sim-core && npm run build --workspace=@cyberforge/server && npm run build --workspace=@cyberforge/web",
+    "start": "node apps/server/dist/index.js",
+    "test": "vitest run",
+    "test:sim": "npm test --workspace=@cyberforge/sim-core",
+    "test:server": "npm test --workspace=@cyberforge/server",
+    "typecheck": "npm run typecheck --workspace=@cyberforge/sim-core && npm run typecheck --workspace=@cyberforge/server && npm run typecheck --workspace=@cyberforge/web",
+    "lint": "npm run typecheck"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3",
+    "vitest": "^3.1.0"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}
