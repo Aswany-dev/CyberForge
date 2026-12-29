@@ -1,0 +1,1109 @@
+[
+  {
+    "name": "pwd",
+    "category": "Linux Utilities",
+    "description": "Print the current working directory.",
+    "syntax": "pwd",
+    "flags": [],
+    "examples": [
+      {
+        "cmd": "pwd",
+        "explanation": "Shows your absolute path in the virtual filesystem."
+      }
+    ],
+    "expectedOutput": "/home/kali",
+    "commonMistakes": [
+      "Adding unnecessary path arguments."
+    ],
+    "securityRelevance": "Helps track where you are when auditing configs or writing forensic notes.",
+    "manPage": "PWD(1)              CyberForge Simulated Manual              PWD(1)\n\nNAME\n    pwd - Print the current working directory.\n\nSYNOPSIS\n    pwd\n\nOPTIONS\n    No additional flags required.\n\nEXAMPLES\n    $ pwd\n      Shows your absolute path in the virtual filesystem.\n\nSECURITY RELEVANCE\n    Helps track where you are when auditing configs or writing forensic notes.\n\nISOLATION NOTE\n    Operates strictly inside the CyberForge synthetic simulation engine."
+  },
+  {
+    "name": "ls",
+    "category": "Linux Utilities",
+    "description": "List directory contents and file permissions.",
+    "syntax": "ls [-la] [path]",
+    "flags": [
+      {
+        "flag": "-l",
+        "description": "Long listing showing permissions, owner, size, and timestamp."
+      },
+      {
+        "flag": "-a",
+        "description": "Show hidden dotfiles starting with \".\"."
+      }
+    ],
+    "examples": [
+      {
+        "cmd": "ls -la ~/labs",
+        "explanation": "Inspects lab files including hidden evidence."
+      }
+    ],
+    "expectedOutput": "-rw-r--r-- 1 kali kali 412 Dec 28 README.txt",
+    "commonMistakes": [
+      "Forgetting -a when hunting for hidden configuration or staging files."
+    ],
+    "securityRelevance": "Reveals world-writable permissions, hidden staging archives, and modified timestamps.",
+    "manPage": "LS(1)              CyberForge Simulated Manual              LS(1)\n\nNAME\n    ls - List directory contents and file permissions.\n\nSYNOPSIS\n    ls [-la] [path]\n\nOPTIONS\n    -l             Long listing showing permissions, owner, size, and timestamp.\n    -a             Show hidden dotfiles starting with \".\".\n\nEXAMPLES\n    $ ls -la ~/labs\n      Inspects lab files including hidden evidence.\n\nSECURITY RELEVANCE\n    Reveals world-writable permissions, hidden staging archives, and modified timestamps.\n\nISOLATION NOTE\n    Operates strictly inside the CyberForge synthetic simulation engine."
+  },
+  {
+    "name": "cd",
+    "category": "Linux Utilities",
+    "description": "Change the active working directory.",
+    "syntax": "cd [directory]",
+    "flags": [],
+    "examples": [
+      {
+        "cmd": "cd /var/log",
+        "explanation": "Moves into the simulated system log folder."
+      }
+    ],
+    "expectedOutput": "(prompt path updates)",
+    "commonMistakes": [
+      "Using spaces without quotes or misspelling relative paths."
+    ],
+    "securityRelevance": "Fast navigation across /etc, /var/log, and /tmp during triage.",
+    "manPage": "CD(1)              CyberForge Simulated Manual              CD(1)\n\nNAME\n    cd - Change the active working directory.\n\nSYNOPSIS\n    cd [directory]\n\nOPTIONS\n    No additional flags required.\n\nEXAMPLES\n    $ cd /var/log\n      Moves into the simulated system log folder.\n\nSECURITY RELEVANCE\n    Fast navigation across /etc, /var/log, and /tmp during triage.\n\nISOLATION NOTE\n    Operates strictly inside the CyberForge synthetic simulation engine."
+  },
+  {
+    "name": "mkdir",
+    "category": "Linux Utilities",
+    "description": "Create a new directory in the virtual filesystem.",
+    "syntax": "mkdir <dir>",
+    "flags": [],
+    "examples": [
+      {
+        "cmd": "mkdir ~/reports/audit",
+        "explanation": "Creates a folder for storing assessment reports."
+      }
+    ],
+    "expectedOutput": "(empty on success)",
+    "commonMistakes": [
+      "Trying to create a directory inside a non-existent parent path."
+    ],
+    "securityRelevance": "Organizes captured logs and forensic evidence cleanly.",
+    "manPage": "MKDIR(1)              CyberForge Simulated Manual              MKDIR(1)\n\nNAME\n    mkdir - Create a new directory in the virtual filesystem.\n\nSYNOPSIS\n    mkdir <dir>\n\nOPTIONS\n    No additional flags required.\n\nEXAMPLES\n    $ mkdir ~/reports/audit\n      Creates a folder for storing assessment reports.\n\nSECURITY RELEVANCE\n    Organizes captured logs and forensic evidence cleanly.\n\nISOLATION NOTE\n    Operates strictly inside the CyberForge synthetic simulation engine."
+  },
+  {
+    "name": "touch",
+    "category": "Linux Utilities",
+    "description": "Create an empty file or update its modification timestamp.",
+    "syntax": "touch <file>",
+    "flags": [],
+    "examples": [
+      {
+        "cmd": "touch ~/notes/findings.txt",
+        "explanation": "Creates a blank notes file."
+      }
+    ],
+    "expectedOutput": "(empty on success)",
+    "commonMistakes": [
+      "Forgetting to quote filenames with spaces."
+    ],
+    "securityRelevance": "In forensics, unexpected timestamp updates (timestomping) stand out in MACB metadata.",
+    "manPage": "TOUCH(1)              CyberForge Simulated Manual              TOUCH(1)\n\nNAME\n    touch - Create an empty file or update its modification timestamp.\n\nSYNOPSIS\n    touch <file>\n\nOPTIONS\n    No additional flags required.\n\nEXAMPLES\n    $ touch ~/notes/findings.txt\n      Creates a blank notes file.\n\nSECURITY RELEVANCE\n    In forensics, unexpected timestamp updates (timestomping) stand out in MACB metadata.\n\nISOLATION NOTE\n    Operates strictly inside the CyberForge synthetic simulation engine."
+  },
+  {
+    "name": "cat",
+    "category": "Linux Utilities",
+    "description": "Display the contents of one or more virtual files.",
+    "syntax": "cat <file>",
+    "flags": [],
+    "examples": [
+      {
+        "cmd": "cat ~/labs/nexbank_scope.txt",
+        "explanation": "Reads the NexBank scope brief."
+      }
+    ],
+    "expectedOutput": "NexBank Security Assessment Brief...",
+    "commonMistakes": [
+      "Passing a directory instead of a file path."
+    ],
+    "securityRelevance": "Inspects configuration files, logs, hashes, and scope notes.",
+    "manPage": "CAT(1)              CyberForge Simulated Manual              CAT(1)\n\nNAME\n    cat - Display the contents of one or more virtual files.\n\nSYNOPSIS\n    cat <file>\n\nOPTIONS\n    No additional flags required.\n\nEXAMPLES\n    $ cat ~/labs/nexbank_scope.txt\n      Reads the NexBank scope brief.\n\nSECURITY RELEVANCE\n    Inspects configuration files, logs, hashes, and scope notes.\n\nISOLATION NOTE\n    Operates strictly inside the CyberForge synthetic simulation engine."
+  },
+  {
+    "name": "less",
+    "category": "Linux Utilities",
+    "description": "Display file contents in readable paged format.",
+    "syntax": "less <file>",
+    "flags": [],
+    "examples": [
+      {
+        "cmd": "less /var/log/auth.log",
+        "explanation": "Reads authentication logs safely."
+      }
+    ],
+    "expectedOutput": "(file text output)",
+    "commonMistakes": [
+      "Expecting interactive keystrokes in single-line command mode."
+    ],
+    "securityRelevance": "Used routinely to inspect large log exports without altering files.",
+    "manPage": "LESS(1)              CyberForge Simulated Manual              LESS(1)\n\nNAME\n    less - Display file contents in readable paged format.\n\nSYNOPSIS\n    less <file>\n\nOPTIONS\n    No additional flags required.\n\nEXAMPLES\n    $ less /var/log/auth.log\n      Reads authentication logs safely.\n\nSECURITY RELEVANCE\n    Used routinely to inspect large log exports without altering files.\n\nISOLATION NOTE\n    Operates strictly inside the CyberForge synthetic simulation engine."
+  },
+  {
+    "name": "grep",
+    "category": "Linux Utilities",
+    "description": "Search text or piped command output matching a pattern.",
+    "syntax": "grep [-i] [-n] [-v] <pattern> [file]",
+    "flags": [
+      {
+        "flag": "-i",
+        "description": "Case-insensitive search."
+      },
+      {
+        "flag": "-n",
+        "description": "Prefix matching lines with line numbers."
+      },
+      {
+        "flag": "-v",
+        "description": "Invert match to exclude pattern."
+      }
+    ],
+    "examples": [
+      {
+        "cmd": "grep -n Failed /var/log/auth.log",
+        "explanation": "Highlights failed SSH login attempts with line numbers."
+      }
+    ],
+    "expectedOutput": "1:Dec 28 08:09:11 web01 sshd[1821]: Failed password...",
+    "commonMistakes": [
+      "Forgetting quotes around multi-word search patterns."
+    ],
+    "securityRelevance": "Core tool for hunting indicators of compromise and error bursts inside logs.",
+    "manPage": "GREP(1)              CyberForge Simulated Manual              GREP(1)\n\nNAME\n    grep - Search text or piped command output matching a pattern.\n\nSYNOPSIS\n    grep [-i] [-n] [-v] <pattern> [file]\n\nOPTIONS\n    -i             Case-insensitive search.\n    -n             Prefix matching lines with line numbers.\n    -v             Invert match to exclude pattern.\n\nEXAMPLES\n    $ grep -n Failed /var/log/auth.log\n      Highlights failed SSH login attempts with line numbers.\n\nSECURITY RELEVANCE\n    Core tool for hunting indicators of compromise and error bursts inside logs.\n\nISOLATION NOTE\n    Operates strictly inside the CyberForge synthetic simulation engine."
+  },
+  {
+    "name": "find",
+    "category": "Linux Utilities",
+    "description": "Recursively search for files and directories matching criteria.",
+    "syntax": "find [path] [-name pattern] [-type f|d]",
+    "flags": [
+      {
+        "flag": "-name",
+        "description": "Glob filename filter (e.g. \"*.log\")."
+      },
+      {
+        "flag": "-type",
+        "description": "Filter by file (f) or directory (d)."
+      }
+    ],
+    "examples": [
+      {
+        "cmd": "find /home/kali -name \"*.txt\"",
+        "explanation": "Finds all text documents inside your home directory."
+      }
+    ],
+    "expectedOutput": "/home/kali/README.txt",
+    "commonMistakes": [
+      "Omitting quotes around wildcard patterns like *.log."
+    ],
+    "securityRelevance": "Locates suspicious scripts, hidden archives, or misconfigured files.",
+    "manPage": "FIND(1)              CyberForge Simulated Manual              FIND(1)\n\nNAME\n    find - Recursively search for files and directories matching criteria.\n\nSYNOPSIS\n    find [path] [-name pattern] [-type f|d]\n\nOPTIONS\n    -name          Glob filename filter (e.g. \"*.log\").\n    -type          Filter by file (f) or directory (d).\n\nEXAMPLES\n    $ find /home/kali -name \"*.txt\"\n      Finds all text documents inside your home directory.\n\nSECURITY RELEVANCE\n    Locates suspicious scripts, hidden archives, or misconfigured files.\n\nISOLATION NOTE\n    Operates strictly inside the CyberForge synthetic simulation engine."
+  },
+  {
+    "name": "chmod",
+    "category": "Linux Utilities",
+    "description": "Change file or directory permission bits (octal or symbolic).",
+    "syntax": "chmod <mode> <path>",
+    "flags": [],
+    "examples": [
+      {
+        "cmd": "chmod 0600 ~/notes/scope.txt",
+        "explanation": "Restricts file read/write to owner only."
+      },
+      {
+        "cmd": "chmod u+x script.sh",
+        "explanation": "Adds execute permission for owner."
+      }
+    ],
+    "expectedOutput": "(empty on success)",
+    "commonMistakes": [
+      "Using overly permissive 777 on sensitive files."
+    ],
+    "securityRelevance": "Enforcing least privilege prevents unauthorized modification and exposure.",
+    "manPage": "CHMOD(1)              CyberForge Simulated Manual              CHMOD(1)\n\nNAME\n    chmod - Change file or directory permission bits (octal or symbolic).\n\nSYNOPSIS\n    chmod <mode> <path>\n\nOPTIONS\n    No additional flags required.\n\nEXAMPLES\n    $ chmod 0600 ~/notes/scope.txt\n      Restricts file read/write to owner only.\n    $ chmod u+x script.sh\n      Adds execute permission for owner.\n\nSECURITY RELEVANCE\n    Enforcing least privilege prevents unauthorized modification and exposure.\n\nISOLATION NOTE\n    Operates strictly inside the CyberForge synthetic simulation engine."
+  },
+  {
+    "name": "chown",
+    "category": "Linux Utilities",
+    "description": "Change owner and optionally group of a virtual file.",
+    "syntax": "chown <owner[:group]> <path>",
+    "flags": [],
+    "examples": [
+      {
+        "cmd": "chown root:adm /var/log/auth.log",
+        "explanation": "Sets proper log file ownership."
+      }
+    ],
+    "expectedOutput": "(empty on success)",
+    "commonMistakes": [
+      "Incorrect syntax separating owner and group with space instead of colon."
+    ],
+    "securityRelevance": "Protects critical logs and keys from unprivileged tampering.",
+    "manPage": "CHOWN(1)              CyberForge Simulated Manual              CHOWN(1)\n\nNAME\n    chown - Change owner and optionally group of a virtual file.\n\nSYNOPSIS\n    chown <owner[:group]> <path>\n\nOPTIONS\n    No additional flags required.\n\nEXAMPLES\n    $ chown root:adm /var/log/auth.log\n      Sets proper log file ownership.\n\nSECURITY RELEVANCE\n    Protects critical logs and keys from unprivileged tampering.\n\nISOLATION NOTE\n    Operates strictly inside the CyberForge synthetic simulation engine."
+  },
+  {
+    "name": "ps",
+    "category": "Linux Utilities",
+    "description": "Display active simulated processes.",
+    "syntax": "ps [aux]",
+    "flags": [],
+    "examples": [
+      {
+        "cmd": "ps aux",
+        "explanation": "Lists all running processes, CPU, memory, and command lines."
+      }
+    ],
+    "expectedOutput": "USER  PID  %CPU %MEM  COMMAND",
+    "commonMistakes": [
+      "Confusing PID with port numbers."
+    ],
+    "securityRelevance": "Identifies anomalous processes running out of /tmp or suspicious paths.",
+    "manPage": "PS(1)              CyberForge Simulated Manual              PS(1)\n\nNAME\n    ps - Display active simulated processes.\n\nSYNOPSIS\n    ps [aux]\n\nOPTIONS\n    No additional flags required.\n\nEXAMPLES\n    $ ps aux\n      Lists all running processes, CPU, memory, and command lines.\n\nSECURITY RELEVANCE\n    Identifies anomalous processes running out of /tmp or suspicious paths.\n\nISOLATION NOTE\n    Operates strictly inside the CyberForge synthetic simulation engine."
+  },
+  {
+    "name": "top",
+    "category": "Linux Utilities",
+    "description": "Show a point-in-time snapshot of system CPU/memory and processes.",
+    "syntax": "top",
+    "flags": [],
+    "examples": [
+      {
+        "cmd": "top",
+        "explanation": "Inspects resource consumption across simulated services."
+      }
+    ],
+    "expectedOutput": "top - 08:15:00 up 1 day, 8 tasks running",
+    "commonMistakes": [
+      "Looking for live redraws instead of snapshot data."
+    ],
+    "securityRelevance": "Spots resource spikes from brute-force loops or rogue background agents.",
+    "manPage": "TOP(1)              CyberForge Simulated Manual              TOP(1)\n\nNAME\n    top - Show a point-in-time snapshot of system CPU/memory and processes.\n\nSYNOPSIS\n    top\n\nOPTIONS\n    No additional flags required.\n\nEXAMPLES\n    $ top\n      Inspects resource consumption across simulated services.\n\nSECURITY RELEVANCE\n    Spots resource spikes from brute-force loops or rogue background agents.\n\nISOLATION NOTE\n    Operates strictly inside the CyberForge synthetic simulation engine."
+  },
+  {
+    "name": "whoami",
+    "category": "Linux Utilities",
+    "description": "Print the effective simulated username.",
+    "syntax": "whoami",
+    "flags": [],
+    "examples": [
+      {
+        "cmd": "whoami",
+        "explanation": "Confirms whether you are operating as kali or root."
+      }
+    ],
+    "expectedOutput": "kali",
+    "commonMistakes": [
+      "Using arguments that whoami does not accept."
+    ],
+    "securityRelevance": "Essential check after privilege changes or remote logins.",
+    "manPage": "WHOAMI(1)              CyberForge Simulated Manual              WHOAMI(1)\n\nNAME\n    whoami - Print the effective simulated username.\n\nSYNOPSIS\n    whoami\n\nOPTIONS\n    No additional flags required.\n\nEXAMPLES\n    $ whoami\n      Confirms whether you are operating as kali or root.\n\nSECURITY RELEVANCE\n    Essential check after privilege changes or remote logins.\n\nISOLATION NOTE\n    Operates strictly inside the CyberForge synthetic simulation engine."
+  },
+  {
+    "name": "sudo",
+    "category": "Linux Utilities",
+    "description": "Execute a command with elevated simulated privileges.",
+    "syntax": "sudo <command>",
+    "flags": [],
+    "examples": [
+      {
+        "cmd": "sudo cat /var/log/auth.log",
+        "explanation": "Reads a restricted system log as root."
+      }
+    ],
+    "expectedOutput": "(command output with elevated context)",
+    "commonMistakes": [
+      "Running every command as root when least privilege suffices."
+    ],
+    "securityRelevance": "Auditing sudo logs reveals privilege escalation attempts and admin actions.",
+    "manPage": "SUDO(1)              CyberForge Simulated Manual              SUDO(1)\n\nNAME\n    sudo - Execute a command with elevated simulated privileges.\n\nSYNOPSIS\n    sudo <command>\n\nOPTIONS\n    No additional flags required.\n\nEXAMPLES\n    $ sudo cat /var/log/auth.log\n      Reads a restricted system log as root.\n\nSECURITY RELEVANCE\n    Auditing sudo logs reveals privilege escalation attempts and admin actions.\n\nISOLATION NOTE\n    Operates strictly inside the CyberForge synthetic simulation engine."
+  },
+  {
+    "name": "man",
+    "category": "Linux Utilities",
+    "description": "Display the simulated manual page for any CyberForge command.",
+    "syntax": "man <command>",
+    "flags": [],
+    "examples": [
+      {
+        "cmd": "man nmap",
+        "explanation": "Opens syntax, options, and security relevance for nmap."
+      }
+    ],
+    "expectedOutput": "NMAP(1) CyberForge Simulated Manual",
+    "commonMistakes": [
+      "Forgetting the command name argument."
+    ],
+    "securityRelevance": "Reading documentation accurately reduces scanning mistakes.",
+    "manPage": "MAN(1)              CyberForge Simulated Manual              MAN(1)\n\nNAME\n    man - Display the simulated manual page for any CyberForge command.\n\nSYNOPSIS\n    man <command>\n\nOPTIONS\n    No additional flags required.\n\nEXAMPLES\n    $ man nmap\n      Opens syntax, options, and security relevance for nmap.\n\nSECURITY RELEVANCE\n    Reading documentation accurately reduces scanning mistakes.\n\nISOLATION NOTE\n    Operates strictly inside the CyberForge synthetic simulation engine."
+  },
+  {
+    "name": "sha256sum",
+    "category": "Digital Forensics",
+    "description": "Compute deterministic SHA-256 cryptographic digest of a file.",
+    "syntax": "sha256sum <file>",
+    "flags": [],
+    "examples": [
+      {
+        "cmd": "sha256sum /tmp/.cache_export.tar",
+        "explanation": "Hashes a suspicious staged archive for chain of custody."
+      }
+    ],
+    "expectedOutput": "<64-hex-digest>  /tmp/.cache_export.tar",
+    "commonMistakes": [
+      "Confusing SHA-256 verification with encryption."
+    ],
+    "securityRelevance": "Proves forensic evidence integrity throughout investigation.",
+    "manPage": "SHA256SUM(1)              CyberForge Simulated Manual              SHA256SUM(1)\n\nNAME\n    sha256sum - Compute deterministic SHA-256 cryptographic digest of a file.\n\nSYNOPSIS\n    sha256sum <file>\n\nOPTIONS\n    No additional flags required.\n\nEXAMPLES\n    $ sha256sum /tmp/.cache_export.tar\n      Hashes a suspicious staged archive for chain of custody.\n\nSECURITY RELEVANCE\n    Proves forensic evidence integrity throughout investigation.\n\nISOLATION NOTE\n    Operates strictly inside the CyberForge synthetic simulation engine."
+  },
+  {
+    "name": "md5sum",
+    "category": "Digital Forensics",
+    "description": "Compute MD5 checksum (legacy hash education & comparison).",
+    "syntax": "md5sum <file>",
+    "flags": [],
+    "examples": [
+      {
+        "cmd": "md5sum /tmp/.cache_export.tar",
+        "explanation": "Computes legacy MD5 digest."
+      }
+    ],
+    "expectedOutput": "<32-hex-digest>  /tmp/.cache_export.tar",
+    "commonMistakes": [
+      "Relying on MD5 for password storage or collision-resistant signing."
+    ],
+    "securityRelevance": "Teaches why MD5 is deprecated in favor of SHA-256 and Argon2id.",
+    "manPage": "MD5SUM(1)              CyberForge Simulated Manual              MD5SUM(1)\n\nNAME\n    md5sum - Compute MD5 checksum (legacy hash education & comparison).\n\nSYNOPSIS\n    md5sum <file>\n\nOPTIONS\n    No additional flags required.\n\nEXAMPLES\n    $ md5sum /tmp/.cache_export.tar\n      Computes legacy MD5 digest.\n\nSECURITY RELEVANCE\n    Teaches why MD5 is deprecated in favor of SHA-256 and Argon2id.\n\nISOLATION NOTE\n    Operates strictly inside the CyberForge synthetic simulation engine."
+  },
+  {
+    "name": "stat",
+    "category": "Digital Forensics",
+    "description": "Display file metadata including MACB timestamps and permissions.",
+    "syntax": "stat <file>",
+    "flags": [],
+    "examples": [
+      {
+        "cmd": "stat /var/log/forensics/ws_alice_cron.txt",
+        "explanation": "Inspects file timestamps, owner, and size."
+      }
+    ],
+    "expectedOutput": "File: /var/log/forensics/ws_alice_cron.txt ...",
+    "commonMistakes": [
+      "Overlooking modified vs born timestamp discrepancies."
+    ],
+    "securityRelevance": "Key DFIR step for timeline reconstruction.",
+    "manPage": "STAT(1)              CyberForge Simulated Manual              STAT(1)\n\nNAME\n    stat - Display file metadata including MACB timestamps and permissions.\n\nSYNOPSIS\n    stat <file>\n\nOPTIONS\n    No additional flags required.\n\nEXAMPLES\n    $ stat /var/log/forensics/ws_alice_cron.txt\n      Inspects file timestamps, owner, and size.\n\nSECURITY RELEVANCE\n    Key DFIR step for timeline reconstruction.\n\nISOLATION NOTE\n    Operates strictly inside the CyberForge synthetic simulation engine."
+  },
+  {
+    "name": "head",
+    "category": "Linux Utilities",
+    "description": "Print the first N lines of a file or stream.",
+    "syntax": "head [-n N] <file>",
+    "flags": [
+      {
+        "flag": "-n",
+        "description": "Number of lines to display (default 10)."
+      }
+    ],
+    "examples": [
+      {
+        "cmd": "head -n 5 /var/log/auth.log",
+        "explanation": "Previews the top 5 log entries."
+      }
+    ],
+    "expectedOutput": "(first 5 lines)",
+    "commonMistakes": [
+      "Passing -5 without -n in strict mode."
+    ],
+    "securityRelevance": "Quickly inspects headers or oldest events in large logs.",
+    "manPage": "HEAD(1)              CyberForge Simulated Manual              HEAD(1)\n\nNAME\n    head - Print the first N lines of a file or stream.\n\nSYNOPSIS\n    head [-n N] <file>\n\nOPTIONS\n    -n             Number of lines to display (default 10).\n\nEXAMPLES\n    $ head -n 5 /var/log/auth.log\n      Previews the top 5 log entries.\n\nSECURITY RELEVANCE\n    Quickly inspects headers or oldest events in large logs.\n\nISOLATION NOTE\n    Operates strictly inside the CyberForge synthetic simulation engine."
+  },
+  {
+    "name": "tail",
+    "category": "Linux Utilities",
+    "description": "Print the last N lines of a file or stream.",
+    "syntax": "tail [-n N] <file>",
+    "flags": [
+      {
+        "flag": "-n",
+        "description": "Number of lines to display (default 10)."
+      }
+    ],
+    "examples": [
+      {
+        "cmd": "tail -n 5 /var/log/syslog",
+        "explanation": "Views the most recent log events."
+      }
+    ],
+    "expectedOutput": "(last 5 lines)",
+    "commonMistakes": [
+      "Assuming logs are always chronologically reversed."
+    ],
+    "securityRelevance": "Immediately reveals the newest security alerts and logins.",
+    "manPage": "TAIL(1)              CyberForge Simulated Manual              TAIL(1)\n\nNAME\n    tail - Print the last N lines of a file or stream.\n\nSYNOPSIS\n    tail [-n N] <file>\n\nOPTIONS\n    -n             Number of lines to display (default 10).\n\nEXAMPLES\n    $ tail -n 5 /var/log/syslog\n      Views the most recent log events.\n\nSECURITY RELEVANCE\n    Immediately reveals the newest security alerts and logins.\n\nISOLATION NOTE\n    Operates strictly inside the CyberForge synthetic simulation engine."
+  },
+  {
+    "name": "echo",
+    "category": "Linux Utilities",
+    "description": "Write text to stdout or redirect into a virtual file.",
+    "syntax": "echo <text> [> file]",
+    "flags": [],
+    "examples": [
+      {
+        "cmd": "echo \"Finding 1\" > ~/notes/report.txt",
+        "explanation": "Saves notes to a file."
+      }
+    ],
+    "expectedOutput": "Finding 1",
+    "commonMistakes": [
+      "Using single > when you meant >> (append)."
+    ],
+    "securityRelevance": "Builds quick notes and demonstrates output redirection.",
+    "manPage": "ECHO(1)              CyberForge Simulated Manual              ECHO(1)\n\nNAME\n    echo - Write text to stdout or redirect into a virtual file.\n\nSYNOPSIS\n    echo <text> [> file]\n\nOPTIONS\n    No additional flags required.\n\nEXAMPLES\n    $ echo \"Finding 1\" > ~/notes/report.txt\n      Saves notes to a file.\n\nSECURITY RELEVANCE\n    Builds quick notes and demonstrates output redirection.\n\nISOLATION NOTE\n    Operates strictly inside the CyberForge synthetic simulation engine."
+  },
+  {
+    "name": "cp",
+    "category": "Linux Utilities",
+    "description": "Copy a file inside the virtual filesystem.",
+    "syntax": "cp <src> <dst>",
+    "flags": [],
+    "examples": [
+      {
+        "cmd": "cp /tmp/.cache_export.tar ~/evidence/export.tar",
+        "explanation": "Copies an artifact before analyzing it."
+      }
+    ],
+    "expectedOutput": "(empty on success)",
+    "commonMistakes": [
+      "Analyzing the original file instead of a preserved copy."
+    ],
+    "securityRelevance": "Forensic best practice: examine working copies, preserve originals.",
+    "manPage": "CP(1)              CyberForge Simulated Manual              CP(1)\n\nNAME\n    cp - Copy a file inside the virtual filesystem.\n\nSYNOPSIS\n    cp <src> <dst>\n\nOPTIONS\n    No additional flags required.\n\nEXAMPLES\n    $ cp /tmp/.cache_export.tar ~/evidence/export.tar\n      Copies an artifact before analyzing it.\n\nSECURITY RELEVANCE\n    Forensic best practice: examine working copies, preserve originals.\n\nISOLATION NOTE\n    Operates strictly inside the CyberForge synthetic simulation engine."
+  },
+  {
+    "name": "mv",
+    "category": "Linux Utilities",
+    "description": "Move or rename a virtual file.",
+    "syntax": "mv <src> <dst>",
+    "flags": [],
+    "examples": [
+      {
+        "cmd": "mv ~/notes/draft.txt ~/reports/final.txt",
+        "explanation": "Renames a report draft."
+      }
+    ],
+    "expectedOutput": "(empty on success)",
+    "commonMistakes": [
+      "Overwriting existing notes silently."
+    ],
+    "securityRelevance": "Helps organize incident artifacts cleanly.",
+    "manPage": "MV(1)              CyberForge Simulated Manual              MV(1)\n\nNAME\n    mv - Move or rename a virtual file.\n\nSYNOPSIS\n    mv <src> <dst>\n\nOPTIONS\n    No additional flags required.\n\nEXAMPLES\n    $ mv ~/notes/draft.txt ~/reports/final.txt\n      Renames a report draft.\n\nSECURITY RELEVANCE\n    Helps organize incident artifacts cleanly.\n\nISOLATION NOTE\n    Operates strictly inside the CyberForge synthetic simulation engine."
+  },
+  {
+    "name": "rm",
+    "category": "Linux Utilities",
+    "description": "Remove a virtual file (triggers alert on forensic logs).",
+    "syntax": "rm <file>",
+    "flags": [],
+    "examples": [
+      {
+        "cmd": "rm ~/notes/temp.txt",
+        "explanation": "Deletes a temporary note."
+      }
+    ],
+    "expectedOutput": "(empty on success)",
+    "commonMistakes": [
+      "Deleting logs during an investigation damages evidence integrity."
+    ],
+    "securityRelevance": "CyberForge SOC alerts on attempted log deletion (evidence tampering).",
+    "manPage": "RM(1)              CyberForge Simulated Manual              RM(1)\n\nNAME\n    rm - Remove a virtual file (triggers alert on forensic logs).\n\nSYNOPSIS\n    rm <file>\n\nOPTIONS\n    No additional flags required.\n\nEXAMPLES\n    $ rm ~/notes/temp.txt\n      Deletes a temporary note.\n\nSECURITY RELEVANCE\n    CyberForge SOC alerts on attempted log deletion (evidence tampering).\n\nISOLATION NOTE\n    Operates strictly inside the CyberForge synthetic simulation engine."
+  },
+  {
+    "name": "ufw",
+    "category": "Linux Utilities",
+    "description": "Inspect or manage simulated firewall status.",
+    "syntax": "ufw status",
+    "flags": [],
+    "examples": [
+      {
+        "cmd": "ufw status",
+        "explanation": "Shows active virtual firewall ACL rules."
+      }
+    ],
+    "expectedOutput": "Status: active ...",
+    "commonMistakes": [
+      "Confusing firewall rules with listening services."
+    ],
+    "securityRelevance": "Connects host/network filtering directly to observed port states.",
+    "manPage": "UFW(1)              CyberForge Simulated Manual              UFW(1)\n\nNAME\n    ufw - Inspect or manage simulated firewall status.\n\nSYNOPSIS\n    ufw status\n\nOPTIONS\n    No additional flags required.\n\nEXAMPLES\n    $ ufw status\n      Shows active virtual firewall ACL rules.\n\nSECURITY RELEVANCE\n    Connects host/network filtering directly to observed port states.\n\nISOLATION NOTE\n    Operates strictly inside the CyberForge synthetic simulation engine."
+  },
+  {
+    "name": "ip",
+    "category": "Networking",
+    "description": "Display simulated network interfaces, IPs, and routes.",
+    "syntax": "ip [addr|a|route|r]",
+    "flags": [],
+    "examples": [
+      {
+        "cmd": "ip addr",
+        "explanation": "Inspects eth0 IP address and subnet mask."
+      },
+      {
+        "cmd": "ip route",
+        "explanation": "Shows default virtual gateway route."
+      }
+    ],
+    "expectedOutput": "2: eth0: inet 10.42.0.5/24 ...",
+    "commonMistakes": [
+      "Typing \"ip config\" instead of \"ip addr\"."
+    ],
+    "securityRelevance": "Confirms which virtual subnet and interface your station sits on.",
+    "manPage": "IP(1)              CyberForge Simulated Manual              IP(1)\n\nNAME\n    ip - Display simulated network interfaces, IPs, and routes.\n\nSYNOPSIS\n    ip [addr|a|route|r]\n\nOPTIONS\n    No additional flags required.\n\nEXAMPLES\n    $ ip addr\n      Inspects eth0 IP address and subnet mask.\n    $ ip route\n      Shows default virtual gateway route.\n\nSECURITY RELEVANCE\n    Confirms which virtual subnet and interface your station sits on.\n\nISOLATION NOTE\n    Operates strictly inside the CyberForge synthetic simulation engine."
+  },
+  {
+    "name": "ifconfig",
+    "category": "Networking",
+    "description": "Legacy interface address and MAC configuration view.",
+    "syntax": "ifconfig",
+    "flags": [],
+    "examples": [
+      {
+        "cmd": "ifconfig",
+        "explanation": "Displays simulated interface stats and MAC address."
+      }
+    ],
+    "expectedOutput": "eth0: flags=4163<UP,BROADCAST,RUNNING>...",
+    "commonMistakes": [
+      "Assuming eth0 always has internet access."
+    ],
+    "securityRelevance": "Reveals local IP, broadcast, netmask, and monitor mode interfaces.",
+    "manPage": "IFCONFIG(1)              CyberForge Simulated Manual              IFCONFIG(1)\n\nNAME\n    ifconfig - Legacy interface address and MAC configuration view.\n\nSYNOPSIS\n    ifconfig\n\nOPTIONS\n    No additional flags required.\n\nEXAMPLES\n    $ ifconfig\n      Displays simulated interface stats and MAC address.\n\nSECURITY RELEVANCE\n    Reveals local IP, broadcast, netmask, and monitor mode interfaces.\n\nISOLATION NOTE\n    Operates strictly inside the CyberForge synthetic simulation engine."
+  },
+  {
+    "name": "ping",
+    "category": "Networking",
+    "description": "Send simulated ICMP echo requests to a virtual host.",
+    "syntax": "ping [-c N] <host|ip>",
+    "flags": [
+      {
+        "flag": "-c",
+        "description": "Number of simulated packets."
+      }
+    ],
+    "examples": [
+      {
+        "cmd": "ping -c 3 10.42.0.15",
+        "explanation": "Checks virtual reachability of web01."
+      }
+    ],
+    "expectedOutput": "64 bytes from 10.42.0.15: icmp_seq=1 ttl=64 time=1.2 ms",
+    "commonMistakes": [
+      "Attempting to ping real external IPs (blocked by Isolation Guard)."
+    ],
+    "securityRelevance": "Quickly checks host liveness before deeper port enumeration.",
+    "manPage": "PING(1)              CyberForge Simulated Manual              PING(1)\n\nNAME\n    ping - Send simulated ICMP echo requests to a virtual host.\n\nSYNOPSIS\n    ping [-c N] <host|ip>\n\nOPTIONS\n    -c             Number of simulated packets.\n\nEXAMPLES\n    $ ping -c 3 10.42.0.15\n      Checks virtual reachability of web01.\n\nSECURITY RELEVANCE\n    Quickly checks host liveness before deeper port enumeration.\n\nISOLATION NOTE\n    Operates strictly inside the CyberForge synthetic simulation engine."
+  },
+  {
+    "name": "traceroute",
+    "category": "Networking",
+    "description": "Trace simulated virtual hops to a target host.",
+    "syntax": "traceroute <host|ip>",
+    "flags": [],
+    "examples": [
+      {
+        "cmd": "traceroute 10.42.0.25",
+        "explanation": "Shows routing path through router and firewall to db01."
+      }
+    ],
+    "expectedOutput": "1  rtr-core.meridian.sim (10.42.0.1)  0.8 ms",
+    "commonMistakes": [
+      "Misreading filtered hops as dead networks."
+    ],
+    "securityRelevance": "Maps network segmentation, routers, and perimeter firewalls.",
+    "manPage": "TRACEROUTE(1)              CyberForge Simulated Manual              TRACEROUTE(1)\n\nNAME\n    traceroute - Trace simulated virtual hops to a target host.\n\nSYNOPSIS\n    traceroute <host|ip>\n\nOPTIONS\n    No additional flags required.\n\nEXAMPLES\n    $ traceroute 10.42.0.25\n      Shows routing path through router and firewall to db01.\n\nSECURITY RELEVANCE\n    Maps network segmentation, routers, and perimeter firewalls.\n\nISOLATION NOTE\n    Operates strictly inside the CyberForge synthetic simulation engine."
+  },
+  {
+    "name": "netstat",
+    "category": "Networking",
+    "description": "Display simulated listening sockets and active connections.",
+    "syntax": "netstat [-tulnp]",
+    "flags": [
+      {
+        "flag": "-t",
+        "description": "TCP sockets."
+      },
+      {
+        "flag": "-u",
+        "description": "UDP sockets."
+      },
+      {
+        "flag": "-l",
+        "description": "Listening sockets."
+      },
+      {
+        "flag": "-n",
+        "description": "Numeric ports."
+      }
+    ],
+    "examples": [
+      {
+        "cmd": "netstat -tulnp",
+        "explanation": "Lists services bound locally."
+      }
+    ],
+    "expectedOutput": "Proto Local Address      State   Program",
+    "commonMistakes": [
+      "Ignoring 0.0.0.0 bindings vs localhost-only bindings."
+    ],
+    "securityRelevance": "Identifies unintended exposed ports from the host perspective.",
+    "manPage": "NETSTAT(1)              CyberForge Simulated Manual              NETSTAT(1)\n\nNAME\n    netstat - Display simulated listening sockets and active connections.\n\nSYNOPSIS\n    netstat [-tulnp]\n\nOPTIONS\n    -t             TCP sockets.\n    -u             UDP sockets.\n    -l             Listening sockets.\n    -n             Numeric ports.\n\nEXAMPLES\n    $ netstat -tulnp\n      Lists services bound locally.\n\nSECURITY RELEVANCE\n    Identifies unintended exposed ports from the host perspective.\n\nISOLATION NOTE\n    Operates strictly inside the CyberForge synthetic simulation engine."
+  },
+  {
+    "name": "ss",
+    "category": "Networking",
+    "description": "Modern socket statistics replacement for netstat.",
+    "syntax": "ss [-tulnp]",
+    "flags": [
+      {
+        "flag": "-t",
+        "description": "TCP sockets."
+      },
+      {
+        "flag": "-l",
+        "description": "Listening sockets."
+      },
+      {
+        "flag": "-n",
+        "description": "Numeric ports."
+      }
+    ],
+    "examples": [
+      {
+        "cmd": "ss -tuln",
+        "explanation": "Shows listening TCP/UDP services."
+      }
+    ],
+    "expectedOutput": "Netid State  Local Address:Port",
+    "commonMistakes": [
+      "Forgetting -l when looking only for listening daemons."
+    ],
+    "securityRelevance": "Fast host-level verification after hardening a service.",
+    "manPage": "SS(1)              CyberForge Simulated Manual              SS(1)\n\nNAME\n    ss - Modern socket statistics replacement for netstat.\n\nSYNOPSIS\n    ss [-tulnp]\n\nOPTIONS\n    -t             TCP sockets.\n    -l             Listening sockets.\n    -n             Numeric ports.\n\nEXAMPLES\n    $ ss -tuln\n      Shows listening TCP/UDP services.\n\nSECURITY RELEVANCE\n    Fast host-level verification after hardening a service.\n\nISOLATION NOTE\n    Operates strictly inside the CyberForge synthetic simulation engine."
+  },
+  {
+    "name": "dig",
+    "category": "Networking",
+    "description": "Query simulated DNS records for .sim virtual domains.",
+    "syntax": "dig <domain> [A|NS|MX]",
+    "flags": [],
+    "examples": [
+      {
+        "cmd": "dig web.nexbank.sim",
+        "explanation": "Resolves the NexBank web host IP."
+      }
+    ],
+    "expectedOutput": "web.nexbank.sim.  300 IN A 10.88.0.10",
+    "commonMistakes": [
+      "Querying real internet domains (blocked by Isolation Guard)."
+    ],
+    "securityRelevance": "Reveals internal naming conventions, mail servers, and virtual IP mappings.",
+    "manPage": "DIG(1)              CyberForge Simulated Manual              DIG(1)\n\nNAME\n    dig - Query simulated DNS records for .sim virtual domains.\n\nSYNOPSIS\n    dig <domain> [A|NS|MX]\n\nOPTIONS\n    No additional flags required.\n\nEXAMPLES\n    $ dig web.nexbank.sim\n      Resolves the NexBank web host IP.\n\nSECURITY RELEVANCE\n    Reveals internal naming conventions, mail servers, and virtual IP mappings.\n\nISOLATION NOTE\n    Operates strictly inside the CyberForge synthetic simulation engine."
+  },
+  {
+    "name": "nslookup",
+    "category": "Networking",
+    "description": "Interactive-style DNS lookup for simulated .sim hosts.",
+    "syntax": "nslookup <domain>",
+    "flags": [],
+    "examples": [
+      {
+        "cmd": "nslookup api.nexbank.sim",
+        "explanation": "Looks up NexAPI virtual IP."
+      }
+    ],
+    "expectedOutput": "Address: 10.88.0.20",
+    "commonMistakes": [
+      "Expecting external DNS responses inside an isolated range."
+    ],
+    "securityRelevance": "Quickly confirms domain-to-IP mapping during reconnaissance.",
+    "manPage": "NSLOOKUP(1)              CyberForge Simulated Manual              NSLOOKUP(1)\n\nNAME\n    nslookup - Interactive-style DNS lookup for simulated .sim hosts.\n\nSYNOPSIS\n    nslookup <domain>\n\nOPTIONS\n    No additional flags required.\n\nEXAMPLES\n    $ nslookup api.nexbank.sim\n      Looks up NexAPI virtual IP.\n\nSECURITY RELEVANCE\n    Quickly confirms domain-to-IP mapping during reconnaissance.\n\nISOLATION NOTE\n    Operates strictly inside the CyberForge synthetic simulation engine."
+  },
+  {
+    "name": "whois",
+    "category": "Networking",
+    "description": "Display synthetic WHOIS ownership info for .sim ranges.",
+    "syntax": "whois <domain>",
+    "flags": [],
+    "examples": [
+      {
+        "cmd": "whois nexbank.sim",
+        "explanation": "Inspects fictional organization and CIDR allocation."
+      }
+    ],
+    "expectedOutput": "Registrant Organization: NexBank Virtual Banking",
+    "commonMistakes": [
+      "Confusing WHOIS registration info with live DNS records."
+    ],
+    "securityRelevance": "Passive reconnaissance concept for mapping authorized scope.",
+    "manPage": "WHOIS(1)              CyberForge Simulated Manual              WHOIS(1)\n\nNAME\n    whois - Display synthetic WHOIS ownership info for .sim ranges.\n\nSYNOPSIS\n    whois <domain>\n\nOPTIONS\n    No additional flags required.\n\nEXAMPLES\n    $ whois nexbank.sim\n      Inspects fictional organization and CIDR allocation.\n\nSECURITY RELEVANCE\n    Passive reconnaissance concept for mapping authorized scope.\n\nISOLATION NOTE\n    Operates strictly inside the CyberForge synthetic simulation engine."
+  },
+  {
+    "name": "curl",
+    "category": "Networking",
+    "description": "Send simulated HTTP/HTTPS requests to virtual web services.",
+    "syntax": "curl [-I] [-X METHOD] <url>",
+    "flags": [
+      {
+        "flag": "-I",
+        "description": "Fetch HTTP response headers only."
+      },
+      {
+        "flag": "-X",
+        "description": "Specify HTTP verb (GET, POST, etc.)."
+      }
+    ],
+    "examples": [
+      {
+        "cmd": "curl -I http://web.nexbank.sim",
+        "explanation": "Checks for missing CSP, HSTS, and X-Frame-Options headers."
+      },
+      {
+        "cmd": "curl http://api.nexbank.sim/api/dev/debug",
+        "explanation": "Inspects an exposed debug route."
+      }
+    ],
+    "expectedOutput": "HTTP/1.1 200 OK\nServer: nginx/1.20.2 ...",
+    "commonMistakes": [
+      "Forgetting http:// scheme when testing headers or API paths."
+    ],
+    "securityRelevance": "Directly validates headers, cookies, API auth, and exposed routes.",
+    "manPage": "CURL(1)              CyberForge Simulated Manual              CURL(1)\n\nNAME\n    curl - Send simulated HTTP/HTTPS requests to virtual web services.\n\nSYNOPSIS\n    curl [-I] [-X METHOD] <url>\n\nOPTIONS\n    -I             Fetch HTTP response headers only.\n    -X             Specify HTTP verb (GET, POST, etc.).\n\nEXAMPLES\n    $ curl -I http://web.nexbank.sim\n      Checks for missing CSP, HSTS, and X-Frame-Options headers.\n    $ curl http://api.nexbank.sim/api/dev/debug\n      Inspects an exposed debug route.\n\nSECURITY RELEVANCE\n    Directly validates headers, cookies, API auth, and exposed routes.\n\nISOLATION NOTE\n    Operates strictly inside the CyberForge synthetic simulation engine."
+  },
+  {
+    "name": "ssh",
+    "category": "Networking",
+    "description": "Simulate an SSH connection/authentication check against a virtual host.",
+    "syntax": "ssh <user@host>",
+    "flags": [],
+    "examples": [
+      {
+        "cmd": "ssh alice@10.42.0.30",
+        "explanation": "Tests SSH banner and auth behavior on ws-alice."
+      }
+    ],
+    "expectedOutput": "SSH-2.0-OpenSSH_9.6p1 ...",
+    "commonMistakes": [
+      "Attempting password logins instead of key-based authentication."
+    ],
+    "securityRelevance": "Generates auth events in SOC showing how defenders monitor remote access.",
+    "manPage": "SSH(1)              CyberForge Simulated Manual              SSH(1)\n\nNAME\n    ssh - Simulate an SSH connection/authentication check against a virtual host.\n\nSYNOPSIS\n    ssh <user@host>\n\nOPTIONS\n    No additional flags required.\n\nEXAMPLES\n    $ ssh alice@10.42.0.30\n      Tests SSH banner and auth behavior on ws-alice.\n\nSECURITY RELEVANCE\n    Generates auth events in SOC showing how defenders monitor remote access.\n\nISOLATION NOTE\n    Operates strictly inside the CyberForge synthetic simulation engine."
+  },
+  {
+    "name": "nmap",
+    "category": "Network Assessment",
+    "description": "Simulated network discovery and port/service scanner.",
+    "syntax": "nmap [-sn] [-sV] [-p ports] <target|cidr>",
+    "flags": [
+      {
+        "flag": "-sn",
+        "description": "Host discovery sweep (no port scan)."
+      },
+      {
+        "flag": "-sV",
+        "description": "Probe open ports for service/version banners."
+      },
+      {
+        "flag": "-p",
+        "description": "Specify specific ports (e.g. -p 80,443,5432)."
+      }
+    ],
+    "examples": [
+      {
+        "cmd": "nmap -sn 10.42.0.0/24",
+        "explanation": "Discovers live hosts and updates Network Explorer."
+      },
+      {
+        "cmd": "nmap -sV 10.88.0.10",
+        "explanation": "Fingerprints open web services on NexBank."
+      }
+    ],
+    "expectedOutput": "PORT   STATE SERVICE VERSION\n80/tcp open  http    nginx 1.20.2",
+    "commonMistakes": [
+      "Scanning out-of-scope public IPs (blocked).",
+      "Ignoring \"filtered\" ports enforced by firewall rules."
+    ],
+    "securityRelevance": "Primary authorized discovery tool — immediately triggers SOC port scan alerts.",
+    "manPage": "NMAP(1)              CyberForge Simulated Manual              NMAP(1)\n\nNAME\n    nmap - Simulated network discovery and port/service scanner.\n\nSYNOPSIS\n    nmap [-sn] [-sV] [-p ports] <target|cidr>\n\nOPTIONS\n    -sn            Host discovery sweep (no port scan).\n    -sV            Probe open ports for service/version banners.\n    -p             Specify specific ports (e.g. -p 80,443,5432).\n\nEXAMPLES\n    $ nmap -sn 10.42.0.0/24\n      Discovers live hosts and updates Network Explorer.\n    $ nmap -sV 10.88.0.10\n      Fingerprints open web services on NexBank.\n\nSECURITY RELEVANCE\n    Primary authorized discovery tool — immediately triggers SOC port scan alerts.\n\nISOLATION NOTE\n    Operates strictly inside the CyberForge synthetic simulation engine."
+  },
+  {
+    "name": "tcpdump",
+    "category": "Network Assessment",
+    "description": "Inspect live captured simulated network and HTTP traffic.",
+    "syntax": "tcpdump [-n] [-i iface] [filter]",
+    "flags": [
+      {
+        "flag": "-n",
+        "description": "Do not resolve hostnames."
+      },
+      {
+        "flag": "-c",
+        "description": "Limit packet count."
+      }
+    ],
+    "examples": [
+      {
+        "cmd": "tcpdump -n",
+        "explanation": "Views recent simulated requests from CLI and web target UIs."
+      }
+    ],
+    "expectedOutput": "08:15:02 IP 10.88.0.5 > 10.88.0.10.80: HTTP GET /",
+    "commonMistakes": [
+      "Trying to capture host network cards (strictly simulated here)."
+    ],
+    "securityRelevance": "Correlates live lab activity directly to network telemetry.",
+    "manPage": "TCPDUMP(1)              CyberForge Simulated Manual              TCPDUMP(1)\n\nNAME\n    tcpdump - Inspect live captured simulated network and HTTP traffic.\n\nSYNOPSIS\n    tcpdump [-n] [-i iface] [filter]\n\nOPTIONS\n    -n             Do not resolve hostnames.\n    -c             Limit packet count.\n\nEXAMPLES\n    $ tcpdump -n\n      Views recent simulated requests from CLI and web target UIs.\n\nSECURITY RELEVANCE\n    Correlates live lab activity directly to network telemetry.\n\nISOLATION NOTE\n    Operates strictly inside the CyberForge synthetic simulation engine."
+  },
+  {
+    "name": "wireshark",
+    "category": "Network Assessment",
+    "description": "Display structured packet summaries (CLI tshark-style view).",
+    "syntax": "wireshark [-r file] [filter]",
+    "flags": [
+      {
+        "flag": "-r",
+        "description": "Read a simulated capture log file."
+      }
+    ],
+    "examples": [
+      {
+        "cmd": "wireshark -r ~/labs/packet_sample.log",
+        "explanation": "Inspects captured TCP, HTTP, FTP, and SSH packets."
+      }
+    ],
+    "expectedOutput": "No.  Time       Source      Dest        Proto Info",
+    "commonMistakes": [
+      "Overlooking unencrypted protocols like FTP and Telnet."
+    ],
+    "securityRelevance": "Exposes cleartext credentials, missing TLS, and suspicious beacons.",
+    "manPage": "WIRESHARK(1)              CyberForge Simulated Manual              WIRESHARK(1)\n\nNAME\n    wireshark - Display structured packet summaries (CLI tshark-style view).\n\nSYNOPSIS\n    wireshark [-r file] [filter]\n\nOPTIONS\n    -r             Read a simulated capture log file.\n\nEXAMPLES\n    $ wireshark -r ~/labs/packet_sample.log\n      Inspects captured TCP, HTTP, FTP, and SSH packets.\n\nSECURITY RELEVANCE\n    Exposes cleartext credentials, missing TLS, and suspicious beacons.\n\nISOLATION NOTE\n    Operates strictly inside the CyberForge synthetic simulation engine."
+  },
+  {
+    "name": "gobuster",
+    "category": "Web Security",
+    "description": "Simulate directory and endpoint enumeration against virtual web apps.",
+    "syntax": "gobuster dir -u <url> [-w wordlist]",
+    "flags": [
+      {
+        "flag": "-u",
+        "description": "Target virtual base URL."
+      },
+      {
+        "flag": "-w",
+        "description": "Simulated wordlist path."
+      }
+    ],
+    "examples": [
+      {
+        "cmd": "gobuster dir -u http://api.nexbank.sim -w ~/wordlists/dirs.txt",
+        "explanation": "Finds exposed paths like /api/dev/debug."
+      }
+    ],
+    "expectedOutput": "/api/dev/debug (Status: 200) [EXPOSED]",
+    "commonMistakes": [
+      "Forgetting the \"dir\" subcommand or -u URL flag."
+    ],
+    "securityRelevance": "Shows why removing backup and debug routes from production matters.",
+    "manPage": "GOBUSTER(1)              CyberForge Simulated Manual              GOBUSTER(1)\n\nNAME\n    gobuster - Simulate directory and endpoint enumeration against virtual web apps.\n\nSYNOPSIS\n    gobuster dir -u <url> [-w wordlist]\n\nOPTIONS\n    -u             Target virtual base URL.\n    -w             Simulated wordlist path.\n\nEXAMPLES\n    $ gobuster dir -u http://api.nexbank.sim -w ~/wordlists/dirs.txt\n      Finds exposed paths like /api/dev/debug.\n\nSECURITY RELEVANCE\n    Shows why removing backup and debug routes from production matters.\n\nISOLATION NOTE\n    Operates strictly inside the CyberForge synthetic simulation engine."
+  },
+  {
+    "name": "nikto",
+    "category": "Web Security",
+    "description": "Simulated web server misconfiguration and header scanner.",
+    "syntax": "nikto -h <url>",
+    "flags": [
+      {
+        "flag": "-h",
+        "description": "Target virtual host or URL."
+      }
+    ],
+    "examples": [
+      {
+        "cmd": "nikto -h http://web.nexbank.sim",
+        "explanation": "Checks security headers, banners, and risky paths."
+      }
+    ],
+    "expectedOutput": "+ Missing Content-Security-Policy header...",
+    "commonMistakes": [
+      "Treating every informational banner as a critical flaw."
+    ],
+    "securityRelevance": "Provides a quick defensive checklist for HTTP server hardening.",
+    "manPage": "NIKTO(1)              CyberForge Simulated Manual              NIKTO(1)\n\nNAME\n    nikto - Simulated web server misconfiguration and header scanner.\n\nSYNOPSIS\n    nikto -h <url>\n\nOPTIONS\n    -h             Target virtual host or URL.\n\nEXAMPLES\n    $ nikto -h http://web.nexbank.sim\n      Checks security headers, banners, and risky paths.\n\nSECURITY RELEVANCE\n    Provides a quick defensive checklist for HTTP server hardening.\n\nISOLATION NOTE\n    Operates strictly inside the CyberForge synthetic simulation engine."
+  },
+  {
+    "name": "sqlmap",
+    "category": "Web Security",
+    "description": "Simulated SQL injection detection and validation tool.",
+    "syntax": "sqlmap -u <url> [--dbs]",
+    "flags": [
+      {
+        "flag": "-u",
+        "description": "Target URL with query parameter."
+      },
+      {
+        "flag": "--dbs",
+        "description": "Enumerate simulated database names when vulnerable."
+      }
+    ],
+    "examples": [
+      {
+        "cmd": "sqlmap -u http://web.nexbank.sim/api/transactions?q=coffee --dbs",
+        "explanation": "Checks if NexBank transaction search is parameterized."
+      }
+    ],
+    "expectedOutput": "[INFO] target appears VULNERABLE to simulated SQLi",
+    "commonMistakes": [
+      "Running against unauthorized external sites (strictly blocked)."
+    ],
+    "securityRelevance": "Validates whether patching SQLi with prepared statements actually works.",
+    "manPage": "SQLMAP(1)              CyberForge Simulated Manual              SQLMAP(1)\n\nNAME\n    sqlmap - Simulated SQL injection detection and validation tool.\n\nSYNOPSIS\n    sqlmap -u <url> [--dbs]\n\nOPTIONS\n    -u             Target URL with query parameter.\n    --dbs          Enumerate simulated database names when vulnerable.\n\nEXAMPLES\n    $ sqlmap -u http://web.nexbank.sim/api/transactions?q=coffee --dbs\n      Checks if NexBank transaction search is parameterized.\n\nSECURITY RELEVANCE\n    Validates whether patching SQLi with prepared statements actually works.\n\nISOLATION NOTE\n    Operates strictly inside the CyberForge synthetic simulation engine."
+  },
+  {
+    "name": "burpsuite",
+    "category": "Web Security",
+    "description": "Inspect intercepted simulated HTTP requests, headers, and flags.",
+    "syntax": "burpsuite [--list|--inspect id]",
+    "flags": [
+      {
+        "flag": "--list",
+        "description": "List captured HTTP proxy entries."
+      },
+      {
+        "flag": "--inspect",
+        "description": "Show full headers & preview for an entry."
+      }
+    ],
+    "examples": [
+      {
+        "cmd": "burpsuite --list",
+        "explanation": "Displays every live click made in NexBank or VulnShop."
+      }
+    ],
+    "expectedOutput": "#1 GET http://web.nexbank.sim/  200 [Missing CSP]",
+    "commonMistakes": [
+      "Ignoring cookie flags (HttpOnly, Secure, SameSite) in responses."
+    ],
+    "securityRelevance": "Bridges browser interactions with raw HTTP security inspection.",
+    "manPage": "BURPSUITE(1)              CyberForge Simulated Manual              BURPSUITE(1)\n\nNAME\n    burpsuite - Inspect intercepted simulated HTTP requests, headers, and flags.\n\nSYNOPSIS\n    burpsuite [--list|--inspect id]\n\nOPTIONS\n    --list         List captured HTTP proxy entries.\n    --inspect      Show full headers & preview for an entry.\n\nEXAMPLES\n    $ burpsuite --list\n      Displays every live click made in NexBank or VulnShop.\n\nSECURITY RELEVANCE\n    Bridges browser interactions with raw HTTP security inspection.\n\nISOLATION NOTE\n    Operates strictly inside the CyberForge synthetic simulation engine."
+  },
+  {
+    "name": "john",
+    "category": "Password Security",
+    "description": "Simulated offline dictionary auditing on synthetic password hashes.",
+    "syntax": "john <hashfile> [--wordlist=path]",
+    "flags": [
+      {
+        "flag": "--wordlist",
+        "description": "Dictionary file for controlled demo."
+      }
+    ],
+    "examples": [
+      {
+        "cmd": "john ~/labs/corp_hashes.txt --wordlist=~/wordlists/common.txt",
+        "explanation": "Tests weak MD5/SHA1 synthetic hashes against common words."
+      }
+    ],
+    "expectedOutput": "backup2024 (svc_backup)  [WEAK MD5]",
+    "commonMistakes": [
+      "Using real user password files (strictly prohibited)."
+    ],
+    "securityRelevance": "Demonstrates why unsalted MD5 fails immediately while bcrypt resists.",
+    "manPage": "JOHN(1)              CyberForge Simulated Manual              JOHN(1)\n\nNAME\n    john - Simulated offline dictionary auditing on synthetic password hashes.\n\nSYNOPSIS\n    john <hashfile> [--wordlist=path]\n\nOPTIONS\n    --wordlist     Dictionary file for controlled demo.\n\nEXAMPLES\n    $ john ~/labs/corp_hashes.txt --wordlist=~/wordlists/common.txt\n      Tests weak MD5/SHA1 synthetic hashes against common words.\n\nSECURITY RELEVANCE\n    Demonstrates why unsalted MD5 fails immediately while bcrypt resists.\n\nISOLATION NOTE\n    Operates strictly inside the CyberForge synthetic simulation engine."
+  },
+  {
+    "name": "hashcat",
+    "category": "Password Security",
+    "description": "Simulated hash mode analysis and dictionary comparison.",
+    "syntax": "hashcat -m <mode> <hashfile> <wordlist>",
+    "flags": [
+      {
+        "flag": "-m",
+        "description": "0=MD5, 100=SHA1, 1400=SHA256."
+      }
+    ],
+    "examples": [
+      {
+        "cmd": "hashcat -m 0 ~/labs/nexbank_hashes.txt ~/wordlists/common.txt",
+        "explanation": "Compares NexBank legacy MD5 hashes to a mini dictionary."
+      }
+    ],
+    "expectedOutput": "Status: Cracked 3/4 (MD5 weak; SHA256 strong)",
+    "commonMistakes": [
+      "Specifying the wrong -m hash algorithm code."
+    ],
+    "securityRelevance": "Justifies migrating immediately to Argon2id/bcrypt plus MFA.",
+    "manPage": "HASHCAT(1)              CyberForge Simulated Manual              HASHCAT(1)\n\nNAME\n    hashcat - Simulated hash mode analysis and dictionary comparison.\n\nSYNOPSIS\n    hashcat -m <mode> <hashfile> <wordlist>\n\nOPTIONS\n    -m             0=MD5, 100=SHA1, 1400=SHA256.\n\nEXAMPLES\n    $ hashcat -m 0 ~/labs/nexbank_hashes.txt ~/wordlists/common.txt\n      Compares NexBank legacy MD5 hashes to a mini dictionary.\n\nSECURITY RELEVANCE\n    Justifies migrating immediately to Argon2id/bcrypt plus MFA.\n\nISOLATION NOTE\n    Operates strictly inside the CyberForge synthetic simulation engine."
+  },
+  {
+    "name": "msfconsole",
+    "category": "Penetration Testing",
+    "description": "Simulated modular security assessment framework (strictly educational).",
+    "syntax": "msfconsole [-x \"commands\"] | use <module>",
+    "flags": [
+      {
+        "flag": "-x",
+        "description": "Execute semicolon-separated console commands."
+      }
+    ],
+    "examples": [
+      {
+        "cmd": "msfconsole",
+        "explanation": "Enters simulated framework mode (search, use, show options, set RHOSTS, check, run)."
+      }
+    ],
+    "expectedOutput": "msf6 (CyberForge Sim) >",
+    "commonMistakes": [
+      "Expecting real payloads or external exploits (none exist in CyberForge)."
+    ],
+    "securityRelevance": "Teaches structured validation methodology and corresponding SIEM detections.",
+    "manPage": "MSFCONSOLE(1)              CyberForge Simulated Manual              MSFCONSOLE(1)\n\nNAME\n    msfconsole - Simulated modular security assessment framework (strictly educational).\n\nSYNOPSIS\n    msfconsole [-x \"commands\"] | use <module>\n\nOPTIONS\n    -x             Execute semicolon-separated console commands.\n\nEXAMPLES\n    $ msfconsole\n      Enters simulated framework mode (search, use, show options, set RHOSTS, check, run).\n\nSECURITY RELEVANCE\n    Teaches structured validation methodology and corresponding SIEM detections.\n\nISOLATION NOTE\n    Operates strictly inside the CyberForge synthetic simulation engine."
+  },
+  {
+    "name": "airodump-ng",
+    "category": "Wireless Security",
+    "description": "Simulated wireless access point discovery and encryption audit.",
+    "syntax": "airodump-ng <interface>",
+    "flags": [],
+    "examples": [
+      {
+        "cmd": "airodump-ng wlan0mon",
+        "explanation": "Lists simulated HomeNet SSIDs, encryption modes, and WPS flags."
+      }
+    ],
+    "expectedOutput": "BSSID              CH ENC       WPS  ESSID",
+    "commonMistakes": [
+      "Using managed mode on real hardware (strictly simulated)."
+    ],
+    "securityRelevance": "Highlights dangers of WEP, Open Wi-Fi, and enabled WPS.",
+    "manPage": "AIRODUMP-NG(1)              CyberForge Simulated Manual              AIRODUMP-NG(1)\n\nNAME\n    airodump-ng - Simulated wireless access point discovery and encryption audit.\n\nSYNOPSIS\n    airodump-ng <interface>\n\nOPTIONS\n    No additional flags required.\n\nEXAMPLES\n    $ airodump-ng wlan0mon\n      Lists simulated HomeNet SSIDs, encryption modes, and WPS flags.\n\nSECURITY RELEVANCE\n    Highlights dangers of WEP, Open Wi-Fi, and enabled WPS.\n\nISOLATION NOTE\n    Operates strictly inside the CyberForge synthetic simulation engine."
+  },
+  {
+    "name": "iwlist",
+    "category": "Wireless Security",
+    "description": "Inspect simulated Wi-Fi scan details and encryption suites.",
+    "syntax": "iwlist wlan0 scan",
+    "flags": [],
+    "examples": [
+      {
+        "cmd": "iwlist wlan0 scan",
+        "explanation": "Prints detailed wireless AP capabilities."
+      }
+    ],
+    "expectedOutput": "Cell 01 - ESSID:\"HomeNet-5G\" Encryption:WPA2-CCMP",
+    "commonMistakes": [
+      "Overlooking legacy IoT SSIDs connected to the main LAN."
+    ],
+    "securityRelevance": "Supports safe wireless auditing and VLAN isolation recommendations.",
+    "manPage": "IWLIST(1)              CyberForge Simulated Manual              IWLIST(1)\n\nNAME\n    iwlist - Inspect simulated Wi-Fi scan details and encryption suites.\n\nSYNOPSIS\n    iwlist wlan0 scan\n\nOPTIONS\n    No additional flags required.\n\nEXAMPLES\n    $ iwlist wlan0 scan\n      Prints detailed wireless AP capabilities.\n\nSECURITY RELEVANCE\n    Supports safe wireless auditing and VLAN isolation recommendations.\n\nISOLATION NOTE\n    Operates strictly inside the CyberForge synthetic simulation engine."
+  }
+]

@@ -1,0 +1,439 @@
+[
+  {
+    "id": "corp-v-ftp",
+    "envId": "corporate",
+    "hostId": "corp-files",
+    "title": "Anonymous FTP Enabled on files01",
+    "category": "Configuration",
+    "severity": "high",
+    "cvss": 7.5,
+    "cwe": "CWE-284",
+    "status": "open",
+    "description": "The legacy vsftpd server on 10.42.0.20 allows anonymous login over cleartext TCP port 21.",
+    "impact": "Unauthorized users inside the subnet can browse or stage internal archives without accountability.",
+    "remediationSteps": [
+      "Disable anonymous_enable in vsftpd configuration.",
+      "Replace cleartext FTP with SFTP/SSH using key authentication.",
+      "Restrict port 21 via firewall policy."
+    ],
+    "remediationActionId": "disable_anon_ftp",
+    "detectionHint": "Scan 10.42.0.20 with nmap -sV or inspect packet_sample.log."
+  },
+  {
+    "id": "corp-v-db",
+    "envId": "corporate",
+    "hostId": "corp-db",
+    "title": "Exposed PostgreSQL Port 5432 to Internal VLAN",
+    "category": "Network",
+    "severity": "high",
+    "cvss": 8.1,
+    "cwe": "CWE-1327",
+    "status": "open",
+    "description": "db01.meridian.sim accepts direct PostgreSQL connections from any host on 10.42.0.0/24.",
+    "impact": "Compromised workstations can directly probe and brute-force database credentials.",
+    "remediationSteps": [
+      "Update firewall ACL to allow port 5432 solely from web01 (10.42.0.15).",
+      "Enforce TLS connections and SCRAM-SHA-256 authentication."
+    ],
+    "remediationActionId": "restrict_corp_db",
+    "detectionHint": "Run nmap -sV 10.42.0.25 to discover port 5432."
+  },
+  {
+    "id": "corp-v-ssh",
+    "envId": "corporate",
+    "hostId": "corp-web",
+    "title": "Outdated OpenSSH Banner & Weak Legacy Passwords",
+    "category": "Authentication",
+    "severity": "medium",
+    "cvss": 6.5,
+    "cwe": "CWE-521",
+    "status": "open",
+    "description": "web01 runs OpenSSH 8.2p1 with password login enabled for service accounts using weak hashes.",
+    "impact": "Increases risk of credential stuffing and dictionary auditing against svc_backup.",
+    "remediationSteps": [
+      "Upgrade OpenSSH to a current supported release.",
+      "Disable password authentication and enforce SSH keys + MFA on jump hosts.",
+      "Migrate legacy MD5/SHA-1 hashes to salted Argon2id/bcrypt."
+    ],
+    "remediationActionId": "harden_passwords",
+    "detectionHint": "Audit ~/labs/corp_hashes.txt with john or hashcat."
+  },
+  {
+    "id": "corp-v-http-hdr",
+    "envId": "corporate",
+    "hostId": "corp-web",
+    "title": "Missing HTTP Security Headers on Intranet",
+    "category": "Configuration",
+    "severity": "medium",
+    "cvss": 5.3,
+    "cwe": "CWE-693",
+    "status": "open",
+    "description": "web01 responses omit Content-Security-Policy, HSTS, and X-Content-Type-Options headers.",
+    "impact": "Leaves intranet browsers exposed to clickjacking, MIME sniffing, and injected script risks.",
+    "remediationSteps": [
+      "Add CSP, Strict-Transport-Security, X-Frame-Options, and X-Content-Type-Options headers."
+    ],
+    "remediationActionId": "enable_security_headers",
+    "detectionHint": "Inspect headers using curl -I http://web01.meridian.sim or nikto."
+  },
+  {
+    "id": "corp-v-backup",
+    "envId": "corporate",
+    "hostId": "corp-web",
+    "title": "Exposed Backup Directory (/admin-backup)",
+    "category": "Web",
+    "severity": "high",
+    "cvss": 7.4,
+    "cwe": "CWE-538",
+    "status": "open",
+    "description": "An accessible /admin-backup/ path discloses configuration templates over HTTP.",
+    "impact": "Assists reconnaissance by revealing internal paths, service versions, and schema names.",
+    "remediationSteps": [
+      "Remove backups from web root.",
+      "Restrict sensitive paths with authentication and deny rules."
+    ],
+    "remediationActionId": "disable_dev_endpoints",
+    "detectionHint": "Run gobuster dir against http://web01.meridian.sim."
+  },
+  {
+    "id": "nb-v-sqli",
+    "envId": "nexbank",
+    "hostId": "nb-web",
+    "title": "SQL Injection in Transaction Search",
+    "category": "Database",
+    "severity": "critical",
+    "cvss": 9.8,
+    "cwe": "CWE-89",
+    "status": "open",
+    "description": "The NexBank transaction search input interpolates untrusted query text directly into SQL.",
+    "impact": "Allows retrieval of synthetic transaction rows across unrelated customer accounts.",
+    "remediationSteps": [
+      "Use parameterized queries / prepared statements for all database queries.",
+      "Apply strict input validation and least-privilege read-only DB roles.",
+      "Monitor anomalous SQL keywords and result-set spikes in SIEM."
+    ],
+    "remediationActionId": "patch_sqli",
+    "detectionHint": "Test transaction search in NexBank or run sqlmap against http://web.nexbank.sim/api/transactions?q=coffee."
+  },
+  {
+    "id": "nb-v-idor",
+    "envId": "nexbank",
+    "hostId": "nb-api",
+    "title": "IDOR on Account Lookup API (/api/v1/accounts/:id)",
+    "category": "Access Control",
+    "severity": "high",
+    "cvss": 8.2,
+    "cwe": "CWE-639",
+    "status": "open",
+    "description": "The API returns synthetic customer account records by ID without verifying session ownership.",
+    "impact": "Any authenticated user can enumerate other accounts by changing the numeric identifier.",
+    "remediationSteps": [
+      "Enforce server-side object-level authorization comparing session user ID to record owner.",
+      "Replace sequential numeric IDs with opaque UUIDs as defense in depth."
+    ],
+    "remediationActionId": "patch_idor",
+    "detectionHint": "Query http://api.nexbank.sim/api/v1/accounts/1002 using curl or NexBank API Explorer."
+  },
+  {
+    "id": "nb-v-dev",
+    "envId": "nexbank",
+    "hostId": "nb-api",
+    "title": "Exposed Development Endpoint (/api/dev/debug)",
+    "category": "Configuration",
+    "severity": "high",
+    "cvss": 7.5,
+    "cwe": "CWE-489",
+    "status": "open",
+    "description": "An unauthenticated debug endpoint exposes internal service topology and environment flags.",
+    "impact": "Gives attackers internal hostnames, version info, and diagnostic configuration details.",
+    "remediationSteps": [
+      "Disable debug routes in production builds.",
+      "Enforce authentication and internal network ACLs."
+    ],
+    "remediationActionId": "disable_dev_endpoints",
+    "detectionHint": "Discover with gobuster dir -u http://api.nexbank.sim or curl http://api.nexbank.sim/api/dev/debug."
+  },
+  {
+    "id": "nb-v-rbac",
+    "envId": "nexbank",
+    "hostId": "nb-portal",
+    "title": "Weak Access Control on Employee Portal",
+    "category": "Access Control",
+    "severity": "high",
+    "cvss": 8,
+    "cwe": "CWE-863",
+    "status": "open",
+    "description": "portal.nexbank.sim trusts a client-modifiable role indicator and lacks strict network allowlisting.",
+    "impact": "Could allow non-privileged sessions to inspect staff audit views.",
+    "remediationSteps": [
+      "Validate RBAC roles strictly server-side.",
+      "Restrict portal access to VPN/admin VLAN with MFA."
+    ],
+    "remediationActionId": "enable_mfa",
+    "detectionHint": "Inspect employee portal routes in NexBank app or scan 10.88.0.15."
+  },
+  {
+    "id": "nb-v-auth",
+    "envId": "nexbank",
+    "hostId": "nb-auth",
+    "title": "Weak MD5 Customer Password Hashes & Missing MFA",
+    "category": "Cryptography",
+    "severity": "high",
+    "cvss": 7.8,
+    "cwe": "CWE-328",
+    "status": "open",
+    "description": "Legacy synthetic accounts use unsalted MD5 hashes without multi-factor authentication.",
+    "impact": "Offline dictionary attacks recover weak passwords rapidly if hashes are exposed.",
+    "remediationSteps": [
+      "Migrate to salted Argon2id or bcrypt.",
+      "Require MFA for customer and employee logins."
+    ],
+    "remediationActionId": "harden_passwords",
+    "detectionHint": "Run john or hashcat on ~/labs/nexbank_hashes.txt."
+  },
+  {
+    "id": "nb-v-db-acl",
+    "envId": "nexbank",
+    "hostId": "nb-db-cust",
+    "title": "Incorrect Database Network Permissions (Port 3306 Open)",
+    "category": "Database",
+    "severity": "high",
+    "cvss": 7.9,
+    "cwe": "CWE-284",
+    "status": "open",
+    "description": "Customer database MySQL port 3306 is reachable from the entire 10.88.0.0/24 segment.",
+    "impact": "Expands lateral movement blast radius from web or workstation tiers.",
+    "remediationSteps": [
+      "Deny direct MySQL access from untrusted hosts via firewall.",
+      "Allow only api.nexbank.sim over TLS."
+    ],
+    "remediationActionId": "restrict_nexbank_db",
+    "detectionHint": "Run nmap -sV 10.88.0.30."
+  },
+  {
+    "id": "nb-v-headers",
+    "envId": "nexbank",
+    "hostId": "nb-web",
+    "title": "Missing HTTP Security Headers on NexBank Web",
+    "category": "Configuration",
+    "severity": "medium",
+    "cvss": 5.4,
+    "cwe": "CWE-693",
+    "status": "open",
+    "description": "CSP, HSTS, X-Frame-Options, and X-Content-Type-Options are absent on web.nexbank.sim.",
+    "impact": "Increases clickjacking, protocol downgrade, and injected script exposure.",
+    "remediationSteps": [
+      "Configure CSP, HSTS, X-Frame-Options: DENY, X-Content-Type-Options: nosniff, and Referrer-Policy."
+    ],
+    "remediationActionId": "enable_security_headers",
+    "detectionHint": "Run curl -I http://web.nexbank.sim or nikto -h http://web.nexbank.sim."
+  },
+  {
+    "id": "hn-v-router-creds",
+    "envId": "homenet",
+    "hostId": "hn-router",
+    "title": "Default Router Administrative Credentials",
+    "category": "Authentication",
+    "severity": "high",
+    "cvss": 8.6,
+    "cwe": "CWE-798",
+    "status": "open",
+    "description": "router-home.sim still uses vendor default admin login over unencrypted HTTP.",
+    "impact": "Allows full router takeover, DNS tampering, and firewall disabling from local devices.",
+    "remediationSteps": [
+      "Change default router password to a strong unique passphrase.",
+      "Enable HTTPS-only administration."
+    ],
+    "remediationActionId": "change_default_creds",
+    "detectionHint": "Inspect 192.168.100.1 via curl or nmap."
+  },
+  {
+    "id": "hn-v-wep",
+    "envId": "homenet",
+    "hostId": "hn-ap",
+    "title": "Weak WEP Encryption & WPS Enabled on Legacy-IoT",
+    "category": "Wireless",
+    "severity": "critical",
+    "cvss": 9.1,
+    "cwe": "CWE-327",
+    "status": "open",
+    "description": "The Legacy-IoT SSID uses obsolete WEP encryption with WPS PIN setup active.",
+    "impact": "Attackers within radio range can recover access keys and join the home IoT segment.",
+    "remediationSteps": [
+      "Replace WEP with WPA2-CCMP or WPA3-SAE.",
+      "Disable WPS immediately.",
+      "Isolate IoT on a dedicated VLAN."
+    ],
+    "remediationActionId": "harden_wifi",
+    "detectionHint": "Run airodump-ng wlan0mon or iwlist wlan0 scan."
+  },
+  {
+    "id": "hn-v-open-wifi",
+    "envId": "homenet",
+    "hostId": "hn-ap",
+    "title": "Unencrypted Open Guest Wi-Fi Network",
+    "category": "Wireless",
+    "severity": "medium",
+    "cvss": 6.1,
+    "cwe": "CWE-319",
+    "status": "open",
+    "description": "HomeNet-Guest broadcasts without link-layer encryption or client isolation.",
+    "impact": "Local eavesdroppers can observe unencrypted metadata and target adjacent guest devices.",
+    "remediationSteps": [
+      "Enable WPA2/WPA3 passphrase on the guest network.",
+      "Enable AP client isolation."
+    ],
+    "remediationActionId": "harden_wifi",
+    "detectionHint": "Run airodump-ng wlan0mon to inspect SSID encryption modes."
+  },
+  {
+    "id": "hn-v-telnet",
+    "envId": "homenet",
+    "hostId": "hn-cam",
+    "title": "Cleartext Telnet Exposed on Smart Camera",
+    "category": "Network",
+    "severity": "high",
+    "cvss": 7.5,
+    "cwe": "CWE-319",
+    "status": "open",
+    "description": "cam-porch.sim exposes TCP port 23 (Telnet) transmitting credentials in cleartext.",
+    "impact": "Risk of unauthorized camera feed access and IoT botnet recruitment.",
+    "remediationSteps": [
+      "Disable Telnet on the camera.",
+      "Block port 23 at the router firewall."
+    ],
+    "remediationActionId": "disable_iot_telnet",
+    "detectionHint": "Scan 192.168.100.20 with nmap -sV."
+  },
+  {
+    "id": "hn-v-mqtt",
+    "envId": "homenet",
+    "hostId": "hn-therm",
+    "title": "Unencrypted MQTT Telemetry on Smart Thermostat",
+    "category": "Configuration",
+    "severity": "medium",
+    "cvss": 5.5,
+    "cwe": "CWE-319",
+    "status": "open",
+    "description": "thermostat-hall.sim serves MQTT on port 1883 without TLS or client authentication.",
+    "impact": "Local devices can read or spoof home occupancy/temperature messages.",
+    "remediationSteps": [
+      "Migrate MQTT to port 8883 with TLS and per-device certificates."
+    ],
+    "remediationActionId": "harden_mqtt",
+    "detectionHint": "Scan 192.168.100.21 with nmap."
+  },
+  {
+    "id": "vs-v-sqli",
+    "envId": "vulnshop",
+    "hostId": "vs-app",
+    "title": "SQL Injection in Product Search & Login",
+    "category": "Database",
+    "severity": "critical",
+    "cvss": 9.8,
+    "cwe": "CWE-89",
+    "status": "open",
+    "description": "Search and login forms concatenate raw input into simulated SQL queries.",
+    "impact": "Permits authentication bypass and synthetic user table disclosure.",
+    "remediationSteps": [
+      "Switch to parameterized prepared statements.",
+      "Enforce least-privilege database accounts."
+    ],
+    "remediationActionId": "patch_sqli",
+    "detectionHint": "Test ' OR '1'='1 in VulnShop search or run sqlmap -u http://app.vulnshop.sim/search?q=jacket."
+  },
+  {
+    "id": "vs-v-xss",
+    "envId": "vulnshop",
+    "hostId": "vs-app",
+    "title": "Cross-Site Scripting (XSS) in Search & Reviews",
+    "category": "Web",
+    "severity": "high",
+    "cvss": 7.4,
+    "cwe": "CWE-79",
+    "status": "open",
+    "description": "Untrusted review and search strings are reflected without contextual output encoding.",
+    "impact": "Allows malicious scripts to hijack non-HttpOnly session cookies or deface the storefront.",
+    "remediationSteps": [
+      "Contextually encode all untrusted output.",
+      "Deploy a strict Content-Security-Policy.",
+      "Set HttpOnly on session cookies."
+    ],
+    "remediationActionId": "patch_xss",
+    "detectionHint": "Submit <script>alert(1)</script> in VulnShop search or product review box (sandboxed demo)."
+  },
+  {
+    "id": "vs-v-idor",
+    "envId": "vulnshop",
+    "hostId": "vs-app",
+    "title": "IDOR on User Profile API (/api/users/:id)",
+    "category": "Access Control",
+    "severity": "high",
+    "cvss": 7.5,
+    "cwe": "CWE-639",
+    "status": "open",
+    "description": "Profile endpoint exposes synthetic user emails and roles without checking caller ownership.",
+    "impact": "Enumerating user IDs exposes personal account metadata.",
+    "remediationSteps": [
+      "Authorize every object access against the authenticated session user ID."
+    ],
+    "remediationActionId": "patch_idor",
+    "detectionHint": "Run curl http://app.vulnshop.sim/api/users/1 and /api/users/2."
+  },
+  {
+    "id": "vs-v-csrf",
+    "envId": "vulnshop",
+    "hostId": "vs-app",
+    "title": "Missing CSRF Token on Email Update Form",
+    "category": "Web",
+    "severity": "medium",
+    "cvss": 6.5,
+    "cwe": "CWE-352",
+    "status": "open",
+    "description": "Account email update accepts cross-origin state-changing requests with no anti-CSRF token or SameSite=Strict cookie.",
+    "impact": "A third-party page could trigger unwanted account changes in an authenticated browser.",
+    "remediationSteps": [
+      "Validate synchronizer CSRF tokens on POST/PUT requests.",
+      "Set SameSite=Lax/Strict on session cookies."
+    ],
+    "remediationActionId": "patch_csrf",
+    "detectionHint": "Inspect email change request headers inside VulnShop HTTP inspector or burpsuite."
+  },
+  {
+    "id": "vs-v-headers",
+    "envId": "vulnshop",
+    "hostId": "vs-app",
+    "title": "Missing Security Headers on Storefront",
+    "category": "Configuration",
+    "severity": "medium",
+    "cvss": 5.3,
+    "cwe": "CWE-693",
+    "status": "open",
+    "description": "Responses lack CSP, HSTS, X-Frame-Options, and X-Content-Type-Options.",
+    "impact": "Weakens browser-side defense in depth against injection and framing attacks.",
+    "remediationSteps": [
+      "Add standard security headers in reverse proxy / Express middleware."
+    ],
+    "remediationActionId": "enable_security_headers",
+    "detectionHint": "Run curl -I http://app.vulnshop.sim or nikto -h http://app.vulnshop.sim."
+  },
+  {
+    "id": "vs-v-backup",
+    "envId": "vulnshop",
+    "hostId": "vs-app",
+    "title": "Exposed /admin-backup Directory",
+    "category": "Web",
+    "severity": "high",
+    "cvss": 7.1,
+    "cwe": "CWE-538",
+    "status": "open",
+    "description": "Legacy backup directory is enumerable at http://app.vulnshop.sim/admin-backup.",
+    "impact": "Leaks internal config hints and historical schema comments.",
+    "remediationSteps": [
+      "Remove backup archives from public web root.",
+      "Deny hidden/backup routes in web server config."
+    ],
+    "remediationActionId": "disable_dev_endpoints",
+    "detectionHint": "Run gobuster dir -u http://app.vulnshop.sim."
+  }
+]

@@ -38,9 +38,9 @@ jobs:
       - run: npm run version:check
       - run: npm run typecheck
       - run: npm run test:web
+      - run: npm run build:web
       - run: cargo test --workspace
       - run: cargo clippy --workspace --all-targets -- -D warnings
-      - run: npm run build:web
       - run: cargo build --release --workspace
 
       - name: Run compiled Linux CyberForge headless smoke & persistence test

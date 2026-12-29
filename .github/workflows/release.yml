@@ -42,8 +42,8 @@ jobs:
       - run: npm run version:check
       - run: npm run typecheck
       - run: npm run test:web
-      - run: cargo test --workspace
       - run: npm run build:web
+      - run: cargo test --workspace
 
   release-windows:
     name: Build, Verify & Publish Windows Release
@@ -103,15 +103,15 @@ jobs:
             $section = "See CHANGELOG.md for full details of CyberForge v$version."
           }
 
-          $notes = @"
-$section
-
-### Windows Installation
-- **Recommended Installer**: Download ``CyberForge-Setup-$version.exe`` (per-user NSIS install, no administrator privileges required, Start Menu & optional Desktop shortcuts, clean uninstall preserving user progress in ``%APPDATA%\CyberForge``).
-- **Standalone Portable Build**: Download ``CyberForge-Portable-$version.exe`` for zero-install execution (data stored beside executable in ``CyberForge-Data\``).
-- **Checksums**: Verify downloads against ``CyberForge-SHA256SUMS.txt``.
-"@
-          $notes | Set-Content -Path release-dist/RELEASE_NOTES.md -Encoding utf8
+          $notesLines = @(
+            $section
+            ""
+            "### Windows Installation"
+            "- **Recommended Installer**: Download ``CyberForge-Setup-$version.exe`` (per-user NSIS install, no administrator privileges required, Start Menu & Desktop shortcuts, clean uninstall preserving user progress in ``%APPDATA%\CyberForge``)."
+            "- **Standalone Portable Build**: Download ``CyberForge-Portable-$version.exe`` for zero-install execution (data stored beside executable in ``CyberForge-Data\``)."
+            "- **Checksums**: Verify downloads against ``CyberForge-SHA256SUMS.txt``."
+          )
+          ($notesLines -join "`n") | Set-Content -Path release-dist/RELEASE_NOTES.md -Encoding utf8
 
       - name: Verify installer, persistence, uninstall & portable exe
         shell: pwsh

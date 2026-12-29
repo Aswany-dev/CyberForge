@@ -1,0 +1,110 @@
+[
+  {
+    "id": "hash-c-1",
+    "envId": "corporate",
+    "account": "svc_backup",
+    "algorithm": "MD5",
+    "hash": "0c5c6b074b571085270f2e4563f44579",
+    "salted": false,
+    "plaintext": "backup2024",
+    "cracked": false,
+    "policyNote": "Unsalted MD5 is obsolete and vulnerable to rapid offline dictionary auditing."
+  },
+  {
+    "id": "hash-c-2",
+    "envId": "corporate",
+    "account": "j.carter",
+    "algorithm": "MD5",
+    "hash": "541964299fdf7446cd43adf5ea2c9cd8",
+    "salted": false,
+    "plaintext": "Summer2025!",
+    "cracked": false,
+    "policyNote": "Predictable seasonal password pattern stored with weak MD5."
+  },
+  {
+    "id": "hash-c-3",
+    "envId": "corporate",
+    "account": "m.lin",
+    "algorithm": "MD5",
+    "hash": "482c811da5d5b4bc6d497ffa98491e38",
+    "salted": false,
+    "plaintext": "password123",
+    "cracked": false,
+    "policyNote": "Top dictionary password — immediately blocked by modern password policies."
+  },
+  {
+    "id": "hash-c-4",
+    "envId": "corporate",
+    "account": "helpdesk",
+    "algorithm": "SHA1",
+    "hash": "8312d4efb3cb4ce747cf1cd02a385df2e23c4be3",
+    "salted": false,
+    "plaintext": "meridian1",
+    "cracked": false,
+    "policyNote": "Company name + digit in unsalted SHA-1."
+  },
+  {
+    "id": "hash-c-5",
+    "envId": "corporate",
+    "account": "dev_stage",
+    "algorithm": "MD5",
+    "hash": "3fc0a7acf087f549ac2b266baf94b8b1",
+    "salted": false,
+    "plaintext": "qwerty123",
+    "cracked": false,
+    "policyNote": "Keyboard walk pattern in unsalted MD5."
+  },
+  {
+    "id": "hash-c-6",
+    "envId": "corporate",
+    "account": "a.patel",
+    "algorithm": "bcrypt-sim",
+    "hash": "$2b$12$SYNT.7K9mPq2xV8nR4cW1eStrongSaltedExampleHash",
+    "salted": true,
+    "cracked": false,
+    "policyNote": "Proper slow salted adaptive hash (bcrypt cost 12) — resistant to dictionary attack."
+  },
+  {
+    "id": "hash-nb-1",
+    "envId": "nexbank",
+    "account": "nadia.mansour",
+    "algorithm": "MD5",
+    "hash": "b01a856e51361f01e75706d5ec916a5f",
+    "salted": false,
+    "plaintext": "nexbank123",
+    "cracked": false,
+    "policyNote": "Brand-based weak password in unsalted MD5."
+  },
+  {
+    "id": "hash-nb-2",
+    "envId": "nexbank",
+    "account": "tariq.hassan",
+    "algorithm": "MD5",
+    "hash": "201f00b5ca5d65a1c118e5e32431514c",
+    "salted": false,
+    "plaintext": "welcome1",
+    "cracked": false,
+    "policyNote": "Common dictionary password stored insecurely."
+  },
+  {
+    "id": "hash-nb-3",
+    "envId": "nexbank",
+    "account": "elena.vance",
+    "algorithm": "MD5",
+    "hash": "0d107d09f5bbe40cade3de5c71e9e9b7",
+    "salted": false,
+    "plaintext": "letmein",
+    "cracked": false,
+    "policyNote": "Legacy weak credential lacking MFA."
+  },
+  {
+    "id": "hash-nb-4",
+    "envId": "nexbank",
+    "account": "omar.khalil",
+    "algorithm": "SHA256",
+    "hash": "266dc3e74edb8ac20cc6b04308647d9bcbaefcfc01f8fac0cff3df5743c5ed37",
+    "salted": true,
+    "cracked": false,
+    "policyNote": "High-entropy passphrase (note: Argon2id/bcrypt is preferred over raw SHA-256)."
+  }
+]

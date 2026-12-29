@@ -1,0 +1,450 @@
+[
+  {
+    "id": "tool-whois",
+    "name": "WHOIS",
+    "command": "whois",
+    "category": "Information Gathering",
+    "purpose": "Inspect domain registrant and allocated virtual IP range ownership.",
+    "introduction": "Passive reconnaissance utility returning ownership metadata for authorized scopes (restricted to .sim inside CyberForge).",
+    "syntax": "whois <domain.sim>",
+    "arguments": [
+      {
+        "flag": "<domain.sim>",
+        "description": "Simulated domain such as nexbank.sim or meridian.sim."
+      }
+    ],
+    "examples": [
+      {
+        "cmd": "whois nexbank.sim",
+        "note": "Displays synthetic organization & CIDR range."
+      }
+    ],
+    "commonErrors": [
+      "Querying real external domains (blocked by Isolation Guard)."
+    ],
+    "defensiveConsiderations": [
+      "Limit sensitive contact disclosures in public registry records; maintain clear asset inventories."
+    ],
+    "sampleEnvId": "nexbank"
+  },
+  {
+    "id": "tool-dig",
+    "name": "DiG",
+    "command": "dig",
+    "category": "Information Gathering",
+    "purpose": "Resolve DNS records inside the virtual lab zone.",
+    "introduction": "Domain Information Groper returns A records and authoritative zone mappings without altering target services.",
+    "syntax": "dig <fqdn.sim>",
+    "arguments": [
+      {
+        "flag": "<fqdn.sim>",
+        "description": "Target .sim hostname."
+      }
+    ],
+    "examples": [
+      {
+        "cmd": "dig api.nexbank.sim",
+        "note": "Maps NexBank API hostname to 10.88.0.20."
+      }
+    ],
+    "commonErrors": [
+      "Entering full http:// URL instead of bare hostname."
+    ],
+    "defensiveConsiderations": [
+      "Use split-horizon DNS so internal hostnames do not leak externally."
+    ],
+    "sampleEnvId": "nexbank"
+  },
+  {
+    "id": "tool-nmap",
+    "name": "Nmap",
+    "command": "nmap",
+    "category": "Network Discovery",
+    "purpose": "Discover live hosts, open ports, and service versions.",
+    "introduction": "Cornerstone authorized network scanner updating CyberForge Network Explorer live as hosts respond.",
+    "syntax": "nmap [-sn] [-sV] [-p ports] <target|subnet>",
+    "arguments": [
+      {
+        "flag": "-sn",
+        "description": "Host discovery sweep without port scanning."
+      },
+      {
+        "flag": "-sV",
+        "description": "Service and version detection."
+      },
+      {
+        "flag": "-p",
+        "description": "Comma-separated port filter."
+      }
+    ],
+    "examples": [
+      {
+        "cmd": "nmap -sn 10.42.0.0/24",
+        "note": "Discover Meridian corporate hosts."
+      },
+      {
+        "cmd": "nmap -sV 10.88.0.30",
+        "note": "Probe MySQL 3306 exposure on NexBank."
+      }
+    ],
+    "commonErrors": [
+      "Scanning public IPs outside the virtual sandbox."
+    ],
+    "defensiveConsiderations": [
+      "Segment VLANs, drop unused ports at firewalls, and alert on port-scan bursts in SIEM."
+    ],
+    "sampleEnvId": "corporate"
+  },
+  {
+    "id": "tool-traceroute",
+    "name": "Traceroute",
+    "command": "traceroute",
+    "category": "Network Discovery",
+    "purpose": "Visualize virtual router and firewall hops to a target.",
+    "introduction": "Maps Layer 3 paths between your analyst station and internal range zones.",
+    "syntax": "traceroute <target>",
+    "arguments": [
+      {
+        "flag": "<target>",
+        "description": "Virtual IP or .sim FQDN."
+      }
+    ],
+    "examples": [
+      {
+        "cmd": "traceroute 10.42.0.25",
+        "note": "Shows path to corporate DB host."
+      }
+    ],
+    "commonErrors": [
+      "Confusing filtered ICMP hops with unreachable subnets."
+    ],
+    "defensiveConsiderations": [
+      "Rate-limit ICMP TTL-exceeded replies on perimeter gateways."
+    ],
+    "sampleEnvId": "corporate"
+  },
+  {
+    "id": "tool-nikto",
+    "name": "Nikto",
+    "command": "nikto",
+    "category": "Vulnerability Assessment",
+    "purpose": "Audit HTTP security headers, server banners, and risky paths.",
+    "introduction": "Fast misconfiguration scanner ideal for checking baseline web hardening.",
+    "syntax": "nikto -h <url>",
+    "arguments": [
+      {
+        "flag": "-h",
+        "description": "Virtual target host or URL."
+      }
+    ],
+    "examples": [
+      {
+        "cmd": "nikto -h http://web.nexbank.sim",
+        "note": "Lists missing CSP/HSTS/XFO headers."
+      }
+    ],
+    "commonErrors": [
+      "Omitting the -h flag."
+    ],
+    "defensiveConsiderations": [
+      "Deploy standard security headers and suppress verbose server version banners."
+    ],
+    "sampleEnvId": "nexbank"
+  },
+  {
+    "id": "tool-msf",
+    "name": "Metasploit (Safe Sim)",
+    "command": "msfconsole",
+    "category": "Vulnerability Assessment",
+    "purpose": "Practice structured scanner module workflow safely.",
+    "introduction": "CyberForge includes harmless validation modules simulating search/use/set RHOSTS/check without real exploits.",
+    "syntax": "msfconsole [-x \"use ...; set RHOSTS ...; check\"]",
+    "arguments": [
+      {
+        "flag": "-x",
+        "description": "Execute semicolon-separated educational commands."
+      }
+    ],
+    "examples": [
+      {
+        "cmd": "msfconsole -x \"use auxiliary/scanner/http/http_header_audit; set RHOSTS 10.88.0.10; check\"",
+        "note": "Runs safe header audit."
+      }
+    ],
+    "commonErrors": [
+      "Expecting weaponized payloads — strictly excluded in CyberForge."
+    ],
+    "defensiveConsiderations": [
+      "Correlate high-volume scanner signatures with SOC alerts and vulnerability patching."
+    ],
+    "sampleEnvId": "nexbank"
+  },
+  {
+    "id": "tool-gobuster",
+    "name": "Gobuster",
+    "command": "gobuster",
+    "category": "Web Application Testing",
+    "purpose": "Discover hidden directories, admin backups, and debug routes.",
+    "introduction": "Simulates wordlist-driven HTTP path discovery against VulnShop, Corporate, and NexBank.",
+    "syntax": "gobuster dir -u <url> [-w wordlist]",
+    "arguments": [
+      {
+        "flag": "dir",
+        "description": "Directory enumeration mode."
+      },
+      {
+        "flag": "-u",
+        "description": "Target base URL."
+      },
+      {
+        "flag": "-w",
+        "description": "Wordlist path inside VFS."
+      }
+    ],
+    "examples": [
+      {
+        "cmd": "gobuster dir -u http://api.nexbank.sim -w ~/wordlists/dirs.txt",
+        "note": "Locates /api/dev/debug."
+      }
+    ],
+    "commonErrors": [
+      "Forgetting -u before the target URL."
+    ],
+    "defensiveConsiderations": [
+      "Remove stale backups and debug routes; enforce WAF rate limits."
+    ],
+    "sampleEnvId": "nexbank"
+  },
+  {
+    "id": "tool-sqlmap",
+    "name": "sqlmap",
+    "command": "sqlmap",
+    "category": "Web Application Testing",
+    "purpose": "Validate SQL injection exposure and patch effectiveness.",
+    "introduction": "Tests whether a query parameter is safely parameterized or vulnerable to simulated injection.",
+    "syntax": "sqlmap -u <url> [--dbs]",
+    "arguments": [
+      {
+        "flag": "-u",
+        "description": "Target URL including query string."
+      },
+      {
+        "flag": "--dbs",
+        "description": "Enumerate simulated database names when vulnerable."
+      }
+    ],
+    "examples": [
+      {
+        "cmd": "sqlmap -u http://web.nexbank.sim/api/transactions?q=coffee --dbs",
+        "note": "Checks NexBank transaction query."
+      }
+    ],
+    "commonErrors": [
+      "Running without a query parameter or against external sites."
+    ],
+    "defensiveConsiderations": [
+      "Always use prepared statements and least-privilege database roles."
+    ],
+    "sampleEnvId": "nexbank"
+  },
+  {
+    "id": "tool-burp",
+    "name": "Burp Suite (Sim)",
+    "command": "burpsuite",
+    "category": "Web Application Testing",
+    "purpose": "Inspect intercepted HTTP requests, headers, cookies, and flags.",
+    "introduction": "Synchronized directly with both CLI curl requests and live clicks inside NexBank / VulnShop target panels.",
+    "syntax": "burpsuite [--list|--inspect N]",
+    "arguments": [
+      {
+        "flag": "--list",
+        "description": "Show captured HTTP history."
+      },
+      {
+        "flag": "--inspect",
+        "description": "Expand request/response headers for entry N."
+      }
+    ],
+    "examples": [
+      {
+        "cmd": "burpsuite --inspect 1",
+        "note": "Examines the most recent captured HTTP exchange."
+      }
+    ],
+    "commonErrors": [
+      "Running before generating any simulated HTTP traffic."
+    ],
+    "defensiveConsiderations": [
+      "Review cookie flags (HttpOnly, Secure, SameSite) and auth headers routinely."
+    ],
+    "sampleEnvId": "vulnshop"
+  },
+  {
+    "id": "tool-john",
+    "name": "John the Ripper",
+    "command": "john",
+    "category": "Password Auditing",
+    "purpose": "Audit weak synthetic password hashes against a wordlist.",
+    "introduction": "Shows objectively why unsalted MD5/SHA-1 hashes fail rapidly while salted bcrypt resists.",
+    "syntax": "john <hashfile> [--wordlist=path]",
+    "arguments": [
+      {
+        "flag": "--wordlist",
+        "description": "Dictionary file path in virtual filesystem."
+      }
+    ],
+    "examples": [
+      {
+        "cmd": "john ~/labs/corp_hashes.txt --wordlist=~/wordlists/common.txt",
+        "note": "Audits corporate legacy hashes."
+      }
+    ],
+    "commonErrors": [
+      "Supplying a missing file path."
+    ],
+    "defensiveConsiderations": [
+      "Enforce Argon2id/bcrypt, long passphrases, and MFA everywhere."
+    ],
+    "sampleEnvId": "corporate"
+  },
+  {
+    "id": "tool-hashcat",
+    "name": "Hashcat",
+    "command": "hashcat",
+    "category": "Password Auditing",
+    "purpose": "Compare hash modes (-m) and dictionary resistance.",
+    "introduction": "Educational hash benchmarking view over CyberForge synthetic password samples.",
+    "syntax": "hashcat -m <mode> <hashfile> <wordlist>",
+    "arguments": [
+      {
+        "flag": "-m",
+        "description": "Hash algorithm code (0=MD5, 100=SHA1, 1400=SHA256)."
+      }
+    ],
+    "examples": [
+      {
+        "cmd": "hashcat -m 0 ~/labs/nexbank_hashes.txt ~/wordlists/common.txt",
+        "note": "Audits NexBank MD5 sample."
+      }
+    ],
+    "commonErrors": [
+      "Using an incorrect hash mode code."
+    ],
+    "defensiveConsiderations": [
+      "Audit regularly using authorized internal tests and retire legacy algorithms."
+    ],
+    "sampleEnvId": "nexbank"
+  },
+  {
+    "id": "tool-airodump",
+    "name": "airodump-ng",
+    "command": "airodump-ng",
+    "category": "Wireless Security",
+    "purpose": "Survey simulated Wi-Fi encryption modes and WPS settings.",
+    "introduction": "Zero real radio interaction — visualizes HomeNet SSIDs and shows WEP/OPEN/WPS weaknesses.",
+    "syntax": "airodump-ng wlan0mon",
+    "arguments": [
+      {
+        "flag": "wlan0mon",
+        "description": "Simulated monitor-mode interface."
+      }
+    ],
+    "examples": [
+      {
+        "cmd": "airodump-ng wlan0mon",
+        "note": "Reveals Legacy-IoT WEP + WPS exposure."
+      }
+    ],
+    "commonErrors": [
+      "Expecting real Wi-Fi card capture."
+    ],
+    "defensiveConsiderations": [
+      "Deploy WPA3-SAE or WPA2-CCMP, disable WPS, and isolate IoT SSIDs."
+    ],
+    "sampleEnvId": "homenet"
+  },
+  {
+    "id": "tool-tcpdump",
+    "name": "tcpdump",
+    "command": "tcpdump",
+    "category": "Traffic Analysis",
+    "purpose": "Stream recent simulated HTTP/network packet summaries.",
+    "introduction": "CLI packet view mirroring live simulated lab requests across virtual hosts.",
+    "syntax": "tcpdump [-n] [-c N]",
+    "arguments": [
+      {
+        "flag": "-c",
+        "description": "Limit number of displayed entries."
+      }
+    ],
+    "examples": [
+      {
+        "cmd": "tcpdump -n -c 10",
+        "note": "Shows last 10 simulated packet records."
+      }
+    ],
+    "commonErrors": [
+      "Trying to attach to real host interfaces."
+    ],
+    "defensiveConsiderations": [
+      "Encrypt sensitive protocols with TLS/SSH and monitor anomalous flows."
+    ],
+    "sampleEnvId": "nexbank"
+  },
+  {
+    "id": "tool-wireshark",
+    "name": "Wireshark / tshark",
+    "command": "wireshark",
+    "category": "Traffic Analysis",
+    "purpose": "Inspect captured packet logs in structured tabular format.",
+    "introduction": "Analyze either the live simulated capture buffer or saved lab log files.",
+    "syntax": "wireshark [-r file]",
+    "arguments": [
+      {
+        "flag": "-r",
+        "description": "Read a simulated packet capture file."
+      }
+    ],
+    "examples": [
+      {
+        "cmd": "wireshark -r ~/labs/packet_sample.log",
+        "note": "Reviews FTP, HTTP, SSH, and SQL packets."
+      }
+    ],
+    "commonErrors": [
+      "Forgetting -r when inspecting a saved capture file."
+    ],
+    "defensiveConsiderations": [
+      "Correlate packet timelines against SIEM auth and firewall logs."
+    ],
+    "sampleEnvId": "corporate"
+  },
+  {
+    "id": "tool-sha256",
+    "name": "sha256sum & stat",
+    "command": "sha256sum",
+    "category": "Digital Forensics",
+    "purpose": "Preserve integrity checksums and inspect MACB metadata.",
+    "introduction": "Foundational DFIR utilities confirming evidence files have remained untouched.",
+    "syntax": "sha256sum <file> | stat <file>",
+    "arguments": [
+      {
+        "flag": "<file>",
+        "description": "Virtual artifact path."
+      }
+    ],
+    "examples": [
+      {
+        "cmd": "sha256sum /tmp/.cache_export.tar",
+        "note": "Generates deterministic 64-hex SHA-256 digest."
+      }
+    ],
+    "commonErrors": [
+      "Running checksums after modifying the original file."
+    ],
+    "defensiveConsiderations": [
+      "Log every digest inside an immutable Chain of Custody record."
+    ],
+    "sampleEnvId": "corporate"
+  }
+]

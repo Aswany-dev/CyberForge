@@ -9,7 +9,8 @@ release-dist/
 *.db
 *.db-wal
 *.db-shm
-data/
+/data/
+!crates/cyberforge-core/data/
 .env
 .env.*
 !.env.example

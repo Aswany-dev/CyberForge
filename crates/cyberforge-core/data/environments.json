@@ -1,0 +1,1735 @@
+{
+  "corporate": {
+    "id": "corporate",
+    "name": "Meridian Tech Corp",
+    "shortName": "Corporate",
+    "tagline": "Internal enterprise network with servers, workstations, and SOC telemetry",
+    "description": "A fictional mid-sized engineering company running legacy file sharing, internal web apps, PostgreSQL storage, Active Directory simulation, and employee workstations.",
+    "subnet": "10.42.0.0/24",
+    "domain": "meridian.sim",
+    "difficulty": "standard",
+    "attackerIp": "10.42.0.5",
+    "securityHeaders": {
+      "csp": false,
+      "hsts": false,
+      "xFrameOptions": true,
+      "xContentTypeOptions": false,
+      "referrerPolicy": false
+    },
+    "mfaEnabled": false,
+    "passwordPolicyStrong": false,
+    "sqliPatched": false,
+    "idorPatched": false,
+    "xssPatched": false,
+    "csrfPatched": false,
+    "devEndpointDisabled": false,
+    "defaultCredsChanged": false,
+    "anonFtpDisabled": false,
+    "wirelessAps": [],
+    "hosts": [
+      {
+        "id": "corp-kali",
+        "envId": "corporate",
+        "hostname": "kali-analyst",
+        "fqdn": "kali.meridian.sim",
+        "ip": "10.42.0.5",
+        "role": "attacker",
+        "os": "Kali GNU/Linux",
+        "osVersion": "2026.4 (Simulated)",
+        "zone": "external",
+        "interfaces": [
+          {
+            "name": "eth0",
+            "ip": "10.42.0.5",
+            "subnet": "255.255.255.0",
+            "mac": "02:CF:42:00:00:05",
+            "up": true
+          }
+        ],
+        "services": [],
+        "securityStatus": "secure",
+        "discovered": true,
+        "portsScanned": true,
+        "x": 90,
+        "y": 260,
+        "description": "Isolated CyberForge assessment workstation with Kali simulation tools."
+      },
+      {
+        "id": "corp-rtr",
+        "envId": "corporate",
+        "hostname": "rtr-core",
+        "fqdn": "rtr-core.meridian.sim",
+        "ip": "10.42.0.1",
+        "role": "router",
+        "os": "MeridianOS Router",
+        "osVersion": "6.4",
+        "zone": "external",
+        "interfaces": [
+          {
+            "name": "eth0",
+            "ip": "10.42.0.1",
+            "subnet": "255.255.255.0",
+            "mac": "02:CF:42:00:00:01",
+            "up": true
+          }
+        ],
+        "services": [
+          {
+            "port": 53,
+            "protocol": "udp",
+            "state": "open",
+            "service": "domain",
+            "version": "dnsmasq 2.89",
+            "banner": "DNS forwarder",
+            "encrypted": false
+          },
+          {
+            "port": 22,
+            "protocol": "tcp",
+            "state": "filtered",
+            "service": "ssh",
+            "version": "OpenSSH 9.3",
+            "banner": "SSH-2.0-OpenSSH_9.3",
+            "encrypted": true
+          }
+        ],
+        "securityStatus": "secure",
+        "discovered": true,
+        "portsScanned": false,
+        "x": 240,
+        "y": 260,
+        "description": "Core virtual router segmenting external assessment VLAN from Meridian HQ."
+      },
+      {
+        "id": "corp-fw",
+        "envId": "corporate",
+        "hostname": "fw-corp",
+        "fqdn": "fw-corp.meridian.sim",
+        "ip": "10.42.0.2",
+        "role": "firewall",
+        "os": "ForgeWall",
+        "osVersion": "4.1",
+        "zone": "dmz",
+        "interfaces": [
+          {
+            "name": "eth0",
+            "ip": "10.42.0.2",
+            "subnet": "255.255.255.0",
+            "mac": "02:CF:42:00:00:02",
+            "up": true
+          }
+        ],
+        "services": [
+          {
+            "port": 443,
+            "protocol": "tcp",
+            "state": "filtered",
+            "service": "https-admin",
+            "version": "ForgeWall UI",
+            "banner": "Restricted management",
+            "encrypted": true
+          }
+        ],
+        "securityStatus": "secure",
+        "discovered": false,
+        "portsScanned": false,
+        "x": 380,
+        "y": 260,
+        "description": "Perimeter stateful firewall enforcing virtual ACL rules."
+      },
+      {
+        "id": "corp-web",
+        "envId": "corporate",
+        "hostname": "web01",
+        "fqdn": "web01.meridian.sim",
+        "ip": "10.42.0.15",
+        "role": "web",
+        "os": "Ubuntu Linux",
+        "osVersion": "22.04 LTS",
+        "zone": "dmz",
+        "interfaces": [
+          {
+            "name": "eth0",
+            "ip": "10.42.0.15",
+            "subnet": "255.255.255.0",
+            "mac": "02:CF:42:00:00:15",
+            "up": true
+          }
+        ],
+        "services": [
+          {
+            "port": 22,
+            "protocol": "tcp",
+            "state": "open",
+            "service": "ssh",
+            "version": "OpenSSH 8.2p1",
+            "banner": "SSH-2.0-OpenSSH_8.2p1 Ubuntu",
+            "encrypted": true,
+            "vulnerabilityIds": [
+              "corp-v-ssh"
+            ]
+          },
+          {
+            "port": 80,
+            "protocol": "tcp",
+            "state": "open",
+            "service": "http",
+            "version": "Apache httpd 2.4.49",
+            "banner": "Apache/2.4.49 (Ubuntu)",
+            "encrypted": false,
+            "vulnerabilityIds": [
+              "corp-v-http-hdr",
+              "corp-v-backup"
+            ]
+          },
+          {
+            "port": 443,
+            "protocol": "tcp",
+            "state": "open",
+            "service": "https",
+            "version": "Apache httpd 2.4.49",
+            "banner": "TLS 1.2 Meridian Intranet",
+            "encrypted": true
+          }
+        ],
+        "securityStatus": "vulnerable",
+        "discovered": false,
+        "portsScanned": false,
+        "x": 540,
+        "y": 120,
+        "description": "Company intranet web server hosting internal docs and status dashboard."
+      },
+      {
+        "id": "corp-files",
+        "envId": "corporate",
+        "hostname": "files01",
+        "fqdn": "files01.meridian.sim",
+        "ip": "10.42.0.20",
+        "role": "files",
+        "os": "Debian Linux",
+        "osVersion": "11 (Bullseye)",
+        "zone": "internal",
+        "interfaces": [
+          {
+            "name": "eth0",
+            "ip": "10.42.0.20",
+            "subnet": "255.255.255.0",
+            "mac": "02:CF:42:00:00:20",
+            "up": true
+          }
+        ],
+        "services": [
+          {
+            "port": 21,
+            "protocol": "tcp",
+            "state": "open",
+            "service": "ftp",
+            "version": "vsftpd 3.0.3 (anon enabled)",
+            "banner": "220 Meridian FTP Ready",
+            "encrypted": false,
+            "vulnerabilityIds": [
+              "corp-v-ftp"
+            ]
+          },
+          {
+            "port": 445,
+            "protocol": "tcp",
+            "state": "open",
+            "service": "smb",
+            "version": "Samba 4.13.13",
+            "banner": "SMB2 meridian-share",
+            "encrypted": false
+          },
+          {
+            "port": 22,
+            "protocol": "tcp",
+            "state": "open",
+            "service": "ssh",
+            "version": "OpenSSH 8.4p1",
+            "banner": "SSH-2.0-OpenSSH_8.4p1",
+            "encrypted": true
+          }
+        ],
+        "securityStatus": "vulnerable",
+        "discovered": false,
+        "portsScanned": false,
+        "x": 540,
+        "y": 260,
+        "description": "Legacy file server storing engineering archives and backup drops."
+      },
+      {
+        "id": "corp-dc",
+        "envId": "corporate",
+        "hostname": "dc01",
+        "fqdn": "dc01.meridian.sim",
+        "ip": "10.42.0.10",
+        "role": "dc",
+        "os": "Windows Server (Sim)",
+        "osVersion": "2022",
+        "zone": "internal",
+        "interfaces": [
+          {
+            "name": "eth0",
+            "ip": "10.42.0.10",
+            "subnet": "255.255.255.0",
+            "mac": "02:CF:42:00:00:10",
+            "up": true
+          }
+        ],
+        "services": [
+          {
+            "port": 53,
+            "protocol": "tcp",
+            "state": "open",
+            "service": "domain",
+            "version": "SimAD DNS",
+            "banner": "meridian.sim zone",
+            "encrypted": false
+          },
+          {
+            "port": 88,
+            "protocol": "tcp",
+            "state": "open",
+            "service": "kerberos",
+            "version": "Kerberos v5",
+            "banner": "KDC MERIDIAN.SIM",
+            "encrypted": true
+          },
+          {
+            "port": 389,
+            "protocol": "tcp",
+            "state": "open",
+            "service": "ldap",
+            "version": "OpenLDAP-Sim",
+            "banner": "dc=meridian,dc=sim",
+            "encrypted": false
+          }
+        ],
+        "securityStatus": "warning",
+        "discovered": false,
+        "portsScanned": false,
+        "x": 540,
+        "y": 400,
+        "description": "Simulated domain controller providing identity and DNS records."
+      },
+      {
+        "id": "corp-db",
+        "envId": "corporate",
+        "hostname": "db01",
+        "fqdn": "db01.meridian.sim",
+        "ip": "10.42.0.25",
+        "role": "database",
+        "os": "Ubuntu Linux",
+        "osVersion": "22.04 LTS",
+        "zone": "data",
+        "interfaces": [
+          {
+            "name": "eth0",
+            "ip": "10.42.0.25",
+            "subnet": "255.255.255.0",
+            "mac": "02:CF:42:00:00:25",
+            "up": true
+          }
+        ],
+        "services": [
+          {
+            "port": 5432,
+            "protocol": "tcp",
+            "state": "open",
+            "service": "postgresql",
+            "version": "PostgreSQL 14.9",
+            "banner": "Exposed to internal VLAN",
+            "encrypted": false,
+            "vulnerabilityIds": [
+              "corp-v-db"
+            ]
+          },
+          {
+            "port": 22,
+            "protocol": "tcp",
+            "state": "filtered",
+            "service": "ssh",
+            "version": "OpenSSH 9.0",
+            "banner": "SSH-2.0-OpenSSH_9.0",
+            "encrypted": true
+          }
+        ],
+        "securityStatus": "vulnerable",
+        "discovered": false,
+        "portsScanned": false,
+        "x": 740,
+        "y": 160,
+        "description": "Primary corporate database storing employee directory and asset inventory."
+      },
+      {
+        "id": "corp-ws-alice",
+        "envId": "corporate",
+        "hostname": "ws-alice",
+        "fqdn": "ws-alice.meridian.sim",
+        "ip": "10.42.0.30",
+        "role": "workstation",
+        "os": "Ubuntu Desktop",
+        "osVersion": "24.04",
+        "zone": "internal",
+        "interfaces": [
+          {
+            "name": "eth0",
+            "ip": "10.42.0.30",
+            "subnet": "255.255.255.0",
+            "mac": "02:CF:42:00:00:30",
+            "up": true
+          }
+        ],
+        "services": [
+          {
+            "port": 22,
+            "protocol": "tcp",
+            "state": "open",
+            "service": "ssh",
+            "version": "OpenSSH 9.6p1",
+            "banner": "SSH-2.0-OpenSSH_9.6p1",
+            "encrypted": true
+          }
+        ],
+        "securityStatus": "compromised",
+        "discovered": false,
+        "portsScanned": false,
+        "x": 740,
+        "y": 300,
+        "description": "Finance analyst workstation flagged for suspicious cron job and staged archive.",
+        "owner": "Alice Morgan (Synthetic)"
+      },
+      {
+        "id": "corp-ws-bob",
+        "envId": "corporate",
+        "hostname": "ws-bob",
+        "fqdn": "ws-bob.meridian.sim",
+        "ip": "10.42.0.31",
+        "role": "workstation",
+        "os": "Linux Desktop",
+        "osVersion": "24.04",
+        "zone": "internal",
+        "interfaces": [
+          {
+            "name": "eth0",
+            "ip": "10.42.0.31",
+            "subnet": "255.255.255.0",
+            "mac": "02:CF:42:00:00:31",
+            "up": true
+          }
+        ],
+        "services": [],
+        "securityStatus": "secure",
+        "discovered": false,
+        "portsScanned": false,
+        "x": 740,
+        "y": 420,
+        "description": "Developer workstation running standard endpoint controls.",
+        "owner": "Bob Chen (Synthetic)"
+      },
+      {
+        "id": "corp-soc",
+        "envId": "corporate",
+        "hostname": "soc01",
+        "fqdn": "soc01.meridian.sim",
+        "ip": "10.42.0.50",
+        "role": "siem",
+        "os": "ForgeSIEM",
+        "osVersion": "2.3",
+        "zone": "management",
+        "interfaces": [
+          {
+            "name": "eth0",
+            "ip": "10.42.0.50",
+            "subnet": "255.255.255.0",
+            "mac": "02:CF:42:00:00:50",
+            "up": true
+          }
+        ],
+        "services": [
+          {
+            "port": 443,
+            "protocol": "tcp",
+            "state": "open",
+            "service": "https",
+            "version": "ForgeSIEM Console",
+            "banner": "SIEM Telemetry Collector",
+            "encrypted": true
+          },
+          {
+            "port": 514,
+            "protocol": "udp",
+            "state": "open",
+            "service": "syslog",
+            "version": "rsyslog-tls",
+            "banner": "Central log receiver",
+            "encrypted": false
+          }
+        ],
+        "securityStatus": "secure",
+        "discovered": false,
+        "portsScanned": false,
+        "x": 900,
+        "y": 260,
+        "description": "Central logging and detection server feeding the CyberForge SOC console."
+      }
+    ],
+    "links": [
+      {
+        "id": "cl-1",
+        "fromHostId": "corp-kali",
+        "toHostId": "corp-rtr",
+        "label": "Assessment VLAN"
+      },
+      {
+        "id": "cl-2",
+        "fromHostId": "corp-rtr",
+        "toHostId": "corp-fw",
+        "label": "WAN-DMZ"
+      },
+      {
+        "id": "cl-3",
+        "fromHostId": "corp-fw",
+        "toHostId": "corp-web",
+        "label": "DMZ"
+      },
+      {
+        "id": "cl-4",
+        "fromHostId": "corp-fw",
+        "toHostId": "corp-files",
+        "label": "Internal"
+      },
+      {
+        "id": "cl-5",
+        "fromHostId": "corp-fw",
+        "toHostId": "corp-dc",
+        "label": "Identity"
+      },
+      {
+        "id": "cl-6",
+        "fromHostId": "corp-web",
+        "toHostId": "corp-db",
+        "label": "SQL",
+        "encrypted": false
+      },
+      {
+        "id": "cl-7",
+        "fromHostId": "corp-files",
+        "toHostId": "corp-ws-alice",
+        "label": "SMB"
+      },
+      {
+        "id": "cl-8",
+        "fromHostId": "corp-dc",
+        "toHostId": "corp-ws-bob",
+        "label": "LDAP"
+      },
+      {
+        "id": "cl-9",
+        "fromHostId": "corp-db",
+        "toHostId": "corp-soc",
+        "label": "Logs"
+      },
+      {
+        "id": "cl-10",
+        "fromHostId": "corp-ws-alice",
+        "toHostId": "corp-soc",
+        "label": "EDR"
+      }
+    ],
+    "firewallRules": [
+      {
+        "id": "c-fw-1",
+        "envId": "corporate",
+        "order": 1,
+        "enabled": true,
+        "action": "allow",
+        "direction": "inbound",
+        "src": "any",
+        "dst": "10.42.0.15",
+        "port": "80,443",
+        "protocol": "tcp",
+        "comment": "Public intranet HTTP/HTTPS"
+      },
+      {
+        "id": "c-fw-2",
+        "envId": "corporate",
+        "order": 2,
+        "enabled": true,
+        "action": "allow",
+        "direction": "inbound",
+        "src": "10.42.0.0/24",
+        "dst": "10.42.0.20",
+        "port": "21,445,22",
+        "protocol": "tcp",
+        "comment": "Legacy file server access (overly permissive)"
+      },
+      {
+        "id": "c-fw-3",
+        "envId": "corporate",
+        "order": 3,
+        "enabled": true,
+        "action": "allow",
+        "direction": "inbound",
+        "src": "10.42.0.0/24",
+        "dst": "10.42.0.25",
+        "port": "5432",
+        "protocol": "tcp",
+        "comment": "Direct PostgreSQL access from VLAN (should restrict to web01)"
+      },
+      {
+        "id": "c-fw-4",
+        "envId": "corporate",
+        "order": 4,
+        "enabled": true,
+        "action": "deny",
+        "direction": "inbound",
+        "src": "any",
+        "dst": "10.42.0.2",
+        "port": "443",
+        "protocol": "tcp",
+        "comment": "Block external firewall admin access"
+      }
+    ]
+  },
+  "nexbank": {
+    "id": "nexbank",
+    "name": "NexBank Virtual Banking Environment",
+    "shortName": "NexBank",
+    "tagline": "Synthetic retail banking architecture for full-stack security assessment",
+    "description": "A realistic fictional banking infrastructure featuring a customer portal, employee dashboard, authentication service, internal JSON API, synthetic customer & transaction databases, and SIEM monitoring.",
+    "subnet": "10.88.0.0/24",
+    "domain": "nexbank.sim",
+    "difficulty": "standard",
+    "attackerIp": "10.88.0.5",
+    "securityHeaders": {
+      "csp": false,
+      "hsts": false,
+      "xFrameOptions": false,
+      "xContentTypeOptions": false,
+      "referrerPolicy": false
+    },
+    "mfaEnabled": false,
+    "passwordPolicyStrong": false,
+    "sqliPatched": false,
+    "idorPatched": false,
+    "xssPatched": false,
+    "csrfPatched": false,
+    "devEndpointDisabled": false,
+    "defaultCredsChanged": false,
+    "anonFtpDisabled": true,
+    "wirelessAps": [],
+    "hosts": [
+      {
+        "id": "nb-kali",
+        "envId": "nexbank",
+        "hostname": "kali-analyst",
+        "fqdn": "kali.nexbank.sim",
+        "ip": "10.88.0.5",
+        "role": "attacker",
+        "os": "Kali GNU/Linux",
+        "osVersion": "2026.4 (Simulated)",
+        "zone": "external",
+        "interfaces": [
+          {
+            "name": "eth0",
+            "ip": "10.88.0.5",
+            "subnet": "255.255.255.0",
+            "mac": "02:CF:88:00:00:05",
+            "up": true
+          }
+        ],
+        "services": [],
+        "securityStatus": "secure",
+        "discovered": true,
+        "portsScanned": true,
+        "x": 85,
+        "y": 250,
+        "description": "Authorized penetration-testing workstation for NexBank engagement."
+      },
+      {
+        "id": "nb-fw",
+        "envId": "nexbank",
+        "hostname": "fw-edge",
+        "fqdn": "fw-edge.nexbank.sim",
+        "ip": "10.88.0.1",
+        "role": "firewall",
+        "os": "BankGuard FW",
+        "osVersion": "5.0",
+        "zone": "dmz",
+        "interfaces": [
+          {
+            "name": "eth0",
+            "ip": "10.88.0.1",
+            "subnet": "255.255.255.0",
+            "mac": "02:CF:88:00:00:01",
+            "up": true
+          }
+        ],
+        "services": [
+          {
+            "port": 443,
+            "protocol": "tcp",
+            "state": "filtered",
+            "service": "https-mgmt",
+            "version": "BankGuard",
+            "banner": "Filtered",
+            "encrypted": true
+          }
+        ],
+        "securityStatus": "secure",
+        "discovered": true,
+        "portsScanned": false,
+        "x": 240,
+        "y": 250,
+        "description": "Edge firewall protecting NexBank DMZ and internal banking zones."
+      },
+      {
+        "id": "nb-web",
+        "envId": "nexbank",
+        "hostname": "web",
+        "fqdn": "web.nexbank.sim",
+        "ip": "10.88.0.10",
+        "role": "web",
+        "os": "Ubuntu Linux",
+        "osVersion": "22.04 LTS",
+        "zone": "dmz",
+        "interfaces": [
+          {
+            "name": "eth0",
+            "ip": "10.88.0.10",
+            "subnet": "255.255.255.0",
+            "mac": "02:CF:88:00:00:10",
+            "up": true
+          }
+        ],
+        "services": [
+          {
+            "port": 80,
+            "protocol": "tcp",
+            "state": "open",
+            "service": "http",
+            "version": "nginx 1.20.2",
+            "banner": "nginx/1.20.2 NexBank Web",
+            "encrypted": false,
+            "vulnerabilityIds": [
+              "nb-v-headers",
+              "nb-v-sqli"
+            ]
+          },
+          {
+            "port": 443,
+            "protocol": "tcp",
+            "state": "open",
+            "service": "https",
+            "version": "nginx 1.20.2",
+            "banner": "NexBank Retail Banking",
+            "encrypted": true,
+            "vulnerabilityIds": [
+              "nb-v-headers"
+            ]
+          }
+        ],
+        "securityStatus": "vulnerable",
+        "discovered": false,
+        "portsScanned": false,
+        "x": 420,
+        "y": 120,
+        "description": "Public NexBank website and customer online banking login."
+      },
+      {
+        "id": "nb-portal",
+        "envId": "nexbank",
+        "hostname": "portal",
+        "fqdn": "portal.nexbank.sim",
+        "ip": "10.88.0.15",
+        "role": "web",
+        "os": "Ubuntu Linux",
+        "osVersion": "22.04 LTS",
+        "zone": "internal",
+        "interfaces": [
+          {
+            "name": "eth0",
+            "ip": "10.88.0.15",
+            "subnet": "255.255.255.0",
+            "mac": "02:CF:88:00:00:15",
+            "up": true
+          }
+        ],
+        "services": [
+          {
+            "port": 8080,
+            "protocol": "tcp",
+            "state": "open",
+            "service": "http-proxy",
+            "version": "Node Express (Sim)",
+            "banner": "NexBank Employee Portal",
+            "encrypted": false,
+            "vulnerabilityIds": [
+              "nb-v-rbac"
+            ]
+          }
+        ],
+        "securityStatus": "vulnerable",
+        "discovered": false,
+        "portsScanned": false,
+        "x": 420,
+        "y": 250,
+        "description": "Internal employee operations portal and administrative dashboard."
+      },
+      {
+        "id": "nb-api",
+        "envId": "nexbank",
+        "hostname": "api",
+        "fqdn": "api.nexbank.sim",
+        "ip": "10.88.0.20",
+        "role": "api",
+        "os": "Alpine Linux",
+        "osVersion": "3.19",
+        "zone": "internal",
+        "interfaces": [
+          {
+            "name": "eth0",
+            "ip": "10.88.0.20",
+            "subnet": "255.255.255.0",
+            "mac": "02:CF:88:00:00:20",
+            "up": true
+          }
+        ],
+        "services": [
+          {
+            "port": 8000,
+            "protocol": "tcp",
+            "state": "open",
+            "service": "http-api",
+            "version": "NexAPI v1.4",
+            "banner": "JSON REST API",
+            "encrypted": false,
+            "vulnerabilityIds": [
+              "nb-v-idor",
+              "nb-v-dev"
+            ]
+          }
+        ],
+        "securityStatus": "vulnerable",
+        "discovered": false,
+        "portsScanned": false,
+        "x": 420,
+        "y": 380,
+        "description": "Core banking JSON API serving account lookups, transfers, and debug metrics."
+      },
+      {
+        "id": "nb-auth",
+        "envId": "nexbank",
+        "hostname": "auth",
+        "fqdn": "auth.nexbank.sim",
+        "ip": "10.88.0.25",
+        "role": "auth",
+        "os": "Ubuntu Linux",
+        "osVersion": "22.04 LTS",
+        "zone": "internal",
+        "interfaces": [
+          {
+            "name": "eth0",
+            "ip": "10.88.0.25",
+            "subnet": "255.255.255.0",
+            "mac": "02:CF:88:00:00:25",
+            "up": true
+          }
+        ],
+        "services": [
+          {
+            "port": 8443,
+            "protocol": "tcp",
+            "state": "open",
+            "service": "https-auth",
+            "version": "NexAuth 2.1",
+            "banner": "Token/Session Service",
+            "encrypted": true,
+            "vulnerabilityIds": [
+              "nb-v-auth"
+            ]
+          }
+        ],
+        "securityStatus": "warning",
+        "discovered": false,
+        "portsScanned": false,
+        "x": 620,
+        "y": 120,
+        "description": "Identity and session broker handling customer and staff authentication."
+      },
+      {
+        "id": "nb-db-cust",
+        "envId": "nexbank",
+        "hostname": "db-cust",
+        "fqdn": "db-cust.nexbank.sim",
+        "ip": "10.88.0.30",
+        "role": "database",
+        "os": "Debian Linux",
+        "osVersion": "12",
+        "zone": "data",
+        "interfaces": [
+          {
+            "name": "eth0",
+            "ip": "10.88.0.30",
+            "subnet": "255.255.255.0",
+            "mac": "02:CF:88:00:00:30",
+            "up": true
+          }
+        ],
+        "services": [
+          {
+            "port": 3306,
+            "protocol": "tcp",
+            "state": "open",
+            "service": "mysql",
+            "version": "MySQL 8.0.34",
+            "banner": "NexBank Customer DB",
+            "encrypted": false,
+            "vulnerabilityIds": [
+              "nb-v-db-acl"
+            ]
+          }
+        ],
+        "securityStatus": "vulnerable",
+        "discovered": false,
+        "portsScanned": false,
+        "x": 620,
+        "y": 250,
+        "description": "Synthetic customer profiles, account numbers, and hashed credentials."
+      },
+      {
+        "id": "nb-db-tx",
+        "envId": "nexbank",
+        "hostname": "db-tx",
+        "fqdn": "db-tx.nexbank.sim",
+        "ip": "10.88.0.35",
+        "role": "database",
+        "os": "Debian Linux",
+        "osVersion": "12",
+        "zone": "data",
+        "interfaces": [
+          {
+            "name": "eth0",
+            "ip": "10.88.0.35",
+            "subnet": "255.255.255.0",
+            "mac": "02:CF:88:00:00:35",
+            "up": true
+          }
+        ],
+        "services": [
+          {
+            "port": 5432,
+            "protocol": "tcp",
+            "state": "filtered",
+            "service": "postgresql",
+            "version": "PostgreSQL 15.4",
+            "banner": "Transaction Ledger",
+            "encrypted": true
+          }
+        ],
+        "securityStatus": "secure",
+        "discovered": false,
+        "portsScanned": false,
+        "x": 620,
+        "y": 380,
+        "description": "Synthetic transaction ledger queried by the NexBank web and API tiers."
+      },
+      {
+        "id": "nb-siem",
+        "envId": "nexbank",
+        "hostname": "siem",
+        "fqdn": "siem.nexbank.sim",
+        "ip": "10.88.0.40",
+        "role": "siem",
+        "os": "NexSIEM",
+        "osVersion": "3.0",
+        "zone": "management",
+        "interfaces": [
+          {
+            "name": "eth0",
+            "ip": "10.88.0.40",
+            "subnet": "255.255.255.0",
+            "mac": "02:CF:88:00:00:40",
+            "up": true
+          }
+        ],
+        "services": [
+          {
+            "port": 443,
+            "protocol": "tcp",
+            "state": "open",
+            "service": "https",
+            "version": "NexSIEM Collector",
+            "banner": "Security Monitoring",
+            "encrypted": true
+          }
+        ],
+        "securityStatus": "secure",
+        "discovered": false,
+        "portsScanned": false,
+        "x": 820,
+        "y": 250,
+        "description": "Bank security monitoring and fraud telemetry platform."
+      }
+    ],
+    "links": [
+      {
+        "id": "nl-1",
+        "fromHostId": "nb-kali",
+        "toHostId": "nb-fw",
+        "label": "Assessment"
+      },
+      {
+        "id": "nl-2",
+        "fromHostId": "nb-fw",
+        "toHostId": "nb-web",
+        "label": "HTTPS"
+      },
+      {
+        "id": "nl-3",
+        "fromHostId": "nb-fw",
+        "toHostId": "nb-portal",
+        "label": "Internal"
+      },
+      {
+        "id": "nl-4",
+        "fromHostId": "nb-fw",
+        "toHostId": "nb-api",
+        "label": "API"
+      },
+      {
+        "id": "nl-5",
+        "fromHostId": "nb-web",
+        "toHostId": "nb-auth",
+        "label": "Auth",
+        "encrypted": true
+      },
+      {
+        "id": "nl-6",
+        "fromHostId": "nb-portal",
+        "toHostId": "nb-db-cust",
+        "label": "SQL"
+      },
+      {
+        "id": "nl-7",
+        "fromHostId": "nb-api",
+        "toHostId": "nb-db-tx",
+        "label": "Ledger"
+      },
+      {
+        "id": "nl-8",
+        "fromHostId": "nb-db-cust",
+        "toHostId": "nb-siem",
+        "label": "Audit"
+      },
+      {
+        "id": "nl-9",
+        "fromHostId": "nb-api",
+        "toHostId": "nb-siem",
+        "label": "Logs"
+      }
+    ],
+    "firewallRules": [
+      {
+        "id": "nb-fw-1",
+        "envId": "nexbank",
+        "order": 1,
+        "enabled": true,
+        "action": "allow",
+        "direction": "inbound",
+        "src": "any",
+        "dst": "10.88.0.10",
+        "port": "80,443",
+        "protocol": "tcp",
+        "comment": "Customer web tier"
+      },
+      {
+        "id": "nb-fw-2",
+        "envId": "nexbank",
+        "order": 2,
+        "enabled": true,
+        "action": "allow",
+        "direction": "inbound",
+        "src": "10.88.0.0/24",
+        "dst": "10.88.0.15",
+        "port": "8080",
+        "protocol": "tcp",
+        "comment": "Employee portal (missing IP allowlist)"
+      },
+      {
+        "id": "nb-fw-3",
+        "envId": "nexbank",
+        "order": 3,
+        "enabled": true,
+        "action": "allow",
+        "direction": "inbound",
+        "src": "10.88.0.0/24",
+        "dst": "10.88.0.20",
+        "port": "8000",
+        "protocol": "tcp",
+        "comment": "Internal JSON API"
+      },
+      {
+        "id": "nb-fw-4",
+        "envId": "nexbank",
+        "order": 4,
+        "enabled": true,
+        "action": "allow",
+        "direction": "inbound",
+        "src": "10.88.0.0/24",
+        "dst": "10.88.0.30",
+        "port": "3306",
+        "protocol": "tcp",
+        "comment": "Overly permissive MySQL access"
+      }
+    ]
+  },
+  "homenet": {
+    "id": "homenet",
+    "name": "Personal Device Environment",
+    "shortName": "HomeNet",
+    "tagline": "Residential wireless network, router, smartphone, laptop, and IoT sensors",
+    "description": "A simulated home network showcasing personal device security, Wi-Fi encryption risks (WEP/Open/WPS vs WPA2/WPA3), default router credentials, and insecure smart-home protocols.",
+    "subnet": "192.168.100.0/24",
+    "domain": "homenet.sim",
+    "difficulty": "beginner",
+    "attackerIp": "192.168.100.5",
+    "securityHeaders": {
+      "csp": false,
+      "hsts": false,
+      "xFrameOptions": false,
+      "xContentTypeOptions": false,
+      "referrerPolicy": false
+    },
+    "mfaEnabled": false,
+    "passwordPolicyStrong": false,
+    "sqliPatched": true,
+    "idorPatched": true,
+    "xssPatched": true,
+    "csrfPatched": true,
+    "devEndpointDisabled": true,
+    "defaultCredsChanged": false,
+    "anonFtpDisabled": true,
+    "wirelessAps": [
+      {
+        "id": "ap-1",
+        "envId": "homenet",
+        "bssid": "02:1A:2B:3C:4D:01",
+        "ssid": "HomeNet-5G",
+        "channel": 36,
+        "frequency": "5 GHz",
+        "encryption": "WPA2-CCMP",
+        "wpsEnabled": false,
+        "signalDbm": -48,
+        "clients": 3,
+        "hidden": false,
+        "securityNotes": "Proper AES/CCMP encryption. Consider upgrading to WPA3-SAE if all clients support it.",
+        "remediated": true
+      },
+      {
+        "id": "ap-2",
+        "envId": "homenet",
+        "bssid": "02:1A:2B:3C:4D:02",
+        "ssid": "HomeNet-Guest",
+        "channel": 6,
+        "frequency": "2.4 GHz",
+        "encryption": "OPEN",
+        "wpsEnabled": false,
+        "signalDbm": -55,
+        "clients": 1,
+        "hidden": false,
+        "securityNotes": "Unencrypted open network allows passive traffic interception and rogue client access.",
+        "remediated": false
+      },
+      {
+        "id": "ap-3",
+        "envId": "homenet",
+        "bssid": "02:1A:2B:3C:4D:03",
+        "ssid": "Legacy-IoT",
+        "channel": 11,
+        "frequency": "2.4 GHz",
+        "encryption": "WEP",
+        "wpsEnabled": true,
+        "signalDbm": -62,
+        "clients": 2,
+        "hidden": false,
+        "securityNotes": "Broken WEP encryption plus WPS PIN enabled — trivially weakened against offline attacks.",
+        "remediated": false
+      }
+    ],
+    "hosts": [
+      {
+        "id": "hn-kali",
+        "envId": "homenet",
+        "hostname": "kali-audit",
+        "fqdn": "kali.homenet.sim",
+        "ip": "192.168.100.5",
+        "role": "attacker",
+        "os": "Kali GNU/Linux",
+        "osVersion": "2026.4 (Simulated)",
+        "zone": "external",
+        "interfaces": [
+          {
+            "name": "eth0",
+            "ip": "192.168.100.5",
+            "subnet": "255.255.255.0",
+            "mac": "02:CF:64:00:00:05",
+            "up": true
+          },
+          {
+            "name": "wlan0mon",
+            "ip": "0.0.0.0",
+            "subnet": "0.0.0.0",
+            "mac": "02:CF:64:AA:BB:05",
+            "up": true
+          }
+        ],
+        "services": [],
+        "securityStatus": "secure",
+        "discovered": true,
+        "portsScanned": true,
+        "x": 110,
+        "y": 260,
+        "description": "Wireless and personal device audit station."
+      },
+      {
+        "id": "hn-router",
+        "envId": "homenet",
+        "hostname": "router-home",
+        "fqdn": "router-home.sim",
+        "ip": "192.168.100.1",
+        "role": "router",
+        "os": "HomeLinkOS",
+        "osVersion": "2.1.4",
+        "zone": "dmz",
+        "interfaces": [
+          {
+            "name": "br0",
+            "ip": "192.168.100.1",
+            "subnet": "255.255.255.0",
+            "mac": "02:1A:2B:3C:4D:00",
+            "up": true
+          }
+        ],
+        "services": [
+          {
+            "port": 80,
+            "protocol": "tcp",
+            "state": "open",
+            "service": "http",
+            "version": "RouterAdmin 2.1",
+            "banner": "Default admin panel",
+            "encrypted": false,
+            "vulnerabilityIds": [
+              "hn-v-router-creds"
+            ]
+          },
+          {
+            "port": 53,
+            "protocol": "udp",
+            "state": "open",
+            "service": "domain",
+            "version": "dnsmasq",
+            "banner": "Local DNS",
+            "encrypted": false
+          }
+        ],
+        "securityStatus": "vulnerable",
+        "discovered": true,
+        "portsScanned": false,
+        "x": 320,
+        "y": 260,
+        "description": "Residential broadband gateway still configured with vendor default credentials."
+      },
+      {
+        "id": "hn-ap",
+        "envId": "homenet",
+        "hostname": "ap-livingroom",
+        "fqdn": "ap-livingroom.sim",
+        "ip": "192.168.100.2",
+        "role": "ap",
+        "os": "AirOS-Sim",
+        "osVersion": "3.0",
+        "zone": "internal",
+        "interfaces": [
+          {
+            "name": "wlan0",
+            "ip": "192.168.100.2",
+            "subnet": "255.255.255.0",
+            "mac": "02:1A:2B:3C:4D:01",
+            "up": true
+          }
+        ],
+        "services": [
+          {
+            "port": 80,
+            "protocol": "tcp",
+            "state": "open",
+            "service": "http",
+            "version": "AP Console",
+            "banner": "Wireless Config UI",
+            "encrypted": false,
+            "vulnerabilityIds": [
+              "hn-v-wep",
+              "hn-v-open-wifi"
+            ]
+          }
+        ],
+        "securityStatus": "vulnerable",
+        "discovered": false,
+        "portsScanned": false,
+        "x": 520,
+        "y": 260,
+        "description": "Dual-band access point broadcasting HomeNet-5G, Guest, and Legacy-IoT SSIDs."
+      },
+      {
+        "id": "hn-laptop",
+        "envId": "homenet",
+        "hostname": "laptop-alex",
+        "fqdn": "laptop-alex.sim",
+        "ip": "192.168.100.10",
+        "role": "workstation",
+        "os": "Ubuntu Desktop",
+        "osVersion": "24.04",
+        "zone": "internal",
+        "interfaces": [
+          {
+            "name": "wlan0",
+            "ip": "192.168.100.10",
+            "subnet": "255.255.255.0",
+            "mac": "02:CF:64:00:00:10",
+            "up": true
+          }
+        ],
+        "services": [],
+        "securityStatus": "secure",
+        "discovered": false,
+        "portsScanned": false,
+        "x": 720,
+        "y": 110,
+        "description": "Alex’s personal laptop with full disk encryption and host firewall enabled.",
+        "owner": "Alex Rivera (Synthetic)"
+      },
+      {
+        "id": "hn-phone",
+        "envId": "homenet",
+        "hostname": "phone-alex",
+        "fqdn": "phone-alex.sim",
+        "ip": "192.168.100.15",
+        "role": "phone",
+        "os": "MobileOS (Sim)",
+        "osVersion": "16",
+        "zone": "internal",
+        "interfaces": [
+          {
+            "name": "wlan0",
+            "ip": "192.168.100.15",
+            "subnet": "255.255.255.0",
+            "mac": "02:CF:64:00:00:15",
+            "up": true
+          }
+        ],
+        "services": [],
+        "securityStatus": "secure",
+        "discovered": false,
+        "portsScanned": false,
+        "x": 720,
+        "y": 210,
+        "description": "Personal smartphone connected to HomeNet-5G with automatic updates enabled."
+      },
+      {
+        "id": "hn-cam",
+        "envId": "homenet",
+        "hostname": "cam-porch",
+        "fqdn": "cam-porch.sim",
+        "ip": "192.168.100.20",
+        "role": "iot",
+        "os": "Embedded Linux",
+        "osVersion": "4.14",
+        "zone": "iot",
+        "interfaces": [
+          {
+            "name": "wlan0",
+            "ip": "192.168.100.20",
+            "subnet": "255.255.255.0",
+            "mac": "02:CF:64:00:00:20",
+            "up": true
+          }
+        ],
+        "services": [
+          {
+            "port": 23,
+            "protocol": "tcp",
+            "state": "open",
+            "service": "telnet",
+            "version": "BusyBox telnetd",
+            "banner": "IoT-Cam Login (cleartext)",
+            "encrypted": false,
+            "vulnerabilityIds": [
+              "hn-v-telnet"
+            ]
+          },
+          {
+            "port": 554,
+            "protocol": "tcp",
+            "state": "open",
+            "service": "rtsp",
+            "version": "RTSP 1.0",
+            "banner": "Unauthenticated video stream (sim)",
+            "encrypted": false
+          }
+        ],
+        "securityStatus": "vulnerable",
+        "discovered": false,
+        "portsScanned": false,
+        "x": 720,
+        "y": 325,
+        "description": "Smart porch camera joined to Legacy-IoT with exposed cleartext Telnet."
+      },
+      {
+        "id": "hn-therm",
+        "envId": "homenet",
+        "hostname": "thermostat-hall",
+        "fqdn": "thermostat-hall.sim",
+        "ip": "192.168.100.21",
+        "role": "iot",
+        "os": "RTOS-Sim",
+        "osVersion": "1.8",
+        "zone": "iot",
+        "interfaces": [
+          {
+            "name": "wlan0",
+            "ip": "192.168.100.21",
+            "subnet": "255.255.255.0",
+            "mac": "02:CF:64:00:00:21",
+            "up": true
+          }
+        ],
+        "services": [
+          {
+            "port": 1883,
+            "protocol": "tcp",
+            "state": "open",
+            "service": "mqtt",
+            "version": "Mosquitto 1.6 (no TLS)",
+            "banner": "MQTT broker",
+            "encrypted": false,
+            "vulnerabilityIds": [
+              "hn-v-mqtt"
+            ]
+          }
+        ],
+        "securityStatus": "warning",
+        "discovered": false,
+        "portsScanned": false,
+        "x": 720,
+        "y": 430,
+        "description": "Hallway smart thermostat publishing telemetry over unencrypted MQTT."
+      }
+    ],
+    "links": [
+      {
+        "id": "hl-1",
+        "fromHostId": "hn-kali",
+        "toHostId": "hn-router",
+        "label": "LAN"
+      },
+      {
+        "id": "hl-2",
+        "fromHostId": "hn-router",
+        "toHostId": "hn-ap",
+        "label": "Bridge"
+      },
+      {
+        "id": "hl-3",
+        "fromHostId": "hn-ap",
+        "toHostId": "hn-laptop",
+        "label": "WPA2",
+        "encrypted": true
+      },
+      {
+        "id": "hl-4",
+        "fromHostId": "hn-ap",
+        "toHostId": "hn-phone",
+        "label": "WPA2",
+        "encrypted": true
+      },
+      {
+        "id": "hl-5",
+        "fromHostId": "hn-ap",
+        "toHostId": "hn-cam",
+        "label": "WEP",
+        "encrypted": false
+      },
+      {
+        "id": "hl-6",
+        "fromHostId": "hn-ap",
+        "toHostId": "hn-therm",
+        "label": "WEP",
+        "encrypted": false
+      }
+    ],
+    "firewallRules": [
+      {
+        "id": "hn-fw-1",
+        "envId": "homenet",
+        "order": 1,
+        "enabled": true,
+        "action": "allow",
+        "direction": "inbound",
+        "src": "192.168.100.0/24",
+        "dst": "192.168.100.20",
+        "port": "23",
+        "protocol": "tcp",
+        "comment": "Unrestricted IoT Telnet access"
+      },
+      {
+        "id": "hn-fw-2",
+        "envId": "homenet",
+        "order": 2,
+        "enabled": true,
+        "action": "allow",
+        "direction": "inbound",
+        "src": "192.168.100.0/24",
+        "dst": "192.168.100.1",
+        "port": "80",
+        "protocol": "tcp",
+        "comment": "HTTP router admin page"
+      }
+    ]
+  },
+  "vulnshop": {
+    "id": "vulnshop",
+    "name": "VulnShop Web Application Lab",
+    "shortName": "VulnShop",
+    "tagline": "Deliberately vulnerable storefront for HTTP, SQLi, XSS, CSRF & IDOR practice",
+    "description": "An isolated e-commerce training target built to demonstrate how web vulnerabilities behave across HTTP requests, cookies, sessions, database queries, and defensive security headers.",
+    "subnet": "10.55.0.0/24",
+    "domain": "vulnshop.sim",
+    "difficulty": "beginner",
+    "attackerIp": "10.55.0.5",
+    "securityHeaders": {
+      "csp": false,
+      "hsts": false,
+      "xFrameOptions": false,
+      "xContentTypeOptions": false,
+      "referrerPolicy": false
+    },
+    "mfaEnabled": false,
+    "passwordPolicyStrong": false,
+    "sqliPatched": false,
+    "idorPatched": false,
+    "xssPatched": false,
+    "csrfPatched": false,
+    "devEndpointDisabled": false,
+    "defaultCredsChanged": false,
+    "anonFtpDisabled": true,
+    "wirelessAps": [],
+    "hosts": [
+      {
+        "id": "vs-kali",
+        "envId": "vulnshop",
+        "hostname": "kali-web",
+        "fqdn": "kali.vulnshop.sim",
+        "ip": "10.55.0.5",
+        "role": "attacker",
+        "os": "Kali GNU/Linux",
+        "osVersion": "2026.4 (Simulated)",
+        "zone": "external",
+        "interfaces": [
+          {
+            "name": "eth0",
+            "ip": "10.55.0.5",
+            "subnet": "255.255.255.0",
+            "mac": "02:CF:55:00:00:05",
+            "up": true
+          }
+        ],
+        "services": [],
+        "securityStatus": "secure",
+        "discovered": true,
+        "portsScanned": true,
+        "x": 130,
+        "y": 250,
+        "description": "Web assessment workstation with proxy inspection tools."
+      },
+      {
+        "id": "vs-gw",
+        "envId": "vulnshop",
+        "hostname": "gw",
+        "fqdn": "gw.vulnshop.sim",
+        "ip": "10.55.0.1",
+        "role": "router",
+        "os": "EdgeProxy",
+        "osVersion": "1.1",
+        "zone": "dmz",
+        "interfaces": [
+          {
+            "name": "eth0",
+            "ip": "10.55.0.1",
+            "subnet": "255.255.255.0",
+            "mac": "02:CF:55:00:00:01",
+            "up": true
+          }
+        ],
+        "services": [
+          {
+            "port": 80,
+            "protocol": "tcp",
+            "state": "open",
+            "service": "http",
+            "version": "haproxy",
+            "banner": "Reverse proxy",
+            "encrypted": false
+          }
+        ],
+        "securityStatus": "secure",
+        "discovered": true,
+        "portsScanned": false,
+        "x": 340,
+        "y": 250,
+        "description": "Lab gateway routing HTTP requests into VulnShop."
+      },
+      {
+        "id": "vs-app",
+        "envId": "vulnshop",
+        "hostname": "app",
+        "fqdn": "app.vulnshop.sim",
+        "ip": "10.55.0.10",
+        "role": "web",
+        "os": "Ubuntu Linux",
+        "osVersion": "22.04 LTS",
+        "zone": "dmz",
+        "interfaces": [
+          {
+            "name": "eth0",
+            "ip": "10.55.0.10",
+            "subnet": "255.255.255.0",
+            "mac": "02:CF:55:00:00:10",
+            "up": true
+          }
+        ],
+        "services": [
+          {
+            "port": 80,
+            "protocol": "tcp",
+            "state": "open",
+            "service": "http",
+            "version": "VulnShop 1.0 (Apache 2.4.52)",
+            "banner": "VulnShop Training App",
+            "encrypted": false,
+            "vulnerabilityIds": [
+              "vs-v-sqli",
+              "vs-v-xss",
+              "vs-v-idor",
+              "vs-v-csrf",
+              "vs-v-headers",
+              "vs-v-backup"
+            ]
+          },
+          {
+            "port": 22,
+            "protocol": "tcp",
+            "state": "open",
+            "service": "ssh",
+            "version": "OpenSSH 8.9p1",
+            "banner": "SSH-2.0-OpenSSH_8.9p1",
+            "encrypted": true
+          }
+        ],
+        "securityStatus": "vulnerable",
+        "discovered": false,
+        "portsScanned": false,
+        "x": 560,
+        "y": 250,
+        "description": "Intentionally vulnerable storefront supporting search, login, profile updates, and reviews."
+      },
+      {
+        "id": "vs-db",
+        "envId": "vulnshop",
+        "hostname": "db",
+        "fqdn": "db.vulnshop.sim",
+        "ip": "10.55.0.20",
+        "role": "database",
+        "os": "Debian Linux",
+        "osVersion": "12",
+        "zone": "data",
+        "interfaces": [
+          {
+            "name": "eth0",
+            "ip": "10.55.0.20",
+            "subnet": "255.255.255.0",
+            "mac": "02:CF:55:00:00:20",
+            "up": true
+          }
+        ],
+        "services": [
+          {
+            "port": 3306,
+            "protocol": "tcp",
+            "state": "filtered",
+            "service": "mysql",
+            "version": "MySQL 8.0",
+            "banner": "Internal DB",
+            "encrypted": false
+          }
+        ],
+        "securityStatus": "warning",
+        "discovered": false,
+        "portsScanned": false,
+        "x": 770,
+        "y": 250,
+        "description": "Backing synthetic storefront database for products, users, reviews, and orders."
+      }
+    ],
+    "links": [
+      {
+        "id": "vl-1",
+        "fromHostId": "vs-kali",
+        "toHostId": "vs-gw",
+        "label": "HTTP"
+      },
+      {
+        "id": "vl-2",
+        "fromHostId": "vs-gw",
+        "toHostId": "vs-app",
+        "label": "Proxy"
+      },
+      {
+        "id": "vl-3",
+        "fromHostId": "vs-app",
+        "toHostId": "vs-db",
+        "label": "SQL"
+      }
+    ],
+    "firewallRules": [
+      {
+        "id": "vs-fw-1",
+        "envId": "vulnshop",
+        "order": 1,
+        "enabled": true,
+        "action": "allow",
+        "direction": "inbound",
+        "src": "any",
+        "dst": "10.55.0.10",
+        "port": "80,22",
+        "protocol": "tcp",
+        "comment": "Allow HTTP lab traffic"
+      },
+      {
+        "id": "vs-fw-2",
+        "envId": "vulnshop",
+        "order": 2,
+        "enabled": true,
+        "action": "deny",
+        "direction": "inbound",
+        "src": "10.55.0.5",
+        "dst": "10.55.0.20",
+        "port": "3306",
+        "protocol": "tcp",
+        "comment": "Block direct DB access from workstation"
+      }
+    ]
+  }
+}
