@@ -1,0 +1,61 @@
+appId: com.aswanydev.cyberforge
+productName: CyberForge
+copyright: Copyright (c) 2026 Aswany-dev
+electronVersion: "40.10.6"
+asar: true
+
+directories:
+  app: stage
+  buildResources: resources
+  output: release
+
+files:
+  - dist-electron/**/*
+  - splash/**/*
+  - package.json
+
+extraResources:
+  - from: stage-resources/web
+    to: web
+  - from: stage-resources/assets
+    to: assets
+
+win:
+  icon: resources/icon.ico
+  requestedExecutionLevel: asInvoker
+  verifyUpdateCodeSignature: false
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+
+nsis:
+  artifactName: CyberForge-Setup-${version}.${ext}
+  oneClick: false
+  perMachine: false
+  allowElevation: true
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: CyberForge
+  menuCategory: CyberForge
+  deleteAppDataOnUninstall: false
+  runAfterFinish: true
+  license: ../../LICENSE
+  installerIcon: resources/icon.ico
+  uninstallerIcon: resources/icon.ico
+  installerHeaderIcon: resources/icon.ico
+  installerSidebar: resources/installerSidebar.bmp
+  installerHeader: resources/installerHeader.bmp
+
+portable:
+  artifactName: CyberForge-Portable-${version}.${ext}
+
+linux:
+  icon: resources/icon.png
+  category: Education
+  target:
+    - dir

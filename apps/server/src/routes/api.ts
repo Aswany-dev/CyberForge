@@ -2,6 +2,7 @@ import { Router } from 'express';
 import {
   COMMAND_CATALOG,
   CURRICULUM_LEVELS,
+  CYBERFORGE_VERSION,
   KALI_TOOL_DOCS,
   MISSION_CATALOG,
   type AlertStatus,
@@ -18,7 +19,7 @@ export function createApiRouter(manager: StateManager): Router {
     res.json({
       status: 'ok',
       service: 'CyberForge Simulation Server',
-      version: '1.0.0',
+      version: CYBERFORGE_VERSION,
       isolation: 'strict-offline-sandbox',
       timestamp: new Date().toISOString(),
     });
@@ -314,7 +315,7 @@ export function createApiRouter(manager: StateManager): Router {
     res.setHeader('Content-Disposition', 'attachment; filename="cyberforge-progress.json"');
     res.json({
       exportedAt: new Date().toISOString(),
-      product: 'CyberForge v1.0.0',
+      product: `CyberForge v${CYBERFORGE_VERSION}`,
       progression: engine.getState().progression,
       settings: engine.getState().settings,
     });

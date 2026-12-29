@@ -2,17 +2,27 @@
 
 ## System Overview
 
-```
+```text
 +----------------------------------------------------------------------+
+|                apps/desktop (Electron 40 Desktop Shell)              |
+|  Splash Screen • Window State • Hardened Session (CSP / Block Net)   |
+|  Sandboxed Renderer (contextIsolation, no nodeIntegration)           |
+|  Embedded Express Backend bound strictly to 127.0.0.1:<ephemeral>    |
+|  Persistent User Data -> %APPDATA%\CyberForge\ (or CyberForge-Data)  |
++----------------------------------+-----------------------------------+
+                                   | Local loopback HTTP + SSE
++----------------------------------v-----------------------------------+
 |                          apps/web (React 19)                         |
 |  11 Views • Split Workspace • KaliTerminal • NetworkGraph • SOC      |
 |  NexBankApp • VulnShopApp • Forensics • Academy • Mentor Drawer      |
+|  Bundled offline fonts (@fontsource/*) • Original brand icon         |
 +----------------------------------+-----------------------------------+
                                    | REST /api/* + SSE /api/events
 +----------------------------------v-----------------------------------+
-|                     apps/server (Node 22 + Express)                  |
+|                     apps/server (Node 24/22 + Express)               |
 |  StateManager • Express API Router • Static SPA Hosting              |
-|  Persistence: node:sqlite (DatabaseSync) -> data/cyberforge.db       |
+|  Loopback CORS & CSP headers (desktopMode)                           |
+|  Persistence: node:sqlite (DatabaseSync, WAL, schema_migrations)     |
 +----------------------------------+-----------------------------------+
                                    | In-process pure TS calls
 +----------------------------------v-----------------------------------+
@@ -32,6 +42,13 @@
 +----------------------------------------------------------------------+
 ```
 
+## Desktop Runtime Packaging
+
+- **`apps/desktop/scripts/build-electron.mjs`** bundles the Electron main process, `@cyberforge/server`, and `@cyberforge/sim-core` into `stage/dist-electron/main.cjs` using `esbuild` (keeping only `electron` and built-in `node:sqlite` external).
+- Electron 40 ships an embedded Node.js runtime with native `node:sqlite` (`DatabaseSync`), eliminating native C++ addon builds and ABI mismatch issues.
+- The compiled frontend (`apps/web/dist`) and icon assets ship in `extraResources` (`resources/web`, `resources/assets`).
+- `stage/package.json` ships with zero runtime npm `dependencies` and zero `devDependencies`.
+
 ## State Consistency Guarantees
 
 All subsystems mutate a single serializable `SimulationState` snapshot inside `CyberForgeEngine`:
@@ -44,6 +61,7 @@ All subsystems mutate a single serializable `SimulationState` snapshot inside `C
 
 ## Persistence Schema (SQLite)
 
+- `schema_migrations` — Versioned idempotent migrations applied safely on boot without discarding existing user data.
 - `simulation_snapshots` — Full versioned JSON state snapshot hydrated on boot.
 - `activity_log` — Mirrored chronological XP/activity records.
 - `workspace_layouts` — Saved split-screen workspace presets.

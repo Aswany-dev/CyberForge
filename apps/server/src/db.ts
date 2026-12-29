@@ -3,20 +3,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import type { SimulationState } from '@cyberforge/sim-core';
 
-export class CyberForgeDatabase {
-  private db: DatabaseSync;
-
-  constructor(dbPath?: string) {
-    const resolved = dbPath ?? process.env.CYBERFORGE_DB_PATH ?? path.join(process.cwd(), 'data', 'cyberforge.db');
-    if (resolved !== ':memory:') {
-      fs.mkdirSync(path.dirname(resolved), { recursive: true });
-    }
-    this.db = new DatabaseSync(resolved);
-    this.initSchema();
-  }
-
-  private initSchema(): void {
-    this.db.exec(`
+const SCHEMA_MIGRATIONS: { version: number; description: string; sql: string }[] = [
+  {
+    version: 1,
+    description: 'initial_cyberforge_schema',
+    sql: `
       CREATE TABLE IF NOT EXISTS simulation_snapshots (
         id TEXT PRIMARY KEY,
         version INTEGER NOT NULL,
@@ -60,7 +51,74 @@ export class CyberForgeDatabase {
         key TEXT PRIMARY KEY,
         value_json TEXT NOT NULL
       );
+    `,
+  },
+];
+
+export class CyberForgeDatabase {
+  private db: DatabaseSync;
+  private isMemory: boolean;
+  private closed = false;
+
+  constructor(dbPath?: string) {
+    const resolved = dbPath ?? process.env.CYBERFORGE_DB_PATH ?? path.join(process.cwd(), 'data', 'cyberforge.db');
+    this.isMemory = resolved === ':memory:';
+    if (!this.isMemory) {
+      fs.mkdirSync(path.dirname(resolved), { recursive: true });
+    }
+    this.db = new DatabaseSync(resolved);
+    this.configurePragmas();
+    this.initSchema();
+  }
+
+  private configurePragmas(): void {
+    this.db.exec('PRAGMA busy_timeout = 5000;');
+    this.db.exec('PRAGMA foreign_keys = ON;');
+    if (!this.isMemory) {
+      this.db.exec('PRAGMA journal_mode = WAL;');
+      this.db.exec('PRAGMA synchronous = NORMAL;');
+    }
+  }
+
+  private initSchema(): void {
+    this.db.exec(`
+      CREATE TABLE IF NOT EXISTS schema_migrations (
+        version INTEGER PRIMARY KEY,
+        applied_at TEXT NOT NULL,
+        description TEXT NOT NULL
+      );
     `);
+
+    const appliedRows = this.db
+      .prepare('SELECT version FROM schema_migrations')
+      .all() as { version: number }[];
+    const applied = new Set(appliedRows.map((r) => r.version));
+
+    for (const migration of SCHEMA_MIGRATIONS) {
+      if (applied.has(migration.version)) continue;
+      this.db.exec('BEGIN IMMEDIATE;');
+      try {
+        this.db.exec(migration.sql);
+        this.db
+          .prepare('INSERT INTO schema_migrations (version, applied_at, description) VALUES (?, ?, ?)')
+          .run(migration.version, new Date().toISOString(), migration.description);
+        this.db.exec('COMMIT;');
+      } catch (err) {
+        this.db.exec('ROLLBACK;');
+        throw err;
+      }
+    }
+  }
+
+  public verifyIntegrity(): boolean {
+    try {
+      const row = this.db.prepare('PRAGMA quick_check;').get() as Record<string, unknown> | undefined;
+      if (!row) return false;
+      const value = Object.values(row)[0];
+      return value === 'ok';
+    } catch {
+      return false;
+    }
   }
 
   public loadState(): SimulationState | null {
@@ -77,39 +135,46 @@ export class CyberForgeDatabase {
 
   public saveState(state: SimulationState): void {
     const now = new Date().toISOString();
-    this.db
-      .prepare(
-        `INSERT INTO simulation_snapshots (id, version, state_json, updated_at)
-         VALUES (?, ?, ?, ?)
-         ON CONFLICT(id) DO UPDATE SET version = excluded.version, state_json = excluded.state_json, updated_at = excluded.updated_at`
-      )
-      .run('primary', state.version, JSON.stringify(state), now);
+    this.db.exec('BEGIN IMMEDIATE;');
+    try {
+      this.db
+        .prepare(
+          `INSERT INTO simulation_snapshots (id, version, state_json, updated_at)
+           VALUES (?, ?, ?, ?)
+           ON CONFLICT(id) DO UPDATE SET version = excluded.version, state_json = excluded.state_json, updated_at = excluded.updated_at`
+        )
+        .run('primary', state.version, JSON.stringify(state), now);
 
-    // Mirror settings cleanly
-    this.db
-      .prepare(
-        `INSERT INTO settings (key, value_json) VALUES (?, ?)
-         ON CONFLICT(key) DO UPDATE SET value_json = excluded.value_json`
-      )
-      .run('user_settings', JSON.stringify(state.settings));
+      // Mirror settings cleanly
+      this.db
+        .prepare(
+          `INSERT INTO settings (key, value_json) VALUES (?, ?)
+           ON CONFLICT(key) DO UPDATE SET value_json = excluded.value_json`
+        )
+        .run('user_settings', JSON.stringify(state.settings));
 
-    // Mirror latest activity log entry idempotently
-    const upsertAct = this.db.prepare(
-      `INSERT OR IGNORE INTO activity_log (id, timestamp, category, title, detail, xp_delta)
-       VALUES (?, ?, ?, ?, ?, ?)`
-    );
-    for (const entry of state.progression.activityLog.slice(0, 10)) {
-      upsertAct.run(entry.id, entry.timestamp, entry.category, entry.title, entry.detail, entry.xpDelta);
-    }
+      // Mirror latest activity log entry idempotently
+      const upsertAct = this.db.prepare(
+        `INSERT OR IGNORE INTO activity_log (id, timestamp, category, title, detail, xp_delta)
+         VALUES (?, ?, ?, ?, ?, ?)`
+      );
+      for (const entry of state.progression.activityLog.slice(0, 10)) {
+        upsertAct.run(entry.id, entry.timestamp, entry.category, entry.title, entry.detail, entry.xpDelta);
+      }
 
-    // Mirror workspace layouts
-    const upsertWs = this.db.prepare(
-      `INSERT INTO workspace_layouts (id, name, layout_preset, config_json, created_at)
-       VALUES (?, ?, ?, ?, ?)
-       ON CONFLICT(id) DO UPDATE SET name = excluded.name, layout_preset = excluded.layout_preset, config_json = excluded.config_json`
-    );
-    for (const ws of state.savedWorkspaces) {
-      upsertWs.run(ws.id, ws.name, ws.preset, JSON.stringify(ws), ws.createdAt);
+      // Mirror workspace layouts
+      const upsertWs = this.db.prepare(
+        `INSERT INTO workspace_layouts (id, name, layout_preset, config_json, created_at)
+         VALUES (?, ?, ?, ?, ?)
+         ON CONFLICT(id) DO UPDATE SET name = excluded.name, layout_preset = excluded.layout_preset, config_json = excluded.config_json`
+      );
+      for (const ws of state.savedWorkspaces) {
+        upsertWs.run(ws.id, ws.name, ws.preset, JSON.stringify(ws), ws.createdAt);
+      }
+      this.db.exec('COMMIT;');
+    } catch (err) {
+      this.db.exec('ROLLBACK;');
+      throw err;
     }
   }
 
@@ -147,6 +212,15 @@ export class CyberForgeDatabase {
   }
 
   public close(): void {
+    if (this.closed) return;
+    this.closed = true;
+    if (!this.isMemory) {
+      try {
+        this.db.exec('PRAGMA wal_checkpoint(TRUNCATE);');
+      } catch {
+        // Ignore checkpoint failures on read-only or shutting-down handles
+      }
+    }
     this.db.close();
   }
 }

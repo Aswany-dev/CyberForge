@@ -1,12 +1,20 @@
-import React, { useState } from 'react';
-import { Download, Moon, RotateCcw, Sun } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { Download, HardDrive, Moon, RotateCcw, Sun } from 'lucide-react';
 import type { UserSettings } from '@cyberforge/sim-core';
+import type { CyberForgeDesktopInfo } from '../desktop';
 import { useCyberForge } from '../context/CyberForgeContext';
 import { api } from '../api';
 
 export const SettingsPage: React.FC = () => {
   const { data, applyPayload, notify } = useCyberForge();
   const [confirmReset, setConfirmReset] = useState(false);
+  const [desktopInfo, setDesktopInfo] = useState<CyberForgeDesktopInfo | null>(null);
+
+  useEffect(() => {
+    if (window.cyberforgeDesktop?.isDesktop) {
+      void window.cyberforgeDesktop.getInfo().then(setDesktopInfo).catch(() => {});
+    }
+  }, []);
 
   if (!data) return null;
   const s = data.state.settings;
@@ -173,6 +181,24 @@ export const SettingsPage: React.FC = () => {
             </div>
           )}
         </div>
+        {desktopInfo && (
+          <div className="card stack" style={{ gap: 10 }}>
+            <div className="row" style={{ gap: 8 }}>
+              <HardDrive size={16} color="var(--accent-primary)" />
+              <h3 style={{ margin: 0 }}>Desktop Workstation</h3>
+            </div>
+            <div className="grid-2" style={{ fontSize: '0.82rem' }}>
+              <div className="row-between"><span>Version</span><code className="badge badge-accent">v{desktopInfo.version}</code></div>
+              <div className="row-between"><span>Mode</span><code className="badge badge-muted">{desktopInfo.mode === 'portable' ? 'Portable' : 'Installed'}</code></div>
+              <div className="row-between"><span>Isolation Boundary</span><code className="badge badge-accent">{desktopInfo.isolation}</code></div>
+              <div className="row-between"><span>Runtime</span><code className="badge badge-muted">Electron {desktopInfo.electronVersion} · Node {desktopInfo.nodeVersion}</code></div>
+            </div>
+            <div className="stack" style={{ gap: 4, fontSize: '0.78rem', color: 'var(--text-secondary)' }}>
+              <span>Data Directory</span>
+              <code className="code-block" style={{ padding: '6px 10px', wordBreak: 'break-all' }}>{desktopInfo.dataDir}</code>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

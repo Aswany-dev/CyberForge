@@ -6,8 +6,12 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
   verify:
+    name: Typecheck, Test & Build
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -16,6 +20,52 @@ jobs:
           node-version: '22'
           cache: 'npm'
       - run: npm ci
+      - run: npm run version:check
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+      - run: npm run build:desktop
+
+  windows-package:
+    name: Build & Verify Windows EXE
+    needs: verify
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - run: npm ci
+      - name: Ensure Electron binary is installed
+        shell: pwsh
+        run: node -e "const fs=require('fs'); if (!fs.existsSync('node_modules/electron/path.txt')) require('./node_modules/electron/install.js')"
+      - run: npm run build
+      - run: npm run pack:win
+      - name: Verify installer, persistence, uninstall & portable exe
+        shell: pwsh
+        run: |
+          $version = (Get-Content package.json -Raw | ConvertFrom-Json).version
+          ./scripts/verify-windows-build.ps1 -Version $version
+      - name: Stage release artifacts and SHA-256 checksums
+        shell: pwsh
+        run: |
+          $version = (Get-Content package.json -Raw | ConvertFrom-Json).version
+          New-Item -ItemType Directory -Force -Path release-dist | Out-Null
+          Copy-Item "apps/desktop/release/CyberForge-Setup-$version.exe" release-dist/
+          Copy-Item "apps/desktop/release/CyberForge-Portable-$version.exe" release-dist/
+          $sums = @()
+          foreach ($f in @("CyberForge-Setup-$version.exe", "CyberForge-Portable-$version.exe")) {
+            $hash = (Get-FileHash "release-dist/$f" -Algorithm SHA256).Hash.ToLower()
+            $sums += "$hash  $f"
+          }
+          $sums | Set-Content -Path release-dist/CyberForge-SHA256SUMS.txt -Encoding ascii
+          Get-Content release-dist/CyberForge-SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cyberforge-windows-x64
+          path: |
+            release-dist/CyberForge-Setup-*.exe
+            release-dist/CyberForge-Portable-*.exe
+            release-dist/CyberForge-SHA256SUMS.txt
+          retention-days: 14

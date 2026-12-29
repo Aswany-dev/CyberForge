@@ -8,3 +8,4 @@ export * from './missions/catalog.js';
 export * from './academy/curriculum.js';
 export * from './progression/progression.js';
 export * from './network/topology.js';
+export * from './version.js';

@@ -13,3 +13,9 @@ data/
 .DS_Store
 Thumbs.db
 *.tsbuildinfo
+dist-electron/
+stage/
+stage-resources/
+release/
+release-dist/
+!apps/desktop/resources/

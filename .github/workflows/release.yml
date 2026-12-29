@@ -9,7 +9,8 @@ permissions:
   contents: write
 
 jobs:
-  release:
+  verify:
+    name: Verify Tag & Run Tests
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -17,19 +18,76 @@ jobs:
         with:
           node-version: '22'
           cache: 'npm'
+      - name: Verify git tag matches package.json version
+        run: |
+          TAG_VER="${GITHUB_REF_NAME#v}"
+          PKG_VER="$(node -p "require('./package.json').version")"
+          echo "Tag version: $TAG_VER | package.json version: $PKG_VER"
+          test "$TAG_VER" = "$PKG_VER"
       - run: npm ci
+      - run: npm run version:check
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
-      - name: Package release archive
+
+  release-windows:
+    name: Build, Verify & Publish Windows Release
+    needs: verify
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - run: npm ci
+      - name: Ensure Electron binary is installed
+        shell: pwsh
+        run: node -e "const fs=require('fs'); if (!fs.existsSync('node_modules/electron/path.txt')) require('./node_modules/electron/install.js')"
+      - run: npm run build
+      - run: npm run pack:win
+      - name: Verify installer, persistence, uninstall & portable exe
+        shell: pwsh
         run: |
-          mkdir -p release-dist
-          tar -czf release-dist/cyberforge-${{ github.ref_name }}.tar.gz \
-            package.json package-lock.json README.md LICENSE CHANGELOG.md docs \
-            packages/sim-core/package.json packages/sim-core/dist \
-            apps/server/package.json apps/server/dist \
-            apps/web/package.json apps/web/dist
+          $version = (Get-Content package.json -Raw | ConvertFrom-Json).version
+          ./scripts/verify-windows-build.ps1 -Version $version
+      - name: Prepare clean release assets, checksums & release notes
+        shell: pwsh
+        run: |
+          $version = (Get-Content package.json -Raw | ConvertFrom-Json).version
+          New-Item -ItemType Directory -Force -Path release-dist | Out-Null
+          Copy-Item "apps/desktop/release/CyberForge-Setup-$version.exe" release-dist/
+          Copy-Item "apps/desktop/release/CyberForge-Portable-$version.exe" release-dist/
+          $sums = @()
+          foreach ($f in @("CyberForge-Setup-$version.exe", "CyberForge-Portable-$version.exe")) {
+            $hash = (Get-FileHash "release-dist/$f" -Algorithm SHA256).Hash.ToLower()
+            $sums += "$hash  $f"
+          }
+          $sums | Set-Content -Path release-dist/CyberForge-SHA256SUMS.txt -Encoding ascii
+
+          $changelog = Get-Content CHANGELOG.md -Raw
+          $pattern = "(?s)## \[$([regex]::Escape($version))\][^\r\n]*\r?\n(.*?)(?=\r?\n## \[|\z)"
+          $m = [regex]::Match($changelog, $pattern)
+          if ($m.Success) {
+            $section = $m.Groups[1].Value.Trim()
+          } else {
+            $section = "See CHANGELOG.md for full details of CyberForge v$version."
+          }
+
+          $notes = @"
+$section
+
+### Windows Installation
+- **Recommended Installer**: Download ``CyberForge-Setup-$version.exe`` (per-user install, no administrator privileges required, Start Menu & optional Desktop shortcuts, clean uninstall preserving user progress in ``%APPDATA%\CyberForge``).
+- **Portable Build**: Download ``CyberForge-Portable-$version.exe`` for standalone execution with zero installation.
+- **Checksums**: Verify downloads against ``CyberForge-SHA256SUMS.txt``.
+"@
+          $notes | Set-Content -Path release-dist/RELEASE_NOTES.md -Encoding utf8
       - uses: softprops/action-gh-release@v2
         with:
-          generate_release_notes: true
-          files: release-dist/*.tar.gz
+          name: CyberForge ${{ github.ref_name }}
+          body_path: release-dist/RELEASE_NOTES.md
+          files: |
+            release-dist/CyberForge-Setup-*.exe
+            release-dist/CyberForge-Portable-*.exe
+            release-dist/CyberForge-SHA256SUMS.txt

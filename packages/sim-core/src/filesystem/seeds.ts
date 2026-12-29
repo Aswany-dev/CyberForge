@@ -1,6 +1,7 @@
 import { SimProcess, VfsNode } from '../types.js';
 import { md5Hex, sha1Hex, sha256Hex } from '../utils/hash.js';
 import { ensureDirRecursive } from './vfs.js';
+import { CYBERFORGE_VERSION } from '../version.js';
 
 function fileNode(
   path: string,
@@ -254,7 +255,7 @@ export function createSeedVfs(): Record<string, VfsNode> {
     ),
     fileNode(
       '/opt/cyberforge/banner.txt',
-      'CyberForge Isolated Range Engine v1.0.0 — Strictly Synthetic Training Sandbox\n',
+      `CyberForge Isolated Range Engine v${CYBERFORGE_VERSION} — Strictly Synthetic Training Sandbox\n`,
       { owner: 'root', group: 'root' }
     ),
   ];

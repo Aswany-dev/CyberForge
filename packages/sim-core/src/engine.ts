@@ -23,6 +23,7 @@ import { awardXp, createInitialProgression, evaluateAchievements } from './progr
 import { dispatchCommand, getAutocompleteSuggestions, validateCommandSyntax } from './commands/registry.js';
 import { remediateVulnerability } from './vulnerabilities/vulnEngine.js';
 import { evaluateAllMissions, revealNextHint, startMission, submitMissionRecommendations } from './missions/missionEngine.js';
+import { CYBERFORGE_VERSION } from './version.js';
 import { CURRICULUM_LEVELS } from './academy/curriculum.js';
 import { askCyberMentor } from './mentor/mentorEngine.js';
 import { simulateHttpRequest } from './services/http.js';
@@ -58,7 +59,7 @@ export function createTerminalSession(id: string, title: string, envId: Environm
         cwd: '/home/kali',
         command: '',
         output: [
-          'CyberForge Kali Simulator v1.0.0 — Isolated Offline Training Environment',
+          `CyberForge Kali Simulator v${CYBERFORGE_VERSION} — Isolated Offline Training Environment`,
           'Synthetic ranges ready: corporate | nexbank | homenet | vulnshop',
           'Type "help" for supported tools or "cat README.txt" to begin.',
         ].join('\n'),
