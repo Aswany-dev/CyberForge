@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Download, HardDrive, Moon, RotateCcw, Sun } from 'lucide-react';
-import type { UserSettings } from '@cyberforge/sim-core';
+import type { UserSettings } from '../types/sim';
 import type { CyberForgeDesktopInfo } from '../desktop';
 import { useCyberForge } from '../context/CyberForgeContext';
 import { api } from '../api';
@@ -11,9 +11,9 @@ export const SettingsPage: React.FC = () => {
   const [desktopInfo, setDesktopInfo] = useState<CyberForgeDesktopInfo | null>(null);
 
   useEffect(() => {
-    if (window.cyberforgeDesktop?.isDesktop) {
-      void window.cyberforgeDesktop.getInfo().then(setDesktopInfo).catch(() => {});
-    }
+    void api.getDesktopInfo().then((info) => {
+      if (info) setDesktopInfo(info);
+    }).catch(() => {});
   }, []);
 
   if (!data) return null;
@@ -25,6 +25,22 @@ export const SettingsPage: React.FC = () => {
       applyPayload(res);
     } catch (err) {
       notify(err instanceof Error ? err.message : 'Unable to save settings.');
+    }
+  };
+
+  const handleExport = async () => {
+    try {
+      const payload = await api.exportProgress();
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'cyberforge-progress.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      notify('Exported cyberforge-progress.json');
+    } catch (err) {
+      notify(err instanceof Error ? err.message : 'Unable to export progress.');
     }
   };
 
@@ -148,15 +164,16 @@ export const SettingsPage: React.FC = () => {
             <div className="row-between"><span>Autocomplete in Terminal</span><code className="badge badge-muted">Tab</code></div>
             <div className="row-between"><span>Clear Terminal Output</span><code className="badge badge-muted">Ctrl + L</code></div>
             <div className="row-between"><span>Previous Command History</span><code className="badge badge-muted">Arrow Up / Down</code></div>
+            <div className="row-between"><span>Toggle Fullscreen (Desktop)</span><code className="badge badge-muted">F11</code></div>
           </div>
         </div>
 
         <div className="card stack" style={{ gap: 12 }}>
           <h3>Progress Management</h3>
           <div className="row" style={{ flexWrap: 'wrap', gap: 10 }}>
-            <a className="btn btn-secondary" href="/api/progress/export" download="cyberforge-progress.json" style={{ textDecoration: 'none' }}>
+            <button className="btn btn-secondary" onClick={() => void handleExport()}>
               <Download size={14} /> Export Progress JSON
-            </a>
+            </button>
             <button className="btn btn-danger" onClick={() => setConfirmReset(true)}>
               <RotateCcw size={14} /> Reset All Progress
             </button>
@@ -181,6 +198,7 @@ export const SettingsPage: React.FC = () => {
             </div>
           )}
         </div>
+
         {desktopInfo && (
           <div className="card stack" style={{ gap: 10 }}>
             <div className="row" style={{ gap: 8 }}>
@@ -191,7 +209,7 @@ export const SettingsPage: React.FC = () => {
               <div className="row-between"><span>Version</span><code className="badge badge-accent">v{desktopInfo.version}</code></div>
               <div className="row-between"><span>Mode</span><code className="badge badge-muted">{desktopInfo.mode === 'portable' ? 'Portable' : 'Installed'}</code></div>
               <div className="row-between"><span>Isolation Boundary</span><code className="badge badge-accent">{desktopInfo.isolation}</code></div>
-              <div className="row-between"><span>Runtime</span><code className="badge badge-muted">Electron {desktopInfo.electronVersion} · Node {desktopInfo.nodeVersion}</code></div>
+              <div className="row-between"><span>Runtime</span><code className="badge badge-muted">Tauri {desktopInfo.tauriVersion} · Rust Engine v{desktopInfo.rustEngineVersion}</code></div>
             </div>
             <div className="stack" style={{ gap: 4, fontSize: '0.78rem', color: 'var(--text-secondary)' }}>
               <span>Data Directory</span>

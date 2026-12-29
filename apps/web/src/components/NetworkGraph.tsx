@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { ZoomIn, ZoomOut, RotateCcw } from 'lucide-react';
-import type { VirtualEnvironment, VirtualHost } from '@cyberforge/sim-core';
+import type { VirtualEnvironment, VirtualHost } from '../types/sim';
 
 interface NetworkGraphProps {
   env: VirtualEnvironment;
@@ -99,17 +99,37 @@ export const NetworkGraph: React.FC<NetworkGraphProps> = ({
                   strokeDasharray={bothSeen ? undefined : '5 5'}
                   opacity={bothSeen ? 0.85 : 0.6}
                 />
-                {link.label && (
-                  <text
-                    x={(from.x + to.x) / 2}
-                    y={(from.y + to.y) / 2 - 6}
-                    textAnchor="middle"
-                    fill="#8996a8"
-                    fontSize="10"
-                  >
-                    {link.label}
-                  </text>
-                )}
+                {link.label && (() => {
+                  const shortLabel = link.label === 'Assessment VLAN' ? 'VLAN' : link.label;
+                  const mx = (from.x + to.x) / 2;
+                  const my = (from.y + to.y) / 2;
+                  const w = Math.max(34, shortLabel.length * 6.2 + 12);
+                  return (
+                    <g>
+                      <rect
+                        x={mx - w / 2}
+                        y={my - 9}
+                        width={w}
+                        height={16}
+                        rx={8}
+                        fill="#0c121c"
+                        fillOpacity="0.92"
+                        stroke="rgba(137,150,168,0.28)"
+                        strokeWidth={0.8}
+                      />
+                      <text
+                        x={mx}
+                        y={my + 2}
+                        textAnchor="middle"
+                        fill="#a8b6c8"
+                        fontSize="9.5"
+                        fontWeight="500"
+                      >
+                        {shortLabel}
+                      </text>
+                    </g>
+                  );
+                })()}
               </g>
             );
           })}

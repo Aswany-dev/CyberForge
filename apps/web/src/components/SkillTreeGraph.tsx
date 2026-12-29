@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import type { SkillNode } from '@cyberforge/sim-core';
+import type { SkillNode } from '../types/sim';
 import { useCyberForge } from '../context/CyberForgeContext';
 
 export const SkillTreeGraph: React.FC<{ skills: SkillNode[] }> = ({ skills }) => {

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { CheckCircle2, Plus, RotateCcw, Shield, Trash2 } from 'lucide-react';
-import type { DifficultyLevel, EnvironmentId } from '@cyberforge/sim-core';
+import type { DifficultyLevel, EnvironmentId } from '../types/sim';
 import { useCyberForge } from '../context/CyberForgeContext';
 import { api } from '../api';
 

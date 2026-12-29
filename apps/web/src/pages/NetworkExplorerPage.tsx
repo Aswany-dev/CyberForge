@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Shield, Terminal } from 'lucide-react';
-import type { VirtualHost } from '@cyberforge/sim-core';
+import type { VirtualHost } from '../types/sim';
 import { useCyberForge } from '../context/CyberForgeContext';
 import { NetworkGraph } from '../components/NetworkGraph';
 import { api } from '../api';

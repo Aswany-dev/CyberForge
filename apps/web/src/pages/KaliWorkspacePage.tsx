@@ -1,6 +1,6 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Save, Trash2 } from 'lucide-react';
-import type { WorkspaceLayoutPreset } from '@cyberforge/sim-core';
+import type { WorkspaceLayoutPreset } from '../types/sim';
 import { useCyberForge } from '../context/CyberForgeContext';
 import { KaliTerminal } from '../components/KaliTerminal';
 import { NexBankApp } from '../components/NexBankApp';
@@ -24,6 +24,26 @@ export const KaliWorkspacePage: React.FC = () => {
   const [saveName, setSaveName] = useState('');
   const containerRef = useRef<HTMLDivElement>(null);
   const dragging = useRef(false);
+  const spawningSession = useRef(false);
+
+  const sessionCount = data ? Object.keys(data.state.terminalSessions).length : 0;
+
+  useEffect(() => {
+    if (workspacePreset === 'multi-terminal' && sessionCount === 1 && !spawningSession.current) {
+      spawningSession.current = true;
+      void api
+        .createSession('Kali-2')
+        .then((res) => {
+          if (data) {
+            applyPayload({ state: res.state, skillTree: data.skillTree });
+          }
+        })
+        .catch(() => {})
+        .finally(() => {
+          spawningSession.current = false;
+        });
+    }
+  }, [workspacePreset, sessionCount, data, applyPayload]);
 
   if (!data) return null;
   const { state, catalogs } = data;

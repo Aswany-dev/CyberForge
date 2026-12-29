@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Capture real CyberForge screenshots, animated demo GIF, README banner, and GitHub social preview."""
+"""Capture real CyberForge screenshots, animated demo GIF, README banner, and GitHub social preview using the compiled Rust server."""
 
 import json
 import os
@@ -40,23 +40,26 @@ def wait_for_server(base_url: str, timeout: float = 20.0) -> None:
                     return
         except Exception as e:
             last_err = e
-            time.sleep(0.25)
-    raise RuntimeError(f"Server did not become healthy at {base_url}: {last_err}")
+            time.sleep(0.2)
+    raise RuntimeError(f"Rust server did not become healthy at {base_url}: {last_err}")
+
+
+def wait_no_toast(page) -> None:
+    """Wait until any toast notification finishes fading out so screenshots stay unobstructed."""
+    page.wait_for_function("() => !document.querySelector('.toast-bar')", timeout=8000)
+    page.wait_for_timeout(150)
 
 
 def seed_realistic_demo_data(base_url: str) -> None:
-    """Seed fictional, realistic learning progress via real CyberForge REST APIs."""
-    # Personalize learner profile
+    """Seed fictional, realistic learning progress via real CyberForge Rust REST APIs."""
     api_post(base_url, "/api/settings", {"learnerName": "Jordan Vance", "theme": "dark"})
 
-    # Complete initial academy lessons for realistic progression
     for lesson_id in ["l1-1", "l1-2", "l2-1"]:
         try:
             api_post(base_url, f"/api/academy/lesson/{lesson_id}/complete")
         except Exception:
             pass
 
-    # Start mission 1 and run realistic simulated recon commands
     api_post(base_url, "/api/missions/m1-network-assessment/start")
     for cmd in [
         "whoami",
@@ -67,42 +70,39 @@ def seed_realistic_demo_data(base_url: str) -> None:
     ]:
         api_post(base_url, "/api/terminal/exec", {"command": cmd})
 
-    # Switch to NexBank, run simulated recon and trigger realistic SOC alerts
+    # Switch to NexBank for Kali-1 recon + SOC alerts
     api_post(base_url, "/api/environments/switch", {"envId": "nexbank"})
     for cmd in [
         "nmap -sn 10.88.0.0/24",
         "nmap -sV 10.88.0.10",
-        "curl http://web.nexbank.sim/api/status",
+        "curl -I http://web.nexbank.sim",
     ]:
-        api_post(base_url, "/api/terminal/exec", {"command": cmd})
+        api_post(base_url, "/api/terminal/exec", {"sessionId": "term-1", "command": cmd})
 
-    # Trigger NexBank simulated SQLi event so NexBank and SOC both show rich realistic state
+    # Create a distinct second session (Kali-2) with firewall & HTTP inspection
+    sess2 = api_post(base_url, "/api/terminal/session", {"title": "Kali-2"})
+    sid2 = sess2["session"]["id"]
+    for cmd in ["ufw status", "ss -tulpn"]:
+        api_post(base_url, "/api/terminal/exec", {"sessionId": sid2, "command": cmd})
+
+    # Trigger NexBank simulated SQLi event for rich NexBank + SOC views
     api_post(
         base_url,
         "/api/webapp/nexbank/action",
         {"action": "search_transactions", "payload": {"query": "' OR '1'='1"}},
     )
 
-    # Trigger corporate lab back as default for rich Overview/Network Explorer
+    # Restore corporate lab as default for clean Overview/Network Explorer
     api_post(base_url, "/api/environments/switch", {"envId": "corporate"})
 
-    # Save a workspace preset
-    api_post(
-        base_url,
-        "/api/workspaces/save",
-        {
-            "name": "NexBank Red + Blue",
-            "preset": "kali-nexbank",
-            "envId": "nexbank",
-            "splitRatio": 50,
-            "showAttackChain": True,
-        },
-    )
-
     # Collect & hash forensic evidence in case-ws-alice
-    for ev_id in ["ev-auth", "ev-cron"]:
+    for ev_id in ["ev-c1-auth", "ev-c1-cron"]:
         try:
-            api_post(base_url, "/api/forensics/case-ws-alice/collect", {"evidenceId": ev_id, "note": "Preserved via read-only forensic image"})
+            api_post(
+                base_url,
+                "/api/forensics/case-ws-alice/collect",
+                {"evidenceId": ev_id, "note": "Preserved via read-only forensic image"},
+            )
             api_post(base_url, "/api/forensics/case-ws-alice/hash", {"evidenceId": ev_id})
         except Exception:
             pass
@@ -110,7 +110,9 @@ def seed_realistic_demo_data(base_url: str) -> None:
         api_post(
             base_url,
             "/api/forensics/case-ws-alice/notes",
-            {"notes": "Identified suspicious /tmp/.sync_agent cron entry referencing 10.42.0.20 staging drop after SSH brute-force sequence."},
+            {
+                "notes": "Identified suspicious /tmp/.sync_agent cron entry referencing 10.42.0.20 staging drop after SSH brute-force sequence."
+            },
         )
     except Exception:
         pass
@@ -119,7 +121,7 @@ def seed_realistic_demo_data(base_url: str) -> None:
 def wait_ui_ready(page) -> None:
     page.wait_for_selector("#nav-overview", timeout=20000)
     page.evaluate("() => document.fonts.ready")
-    page.wait_for_timeout(450)
+    page.wait_for_timeout(400)
 
 
 def capture_screenshots_and_gif(base_url: str) -> None:
@@ -145,107 +147,82 @@ def capture_screenshots_and_gif(base_url: str) -> None:
         page.screenshot(path=str(SCREENSHOTS_DIR / "01-dashboard.png"))
         snap_gif()
 
-        # 2. Learning Academy (scroll lesson pane to top for crisp title + diagram)
+        # 2. Learning Academy
         page.click("#nav-academy")
-        page.wait_for_timeout(450)
+        page.wait_for_timeout(400)
         page.evaluate("""() => {
           document.querySelectorAll('.page-scroll, .card').forEach(el => { el.scrollTop = 0; });
         }""")
         page.wait_for_timeout(250)
         page.screenshot(path=str(SCREENSHOTS_DIR / "02-learning-academy.png"))
 
-        # 3. Kali Linux Terminal (switch to NexBank, wait for toast to clear)
+        # 3. Kali Linux Terminal (Dual distinct sessions: Kali-1 and Kali-2)
         page.click("#nav-workspace")
         page.wait_for_timeout(350)
         page.select_option("#range-selector", "nexbank")
         page.click("#layout-multi-terminal")
-        # Wait for toast banner to fade out cleanly
-        page.wait_for_timeout(3900)
-        # Click new tab '+' button inside right terminal pane if available so sessions are distinct
-        term_inputs = page.locator("input[placeholder*='command'], input.terminal-input, .kali-terminal input")
-        if term_inputs.count() >= 1:
-            term_inputs.first.fill("ufw status")
-            term_inputs.first.press("Enter")
-            page.wait_for_timeout(350)
+        wait_no_toast(page)
         page.screenshot(path=str(SCREENSHOTS_DIR / "03-kali-terminal.png"))
 
         # 4. Interactive Split-Screen Workspace (Kali + NexBank + Attack Chain)
         page.click("#layout-kali-nexbank")
-        page.wait_for_timeout(450)
+        page.wait_for_timeout(400)
         nb_search = page.locator("input[placeholder*='merchant'], input[placeholder*='SQL']").first
         if nb_search.count() > 0:
             nb_search.fill("' OR '1'='1")
             search_btn = page.locator("button:has-text('Search')").first
             if search_btn.count() > 0:
                 search_btn.click()
-                page.wait_for_timeout(450)
-        snap_gif()
-        term_input = page.locator("input[placeholder*='command'], input.terminal-input, .kali-terminal input").first
-        if term_input.count() > 0:
-            term_input.fill("nmap -sV 10.88.0.10")
-            term_input.press("Enter")
-            page.wait_for_timeout(550)
+                page.wait_for_timeout(350)
+        wait_no_toast(page)
         page.screenshot(path=str(SCREENSHOTS_DIR / "04-split-workspace.png"))
         snap_gif()
 
-        # 5. NexBank Virtual Banking Lab (Virtual Labs page with NexBank selected)
+        # 5. Virtual Cyber Range & Vulnerability Matrix
         page.click("#nav-labs")
-        page.wait_for_timeout(450)
+        page.wait_for_timeout(400)
         nb_btn = page.locator("button:has-text('NexBank')").first
         if nb_btn.count() > 0:
             nb_btn.click()
-            page.wait_for_timeout(450)
-        page.screenshot(path=str(SCREENSHOTS_DIR / "05-nexbank-lab.png"))
+        wait_no_toast(page)
+        page.screenshot(path=str(SCREENSHOTS_DIR / "05-cyber-range.png"))
 
-        # 6. Network Explorer (switch back to Corporate & wait for toast to clear)
+        # 6. Network Explorer
         page.select_option("#range-selector", "corporate")
         page.click("#nav-network")
-        page.wait_for_timeout(4000)
+        wait_no_toast(page)
         page.screenshot(path=str(SCREENSHOTS_DIR / "06-network-explorer.png"))
         snap_gif()
 
         # 7. Security Operations Center (SOC)
         page.click("#nav-soc")
-        page.wait_for_timeout(500)
+        page.wait_for_timeout(400)
         page.screenshot(path=str(SCREENSHOTS_DIR / "07-soc.png"))
         snap_gif()
 
-        # 8. Digital Forensics (compute hashes & collect real evidence via UI)
+        # 8. Digital Forensics
         page.click("#nav-forensics")
-        page.wait_for_timeout(450)
-        compute_btn = page.locator("button:has-text('Compute Hashes')").first
-        if compute_btn.count() > 0:
-            compute_btn.click()
-            page.wait_for_timeout(300)
-        collect_btn = page.locator("button:has-text('Collect Evidence')").first
-        if collect_btn.count() > 0:
-            collect_btn.click()
-            page.wait_for_timeout(300)
-        page.wait_for_timeout(3800)
+        page.wait_for_timeout(400)
         page.screenshot(path=str(SCREENSHOTS_DIR / "08-digital-forensics.png"))
 
-        # 9. Mission Interface
+        # 9. Cyber Missions
         page.click("#nav-missions")
-        page.wait_for_timeout(450)
+        page.wait_for_timeout(400)
         page.screenshot(path=str(SCREENSHOTS_DIR / "09-mission-interface.png"))
 
-        # 10. Application Settings
+        # 10. Settings & Preferences
         page.click("#nav-settings")
-        page.wait_for_timeout(450)
+        page.wait_for_timeout(400)
         page.screenshot(path=str(SCREENSHOTS_DIR / "10-settings.png"))
 
-        # Duplicate final frame gently for pause
         browser.close()
 
-    # Save optimized animated GIF using adaptive 128-color palette
     if gif_frames:
-        # Add clean hold durations per frame (ms)
-        durations = [1600, 1400, 1800, 1600, 2000]
+        durations = [1600, 1800, 1600, 2000]
         while len(durations) < len(gif_frames):
             durations.append(1600)
         palette_frames = [
-            f.quantize(colors=128, method=Image.Quantize.MEDIANCUT)
-            for f in gif_frames
+            f.quantize(colors=128, method=Image.Quantize.MEDIANCUT) for f in gif_frames
         ]
         gif_path = ASSETS_DIR / "demo.gif"
         palette_frames[0].save(
@@ -265,11 +242,11 @@ def render_brand_banners() -> None:
     ASSETS_DIR.mkdir(parents=True, exist_ok=True)
 
     def banner_html(width: int, height: int, is_social: bool) -> str:
-        logo_size = 152 if not is_social else 192
-        title_size = 70 if not is_social else 84
+        logo_size = 156 if not is_social else 196
+        title_size = 72 if not is_social else 84
         tag_size = 24 if not is_social else 28
         desc = (
-            "Interactive cybersecurity academy, Kali Linux simulator, isolated virtual cyber ranges, SOC lab &amp; digital forensics — standalone for Windows."
+            "Rust-powered cybersecurity academy, Kali Linux simulator, isolated virtual cyber ranges, SOC lab &amp; digital forensics — built with Tauri 2 &amp; bundled SQLite."
         )
         desc_block = f'<p class="desc">{desc}</p>' if is_social else ""
         return f"""<!doctype html>
@@ -294,7 +271,7 @@ def render_brand_banners() -> None:
     align-items: center;
     justify-content: center;
     background:
-      radial-gradient(circle at 22% 38%, rgba(0, 214, 163, 0.16), transparent 46%),
+      radial-gradient(circle at 22% 38%, rgba(0, 232, 179, 0.16), transparent 46%),
       radial-gradient(circle at 82% 72%, rgba(34, 184, 255, 0.14), transparent 44%),
       linear-gradient(135deg, #0a1019 0%, #090d14 55%, #070b11 100%);
     padding: 48px 72px;
@@ -312,7 +289,7 @@ def render_brand_banners() -> None:
     position: absolute;
     top: 0; left: 0; right: 0;
     height: 4px;
-    background: linear-gradient(90deg, #00d6a3 0%, #22b8ff 55%, #4388ff 100%);
+    background: linear-gradient(90deg, #00e8b3 0%, #22b8ff 55%, #4388ff 100%);
   }}
   .net-svg {{
     position: absolute;
@@ -333,18 +310,10 @@ def render_brand_banners() -> None:
     width: {logo_size}px;
     height: {logo_size}px;
     flex-shrink: 0;
-    filter: drop-shadow(0 18px 42px rgba(0, 214, 163, 0.25));
+    filter: drop-shadow(0 18px 42px rgba(0, 232, 179, 0.25));
   }}
-  .logo-wrap svg {{
-    width: 100%;
-    height: 100%;
-    display: block;
-  }}
-  .text {{
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }}
+  .logo-wrap svg {{ width: 100%; height: 100%; display: block; }}
+  .text {{ display: flex; flex-direction: column; gap: 12px; }}
   .eyebrow {{
     display: inline-flex;
     align-self: flex-start;
@@ -354,9 +323,9 @@ def render_brand_banners() -> None:
     font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: #00d6a3;
-    background: rgba(0, 214, 163, 0.11);
-    border: 1px solid rgba(0, 214, 163, 0.32);
+    color: #00e8b3;
+    background: rgba(0, 232, 179, 0.11);
+    border: 1px solid rgba(0, 232, 179, 0.32);
   }}
   h1 {{
     font-size: {title_size}px;
@@ -373,10 +342,7 @@ def render_brand_banners() -> None:
     color: #8ea3bd;
     letter-spacing: 0.04em;
   }}
-  .tagline span {{
-    color: #00d6a3;
-    margin: 0 8px;
-  }}
+  .tagline span {{ color: #00e8b3; margin: 0 8px; }}
   .desc {{
     margin-top: 6px;
     max-width: 660px;
@@ -384,11 +350,7 @@ def render_brand_banners() -> None:
     line-height: 1.5;
     color: #7e90a8;
   }}
-  .pills {{
-    display: flex;
-    gap: 10px;
-    margin-top: 6px;
-  }}
+  .pills {{ display: flex; gap: 10px; margin-top: 6px; }}
   .pill {{
     padding: 5px 12px;
     border-radius: 6px;
@@ -412,7 +374,7 @@ def render_brand_banners() -> None:
         <line x1="1190" y1="165" x2="1085" y2="310" />
         <line x1="1085" y1="310" x2="1220" y2="{height - 70}" />
       </g>
-      <g fill="#00D6A3">
+      <g fill="#00E8B3">
         <circle cx="70" cy="80" r="4" />
         <circle cx="210" cy="140" r="3.5" fill="#22B8FF" />
         <circle cx="120" cy="300" r="4" />
@@ -425,15 +387,15 @@ def render_brand_banners() -> None:
     <div class="content">
       <div class="logo-wrap">{ICON_SVG}</div>
       <div class="text">
-        <div class="eyebrow">Strict Offline Simulation · Windows Desktop</div>
+        <div class="eyebrow">Rust + Tauri 2 · Isolated Offline Cyber Range</div>
         <h1>CyberForge</h1>
         <div class="tagline">Learn<span>·</span>Explore<span>·</span>Simulate<span>·</span>Secure</div>
         {desc_block}
         <div class="pills">
+          <div class="pill">Rust Core Engine</div>
           <div class="pill">Kali Simulator</div>
           <div class="pill">4 Cyber Ranges</div>
-          <div class="pill">SOC Defense</div>
-          <div class="pill">Digital Forensics</div>
+          <div class="pill">SOC &amp; DFIR</div>
         </div>
       </div>
     </div>
@@ -456,6 +418,12 @@ def render_brand_banners() -> None:
 
 
 def main() -> None:
+    server_bin = ROOT / "target" / "release" / "cyberforge-server"
+    if not server_bin.exists():
+        raise FileNotFoundError(
+            f"Compiled Rust server not found at {server_bin}. Run `cargo build --release -p cyberforge-server` first."
+        )
+
     tmp_dir = Path(tempfile.mkdtemp(prefix="cf-media-"))
     db_path = tmp_dir / "cyberforge-demo.db"
     port = 18947
@@ -464,18 +432,19 @@ def main() -> None:
         **os.environ,
         "PORT": str(port),
         "CYBERFORGE_DB_PATH": str(db_path),
+        "CYBERFORGE_WEB_DIR": str(ROOT / "apps" / "web" / "dist"),
     }
 
-    print(f"Starting CyberForge server on {base_url} with temp DB {db_path}...")
+    print(f"Starting CyberForge Rust server on {base_url} with temp DB {db_path}...")
     proc = subprocess.Popen(
-        ["node", "apps/server/dist/index.js"],
+        [str(server_bin)],
         cwd=str(ROOT),
         env=env,
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
     )
     try:
-        wait_for_server(base_url, timeout=30.0)
+        wait_for_server(base_url, timeout=20.0)
         print("Seeding realistic fictional demo simulation state...")
         seed_realistic_demo_data(base_url)
         print("Capturing 10 real screenshots and demo GIF...")
@@ -483,14 +452,6 @@ def main() -> None:
         print("Rendering product banner and GitHub social preview...")
         render_brand_banners()
         print("Media capture complete!")
-    except Exception:
-        if proc.poll() is not None:
-            out, err = proc.communicate(timeout=2)
-            print("SERVER STDOUT:", out.decode("utf-8", "replace"))
-            print("SERVER STDERR:", err.decode("utf-8", "replace"))
-        else:
-            print("SERVER STILL RUNNING; poll() is None")
-        raise
     finally:
         proc.terminate()
         try:

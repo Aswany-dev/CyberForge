@@ -1,10 +1,11 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import { listen } from '@tauri-apps/api/event';
 import type {
   CommandDoc,
   EnvironmentId,
   WorkspaceLayoutPreset,
-} from '@cyberforge/sim-core';
-import { api, type HydratedPayload, type MutationPayload } from '../api';
+} from '../types/sim';
+import { api, isTauriRuntime, type HydratedPayload, type MutationPayload } from '../api';
 
 export type PageId =
   | 'overview'
@@ -87,7 +88,7 @@ export const CyberForgeProvider: React.FC<{ children: React.ReactNode }> = ({ ch
       setCommands(cmdRes.commands);
       setError(null);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Unable to reach CyberForge server');
+      setError(err instanceof Error ? err.message : 'Unable to reach CyberForge simulation engine');
     } finally {
       setLoading(false);
     }
@@ -97,8 +98,34 @@ export const CyberForgeProvider: React.FC<{ children: React.ReactNode }> = ({ ch
     void refresh();
   }, [refresh]);
 
-  // Real-time SSE sync
+  // Real-time event sync: native Tauri events in desktop app, SSE fallback in browser preview
   useEffect(() => {
+    if (isTauriRuntime()) {
+      let unlistenSoc: (() => void) | undefined;
+      let unlistenMission: (() => void) | undefined;
+      let disposed = false;
+      const sync = () => {
+        void api.getState().then(applyPayload).catch(() => {});
+      };
+      void Promise.all([
+        listen('cyberforge:soc_event', sync),
+        listen('cyberforge:mission_update', sync),
+      ]).then(([u1, u2]) => {
+        if (disposed) {
+          u1();
+          u2();
+        } else {
+          unlistenSoc = u1;
+          unlistenMission = u2;
+        }
+      });
+      return () => {
+        disposed = true;
+        unlistenSoc?.();
+        unlistenMission?.();
+      };
+    }
+
     const es = new EventSource('/api/events');
     const handler = () => {
       void api.getState().then(applyPayload).catch(() => {});
@@ -120,6 +147,10 @@ export const CyberForgeProvider: React.FC<{ children: React.ReactNode }> = ({ ch
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'm') {
         e.preventDefault();
         setMentorOpen((v) => !v);
+      }
+      if (e.key === 'F11' && isTauriRuntime()) {
+        e.preventDefault();
+        void api.toggleFullscreen().catch(() => {});
       }
     };
     window.addEventListener('keydown', onKeyDown);

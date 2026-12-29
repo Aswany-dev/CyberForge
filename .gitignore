@@ -2,6 +2,10 @@ node_modules/
 dist/
 build/
 coverage/
+/target/
+src-tauri/target/
+src-tauri/gen/
+release-dist/
 *.db
 *.db-wal
 *.db-shm
@@ -13,9 +17,7 @@ data/
 .DS_Store
 Thumbs.db
 *.tsbuildinfo
-dist-electron/
-stage/
-stage-resources/
-release/
-release-dist/
-!apps/desktop/resources/
+!src-tauri/icons/
+!src-tauri/nsis/
+!assets/
+!docs/

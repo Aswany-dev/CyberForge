@@ -1,102 +1,106 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" fill="none">
   <defs>
-    <radialGradient id="cf-bg-glow" cx="50%" cy="32%" r="68%">
-      <stop offset="0%" stop-color="#142638" />
-      <stop offset="55%" stop-color="#0C1420" />
-      <stop offset="100%" stop-color="#070B11" />
+    <radialGradient id="cf-bg" cx="50%" cy="28%" r="76%">
+      <stop offset="0%" stop-color="#132A3E" />
+      <stop offset="48%" stop-color="#0B1522" />
+      <stop offset="100%" stop-color="#060A10" />
     </radialGradient>
-    <linearGradient id="cf-border-grad" x1="120" y1="90" x2="900" y2="930" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#294A6B" stop-opacity="0.9" />
-      <stop offset="50%" stop-color="#00D6A3" stop-opacity="0.35" />
-      <stop offset="100%" stop-color="#193048" stop-opacity="0.9" />
+    <linearGradient id="cf-frame" x1="120" y1="88" x2="904" y2="936" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00E8B3" stop-opacity="0.72" />
+      <stop offset="42%" stop-color="#1E415E" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#22B8FF" stop-opacity="0.78" />
     </linearGradient>
-    <linearGradient id="cf-shield-stroke" x1="256" y1="184" x2="768" y2="836" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#00E8B3" />
-      <stop offset="52%" stop-color="#00C49A" />
+    <linearGradient id="cf-shield-stroke" x1="256" y1="168" x2="768" y2="852" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00F2BD" />
+      <stop offset="50%" stop-color="#00C49A" />
       <stop offset="100%" stop-color="#22B8FF" />
     </linearGradient>
     <linearGradient id="cf-shield-fill" x1="512" y1="184" x2="512" y2="836" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#00D6A3" stop-opacity="0.18" />
-      <stop offset="55%" stop-color="#0B2232" stop-opacity="0.55" />
+      <stop offset="0%" stop-color="#00E8B3" stop-opacity="0.18" />
+      <stop offset="55%" stop-color="#0D2033" stop-opacity="0.72" />
       <stop offset="100%" stop-color="#22B8FF" stop-opacity="0.12" />
     </linearGradient>
-    <linearGradient id="cf-core-grad" x1="360" y1="360" x2="660" y2="660" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#00F0B8" />
-      <stop offset="100%" stop-color="#00BFA0" />
+    <linearGradient id="cf-facet" x1="512" y1="184" x2="774" y2="838" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.18" />
     </linearGradient>
-    <linearGradient id="cf-bar-grad" x1="520" y1="600" x2="676" y2="600" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#22B8FF" />
-      <stop offset="100%" stop-color="#4B91FF" />
+    <linearGradient id="cf-prompt" x1="364" y1="418" x2="660" y2="612" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00F5BF" />
+      <stop offset="100%" stop-color="#29C2FF" />
     </linearGradient>
-    <radialGradient id="cf-inner-aura" cx="50%" cy="46%" r="36%">
-      <stop offset="0%" stop-color="#00D6A3" stop-opacity="0.22" />
-      <stop offset="100%" stop-color="#00D6A3" stop-opacity="0" />
-    </radialGradient>
+    <filter id="cf-glow" filterUnits="userSpaceOnUse" x="260" y="310" width="504" height="410">
+      <feGaussianBlur stdDeviation="16" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
   </defs>
 
-  <!-- Outer rounded-square dark obsidian plate with ~9% safe padding -->
-  <rect x="88" y="88" width="848" height="848" rx="196" fill="url(#cf-bg-glow)" stroke="url(#cf-border-grad)" stroke-width="14" />
+  <!-- Outer obsidian squircle -->
+  <rect x="72" y="72" width="880" height="880" rx="208" fill="url(#cf-bg)" stroke="url(#cf-frame)" stroke-width="18" />
 
-  <!-- Subtle interior glow behind shield -->
-  <circle cx="512" cy="496" r="310" fill="url(#cf-inner-aura)" />
-
-  <!-- Subtle geometric circuit trace accents behind shield -->
-  <g stroke="#1C3952" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity="0.65">
-    <path d="M188 380H248L282 346" />
-    <path d="M836 380H776L742 346" />
-    <path d="M188 616H248L282 650" />
-    <path d="M836 616H776L742 650" />
-  </g>
-  <g fill="#00D6A3" opacity="0.45">
-    <circle cx="188" cy="380" r="10" />
-    <circle cx="836" cy="380" r="10" />
-    <circle cx="188" cy="616" r="10" />
-    <circle cx="836" cy="616" r="10" />
+  <!-- Subtle architectural micro-grid -->
+  <g stroke="#22B8FF" stroke-opacity="0.07" stroke-width="2">
+    <line x1="256" y1="112" x2="256" y2="912" />
+    <line x1="512" y1="112" x2="512" y2="912" />
+    <line x1="768" y1="112" x2="768" y2="912" />
+    <line x1="112" y1="256" x2="912" y2="256" />
+    <line x1="112" y1="512" x2="912" y2="512" />
+    <line x1="112" y1="768" x2="912" y2="768" />
   </g>
 
-  <!-- Primary faceted geometric cybersecurity shield -->
+  <!-- Symmetrical cybernetic circuit traces flanking shield -->
+  <g stroke="#1E526E" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M168 386H236" />
+    <path d="M168 626H212L244 594" />
+    <path d="M856 386H788" />
+    <path d="M856 626H812L780 594" />
+  </g>
+  <circle cx="164" cy="386" r="16" fill="#0A1420" stroke="#00E8B3" stroke-width="8" />
+  <circle cx="164" cy="626" r="16" fill="#0A1420" stroke="#22B8FF" stroke-width="8" />
+  <circle cx="860" cy="386" r="16" fill="#0A1420" stroke="#00E8B3" stroke-width="8" />
+  <circle cx="860" cy="626" r="16" fill="#0A1420" stroke="#22B8FF" stroke-width="8" />
+
+  <!-- Precision faceted forge shield -->
   <path
-    d="M512 184L766 286V492C766 648 656 768 512 838C368 768 258 648 258 492V286L512 184Z"
+    d="M512 174L774 274V496C774 664 660 784 512 854C364 784 250 664 250 496V274L512 174Z"
     fill="url(#cf-shield-fill)"
     stroke="url(#cf-shield-stroke)"
     stroke-width="34"
     stroke-linejoin="round"
   />
-
-  <!-- Inner structural shield facet line (minimal depth, readable at small sizes) -->
+  <!-- Right half subtle bevel facet -->
   <path
-    d="M512 248L706 326V488C706 609 620 704 512 762C404 704 318 609 318 488V326L512 248Z"
-    fill="none"
-    stroke="#22B8FF"
+    d="M512 192L756 285V494C756 650 650 764 512 834V192Z"
+    fill="url(#cf-facet)"
+  />
+  <!-- Inner armor chamfer -->
+  <path
+    d="M512 224L724 306V492C724 630 628 730 512 794C396 730 300 630 300 492V306L512 224Z"
+    stroke="#67E8F9"
     stroke-opacity="0.22"
-    stroke-width="10"
+    stroke-width="8"
     stroke-linejoin="round"
   />
 
-  <!-- Abstract forge network triangle connecting top apex node to emblem -->
-  <g stroke="#22B8FF" stroke-width="12" stroke-opacity="0.42" stroke-linecap="round">
-    <line x1="512" y1="312" x2="394" y2="418" />
-    <line x1="512" y1="312" x2="630" y2="418" />
+  <!-- Top anvil/key crest accent -->
+  <circle cx="512" cy="296" r="18" fill="#08121D" stroke="#00F2BD" stroke-width="10" />
+
+  <!-- Clean, balanced terminal prompt (>_) centered in shield -->
+  <g filter="url(#cf-glow)">
+    <path
+      d="M388 418L498 514L388 610"
+      stroke="#00F2BD"
+      stroke-width="62"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <path
+      d="M524 610H646"
+      stroke="#22B8FF"
+      stroke-width="62"
+      stroke-linecap="round"
+    />
   </g>
-
-  <!-- Network nodes -->
-  <circle cx="512" cy="312" r="24" fill="#0C1726" stroke="#00E8B3" stroke-width="14" />
-  <circle cx="630" cy="418" r="19" fill="#0C1726" stroke="#22B8FF" stroke-width="12" />
-
-  <!-- Bold minimalist forge chevron -->
-  <path
-    d="M394 418L498 514L394 610"
-    stroke="url(#cf-core-grad)"
-    stroke-width="56"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-  />
-
-  <!-- Anvil-inspired horizontal forge terminal bar -->
-  <path
-    d="M524 610H656"
-    stroke="url(#cf-bar-grad)"
-    stroke-width="56"
-    stroke-linecap="round"
-  />
 </svg>

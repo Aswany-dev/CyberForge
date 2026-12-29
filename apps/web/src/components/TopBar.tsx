@@ -1,6 +1,6 @@
 import React from 'react';
 import { BookMarked, Bot, ShieldCheck, Sparkles } from 'lucide-react';
-import type { EnvironmentId } from '@cyberforge/sim-core';
+import type { EnvironmentId } from '../types/sim';
 import { useCyberForge } from '../context/CyberForgeContext';
 import { api } from '../api';
 

@@ -1,0 +1,61 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "CyberForge",
+  "version": "2.0.0",
+  "identifier": "com.aswanydev.cyberforge",
+  "mainBinaryName": "CyberForge",
+  "build": {
+    "beforeDevCommand": "npm run dev:web",
+    "devUrl": "http://127.0.0.1:5173",
+    "beforeBuildCommand": "npm run build:web",
+    "frontendDist": "../apps/web/dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "CyberForge v2.0.0 — Isolated Cyber Range",
+        "width": 1440,
+        "height": 900,
+        "minWidth": 1024,
+        "minHeight": 680,
+        "center": true,
+        "resizable": true,
+        "backgroundColor": "#090d14",
+        "visible": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' ipc: http://ipc.localhost; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "publisher": "Aswany-dev",
+    "category": "Education",
+    "copyright": "Copyright © 2026 Aswany-dev (MIT License)",
+    "shortDescription": "Isolated Rust-powered cybersecurity learning workstation and cyber range",
+    "longDescription": "CyberForge is an offline, strictly isolated cybersecurity academy featuring a Kali Linux simulator, 4 virtual cyber ranges, SOC monitoring, digital forensics lab, and interactive missions — powered by Rust, Tauri 2, and bundled SQLite.",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.ico",
+      "icons/icon.png"
+    ],
+    "windows": {
+      "webviewInstallMode": {
+        "type": "embedBootstrapper"
+      },
+      "nsis": {
+        "installMode": "currentUser",
+        "installerIcon": "icons/icon.ico",
+        "sidebarImage": "nsis/installerSidebar.bmp",
+        "headerImage": "nsis/installerHeader.bmp",
+        "compression": "lzma",
+        "displayLanguageSelector": false
+      }
+    }
+  }
+}

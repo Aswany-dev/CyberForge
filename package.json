@@ -1,33 +1,28 @@
 {
   "name": "cyberforge",
-  "version": "1.1.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "CyberForge — Professional Cybersecurity Academy, Kali Linux Simulator & Interactive Virtual Cyber Range",
+  "description": "CyberForge — Rust-powered Cybersecurity Academy, Kali Linux Simulator & Interactive Virtual Cyber Range",
   "license": "MIT",
   "workspaces": [
-    "packages/*",
-    "apps/*"
+    "apps/web"
   ],
   "scripts": {
-    "dev": "npm run build --workspace=@cyberforge/sim-core && npm run dev --workspace=@cyberforge/server & npm run dev --workspace=@cyberforge/web",
-    "dev:server": "npm run dev --workspace=@cyberforge/server",
     "dev:web": "npm run dev --workspace=@cyberforge/web",
-    "dev:desktop": "npm run build && npm run build:desktop && npm run start --workspace=@cyberforge/desktop",
-    "build": "npm run build --workspace=@cyberforge/sim-core && npm run build --workspace=@cyberforge/server && npm run build --workspace=@cyberforge/web",
-    "build:desktop": "npm run build --workspace=@cyberforge/desktop",
-    "pack:win": "npm run pack:win --workspace=@cyberforge/desktop",
-    "pack:linux-dir": "npm run pack:linux-dir --workspace=@cyberforge/desktop",
-    "start": "node apps/server/dist/index.js",
-    "test": "npm run build --workspace=@cyberforge/sim-core && vitest run",
-    "test:sim": "npm test --workspace=@cyberforge/sim-core",
-    "test:server": "npm test --workspace=@cyberforge/server",
-    "test:desktop": "npm test --workspace=@cyberforge/desktop",
-    "test:desktop:smoke": "node apps/desktop/scripts/run-smoke-test.mjs",
+    "dev:server": "cargo run -p cyberforge-server",
+    "dev:desktop": "tauri dev",
+    "build:web": "npm run build --workspace=@cyberforge/web",
+    "build:rust": "cargo build --release --workspace",
+    "build:desktop": "tauri build",
+    "test:web": "vitest run",
+    "test:rust": "cargo test --workspace",
+    "test": "npm run test:web && npm run test:rust",
+    "typecheck": "npm run typecheck --workspace=@cyberforge/web",
     "version:check": "node scripts/check-version.mjs",
-    "typecheck": "npm run build --workspace=@cyberforge/sim-core && npm run build --workspace=@cyberforge/server && npm run typecheck --workspace=@cyberforge/sim-core && npm run typecheck --workspace=@cyberforge/server && npm run typecheck --workspace=@cyberforge/web && npm run typecheck --workspace=@cyberforge/desktop",
-    "lint": "npm run typecheck"
+    "lint": "npm run typecheck && cargo clippy --workspace --all-targets -- -D warnings"
   },
   "devDependencies": {
+    "@tauri-apps/cli": "^2.13.1",
     "typescript": "^5.7.3",
     "vitest": "^3.1.0"
   },

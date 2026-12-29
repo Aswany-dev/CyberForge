@@ -1,5 +1,5 @@
 import React from 'react';
-import type { DiagramSpec } from '@cyberforge/sim-core';
+import type { DiagramSpec } from '../types/sim';
 
 export const AcademyDiagram: React.FC<{ spec: DiagramSpec }> = ({ spec }) => {
   const renderDiagram = () => {

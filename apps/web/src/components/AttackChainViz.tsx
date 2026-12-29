@@ -1,5 +1,5 @@
 import React from 'react';
-import type { AttackStageEvent } from '@cyberforge/sim-core';
+import type { AttackStageEvent } from '../types/sim';
 
 const STAGES: { key: AttackStageEvent['stage']; label: string }[] = [
   { key: 'attacker', label: 'Attacker' },

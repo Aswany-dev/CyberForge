@@ -4,38 +4,42 @@
 
 ```text
 CyberForge/
-├── assets/               # Master vector icon (icon.svg), 1024px PNG, multi-res ICO
-├── packages/
-│   └── sim-core/         # Pure TS simulation engine, curriculum, missions, forensics
+├── Cargo.toml                  # Rust workspace (edition 2021, v2.0.0)
+├── crates/
+│   ├── cyberforge-core/        # Pure, zero-I/O Rust simulation engine + embedded JSON catalogs
+│   ├── cyberforge-storage/     # Bundled rusqlite DB, paths, corrupt-DB recovery, logger, StateManager
+│   └── cyberforge-server/      # Lightweight loopback Axum server (preview & screenshot capture)
+├── src-tauri/                  # Tauri 2 native desktop shell, 33 IPC commands, NSIS & icon assets
 ├── apps/
-│   ├── server/           # Express REST API, SSE stream, node:sqlite persistence
-│   ├── web/              # React 19 + TypeScript + Vite UI (11 views, offline fonts)
-│   └── desktop/          # Electron 40 shell, splash screen, electron-builder config
-├── scripts/              # Version check, brand asset generator, media capture, Windows verification
-├── docs/                 # Documentation, screenshots, banners, demo GIF
-└── .github/workflows/    # Automated CI and Windows release pipelines
+│   └── web/                    # React 19 + TypeScript + Vite UI (11 views, offline @fontsource fonts)
+├── assets/                     # Master vector icon (icon.svg), 1024px PNG, multi-res ICO
+├── scripts/                    # Version check, brand asset generator, media capture, Windows verification
+├── docs/                       # Documentation, screenshots, banners, demo GIF
+└── .github/workflows/          # Automated Linux & Windows CI/CD pipelines
 ```
 
 ## Common Commands
 
-- `npm run version:check` — Verify all workspace manifests and `CYBERFORGE_VERSION` match
-- `npm run typecheck` — Build dependent workspace declarations and run strict TypeScript checks across all packages
-- `npm test` — Run all Vitest unit, integration, desktop, mission, and isolation tests
-- `npm run build` — Compile `sim-core`, `server`, and Vite production frontend bundle
-- `npm run build:desktop` — Bundle Electron main/preload and prepare clean `apps/desktop/stage`
-- `npm run dev:desktop` — Build and launch the Electron desktop workstation locally
-- `npm run pack:linux-dir` — Package unpacked Linux Electron directory for local verification
-- `npm run test:desktop:smoke` — Run automated headless Electron smoke tests (Pass 1 + Pass 2 persistence)
-- `npm run pack:win` — Package Windows NSIS installer and Portable `.exe` (run on Windows or Windows CI)
-- `npm start` — Run the standalone Express server serving `/api/*` and `apps/web/dist`
+| Command | Description |
+| --- | --- |
+| `npm run version:check` | Verify `2.0.0` matches across `package.json`, `apps/web/package.json`, `Cargo.toml`, `src-tauri/tauri.conf.json`, and `crates/cyberforge-core/src/lib.rs` |
+| `npm run typecheck` | Run strict TypeScript checking across `apps/web` |
+| `npm run test:web` | Run Vitest frontend tests (dual Tauri IPC + HTTP fallback) |
+| `cargo test --workspace` | Run all Rust unit & integration tests (isolation, commands, state consistency, 7 missions, forensics, persistence, Axum server, Tauri guards) |
+| `cargo clippy --workspace --all-targets -- -D warnings` | Lint all Rust crates with warnings treated as errors |
+| `npm run build:web` | Build production frontend bundle (`apps/web/dist`) |
+| `cargo build --release --workspace` | Compile release binaries (`CyberForge`, `cyberforge-server`) |
+| `npm run dev:desktop` | Launch Tauri 2 dev workstation with Vite hot reload |
+| `npm run build:desktop` | Build native Tauri 2 installer/bundle for current OS |
+| `npm run dev:server` | Run optional Rust Axum loopback server on `127.0.0.1:8080` |
 
-## Brand Assets & Media
+## Brand Assets & Screenshots
 
-- `python3 scripts/generate-brand-assets.py` — Regenerates PNG icon sizes, multi-res `icon.ico`, web favicons, `docs/assets/logo.*`, and Windows NSIS sidebar/header BMPs from `assets/icon.svg`.
-- `python3 scripts/capture-media.py` — Captures real application screenshots (`docs/screenshots/*.png`), animated demo GIF (`docs/assets/demo.gif`), `banner.png`, and `social-preview.png` against a temporary seeded database.
+- `python3 scripts/generate-brand-assets.py` — Regenerates `assets/`, `src-tauri/icons/`, `src-tauri/nsis/` BMPs, `apps/web/public/favicon.*`, and `docs/assets/logo.*` from `assets/icon.svg`.
+- `python3 scripts/capture-media.py` — Launches `target/release/cyberforge-server` against a temporary seeded SQLite database and captures real screenshots (`docs/screenshots/*.png`), `docs/assets/demo.gif`, `banner.png`, and `social-preview.png`.
 
 ## Extending CyberForge
 
-- **Add a Simulated Command**: Document it in `packages/sim-core/src/commands/catalog.ts`, implement execution inside `linux.ts`, `network.ts`, `assessment.ts`, or `webAndPassword.ts`, and add test assertions in `commands.test.ts`.
-- **Add a Mission**: Append a `MissionDefinition` in `packages/sim-core/src/missions/catalog.ts`, wire objective evaluators in `missionEngine.ts`, and add an end-to-end playthrough check in `missions.test.ts`.
-- **Add an Academy Lesson**: Append a `Lesson` inside `packages/sim-core/src/academy/curriculum.ts` with sections, optional SVG diagram spec, command exercise regex, and quiz questions.
+- **Add a Simulated Command**: Append metadata to `crates/cyberforge-core/data/commands.json`, implement execution in `crates/cyberforge-core/src/commands/`, and add assertions in `crates/cyberforge-core/tests/commands.rs`.
+- **Add a Mission**: Append a `MissionDefinition` to `crates/cyberforge-core/data/missions.json`, add evaluators in `crates/cyberforge-core/src/missions.rs`, and extend `crates/cyberforge-core/tests/missions.rs`.
+- **Add an Academy Lesson**: Append a `Lesson` to `crates/cyberforge-core/data/curriculum.json` with sections, optional diagram spec, command exercise regex, and quiz questions.

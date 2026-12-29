@@ -4,21 +4,16 @@ export interface CyberForgeDesktopInfo {
   arch: string;
   mode: 'installed' | 'portable';
   dataDir: string;
+  dbPath: string;
   logFile: string;
   isolation: 'strict-offline-sandbox';
-  electronVersion: string;
-  nodeVersion: string;
-}
-
-export interface CyberForgeDesktopBridge {
-  isDesktop: true;
-  getInfo: () => Promise<CyberForgeDesktopInfo>;
-  toggleFullscreen: () => Promise<boolean>;
+  tauriVersion: string;
+  rustEngineVersion: string;
 }
 
 declare global {
   interface Window {
-    cyberforgeDesktop?: CyberForgeDesktopBridge;
+    __TAURI_INTERNALS__?: Record<string, unknown>;
   }
 }
 

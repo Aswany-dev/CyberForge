@@ -1,0 +1,4175 @@
+{
+  "version": 1,
+  "activeEnvId": "corporate",
+  "activeSessionId": "term-1",
+  "environments": {
+    "corporate": {
+      "id": "corporate",
+      "name": "Meridian Tech Corp",
+      "shortName": "Corporate",
+      "tagline": "Internal enterprise network with servers, workstations, and SOC telemetry",
+      "description": "A fictional mid-sized engineering company running legacy file sharing, internal web apps, PostgreSQL storage, Active Directory simulation, and employee workstations.",
+      "subnet": "10.42.0.0/24",
+      "domain": "meridian.sim",
+      "difficulty": "standard",
+      "attackerIp": "10.42.0.5",
+      "securityHeaders": {
+        "csp": false,
+        "hsts": false,
+        "xFrameOptions": true,
+        "xContentTypeOptions": false,
+        "referrerPolicy": false
+      },
+      "mfaEnabled": false,
+      "passwordPolicyStrong": false,
+      "sqliPatched": false,
+      "idorPatched": false,
+      "xssPatched": false,
+      "csrfPatched": false,
+      "devEndpointDisabled": false,
+      "defaultCredsChanged": false,
+      "anonFtpDisabled": false,
+      "wirelessAps": [],
+      "hosts": [
+        {
+          "id": "corp-kali",
+          "envId": "corporate",
+          "hostname": "kali-analyst",
+          "fqdn": "kali.meridian.sim",
+          "ip": "10.42.0.5",
+          "role": "attacker",
+          "os": "Kali GNU/Linux",
+          "osVersion": "2026.4 (Simulated)",
+          "zone": "external",
+          "interfaces": [
+            {
+              "name": "eth0",
+              "ip": "10.42.0.5",
+              "subnet": "255.255.255.0",
+              "mac": "02:CF:42:00:00:05",
+              "up": true
+            }
+          ],
+          "services": [],
+          "securityStatus": "secure",
+          "discovered": true,
+          "portsScanned": true,
+          "x": 90,
+          "y": 260,
+          "description": "Isolated CyberForge assessment workstation with Kali simulation tools."
+        },
+        {
+          "id": "corp-rtr",
+          "envId": "corporate",
+          "hostname": "rtr-core",
+          "fqdn": "rtr-core.meridian.sim",
+          "ip": "10.42.0.1",
+          "role": "router",
+          "os": "MeridianOS Router",
+          "osVersion": "6.4",
+          "zone": "external",
+          "interfaces": [
+            {
+              "name": "eth0",
+              "ip": "10.42.0.1",
+              "subnet": "255.255.255.0",
+              "mac": "02:CF:42:00:00:01",
+              "up": true
+            }
+          ],
+          "services": [
+            {
+              "port": 53,
+              "protocol": "udp",
+              "state": "open",
+              "service": "domain",
+              "version": "dnsmasq 2.89",
+              "banner": "DNS forwarder",
+              "encrypted": false
+            },
+            {
+              "port": 22,
+              "protocol": "tcp",
+              "state": "filtered",
+              "service": "ssh",
+              "version": "OpenSSH 9.3",
+              "banner": "SSH-2.0-OpenSSH_9.3",
+              "encrypted": true
+            }
+          ],
+          "securityStatus": "secure",
+          "discovered": true,
+          "portsScanned": false,
+          "x": 240,
+          "y": 260,
+          "description": "Core virtual router segmenting external assessment VLAN from Meridian HQ."
+        },
+        {
+          "id": "corp-fw",
+          "envId": "corporate",
+          "hostname": "fw-corp",
+          "fqdn": "fw-corp.meridian.sim",
+          "ip": "10.42.0.2",
+          "role": "firewall",
+          "os": "ForgeWall",
+          "osVersion": "4.1",
+          "zone": "dmz",
+          "interfaces": [
+            {
+              "name": "eth0",
+              "ip": "10.42.0.2",
+              "subnet": "255.255.255.0",
+              "mac": "02:CF:42:00:00:02",
+              "up": true
+            }
+          ],
+          "services": [
+            {
+              "port": 443,
+              "protocol": "tcp",
+              "state": "filtered",
+              "service": "https-admin",
+              "version": "ForgeWall UI",
+              "banner": "Restricted management",
+              "encrypted": true
+            }
+          ],
+          "securityStatus": "secure",
+          "discovered": false,
+          "portsScanned": false,
+          "x": 380,
+          "y": 260,
+          "description": "Perimeter stateful firewall enforcing virtual ACL rules."
+        },
+        {
+          "id": "corp-web",
+          "envId": "corporate",
+          "hostname": "web01",
+          "fqdn": "web01.meridian.sim",
+          "ip": "10.42.0.15",
+          "role": "web",
+          "os": "Ubuntu Linux",
+          "osVersion": "22.04 LTS",
+          "zone": "dmz",
+          "interfaces": [
+            {
+              "name": "eth0",
+              "ip": "10.42.0.15",
+              "subnet": "255.255.255.0",
+              "mac": "02:CF:42:00:00:15",
+              "up": true
+            }
+          ],
+          "services": [
+            {
+              "port": 22,
+              "protocol": "tcp",
+              "state": "open",
+              "service": "ssh",
+              "version": "OpenSSH 8.2p1",
+              "banner": "SSH-2.0-OpenSSH_8.2p1 Ubuntu",
+              "encrypted": true,
+              "vulnerabilityIds": [
+                "corp-v-ssh"
+              ]
+            },
+            {
+              "port": 80,
+              "protocol": "tcp",
+              "state": "open",
+              "service": "http",
+              "version": "Apache httpd 2.4.49",
+              "banner": "Apache/2.4.49 (Ubuntu)",
+              "encrypted": false,
+              "vulnerabilityIds": [
+                "corp-v-http-hdr",
+                "corp-v-backup"
+              ]
+            },
+            {
+              "port": 443,
+              "protocol": "tcp",
+              "state": "open",
+              "service": "https",
+              "version": "Apache httpd 2.4.49",
+              "banner": "TLS 1.2 Meridian Intranet",
+              "encrypted": true
+            }
+          ],
+          "securityStatus": "vulnerable",
+          "discovered": false,
+          "portsScanned": false,
+          "x": 540,
+          "y": 120,
+          "description": "Company intranet web server hosting internal docs and status dashboard."
+        },
+        {
+          "id": "corp-files",
+          "envId": "corporate",
+          "hostname": "files01",
+          "fqdn": "files01.meridian.sim",
+          "ip": "10.42.0.20",
+          "role": "files",
+          "os": "Debian Linux",
+          "osVersion": "11 (Bullseye)",
+          "zone": "internal",
+          "interfaces": [
+            {
+              "name": "eth0",
+              "ip": "10.42.0.20",
+              "subnet": "255.255.255.0",
+              "mac": "02:CF:42:00:00:20",
+              "up": true
+            }
+          ],
+          "services": [
+            {
+              "port": 21,
+              "protocol": "tcp",
+              "state": "open",
+              "service": "ftp",
+              "version": "vsftpd 3.0.3 (anon enabled)",
+              "banner": "220 Meridian FTP Ready",
+              "encrypted": false,
+              "vulnerabilityIds": [
+                "corp-v-ftp"
+              ]
+            },
+            {
+              "port": 445,
+              "protocol": "tcp",
+              "state": "open",
+              "service": "smb",
+              "version": "Samba 4.13.13",
+              "banner": "SMB2 meridian-share",
+              "encrypted": false
+            },
+            {
+              "port": 22,
+              "protocol": "tcp",
+              "state": "open",
+              "service": "ssh",
+              "version": "OpenSSH 8.4p1",
+              "banner": "SSH-2.0-OpenSSH_8.4p1",
+              "encrypted": true
+            }
+          ],
+          "securityStatus": "vulnerable",
+          "discovered": false,
+          "portsScanned": false,
+          "x": 540,
+          "y": 260,
+          "description": "Legacy file server storing engineering archives and backup drops."
+        },
+        {
+          "id": "corp-dc",
+          "envId": "corporate",
+          "hostname": "dc01",
+          "fqdn": "dc01.meridian.sim",
+          "ip": "10.42.0.10",
+          "role": "dc",
+          "os": "Windows Server (Sim)",
+          "osVersion": "2022",
+          "zone": "internal",
+          "interfaces": [
+            {
+              "name": "eth0",
+              "ip": "10.42.0.10",
+              "subnet": "255.255.255.0",
+              "mac": "02:CF:42:00:00:10",
+              "up": true
+            }
+          ],
+          "services": [
+            {
+              "port": 53,
+              "protocol": "tcp",
+              "state": "open",
+              "service": "domain",
+              "version": "SimAD DNS",
+              "banner": "meridian.sim zone",
+              "encrypted": false
+            },
+            {
+              "port": 88,
+              "protocol": "tcp",
+              "state": "open",
+              "service": "kerberos",
+              "version": "Kerberos v5",
+              "banner": "KDC MERIDIAN.SIM",
+              "encrypted": true
+            },
+            {
+              "port": 389,
+              "protocol": "tcp",
+              "state": "open",
+              "service": "ldap",
+              "version": "OpenLDAP-Sim",
+              "banner": "dc=meridian,dc=sim",
+              "encrypted": false
+            }
+          ],
+          "securityStatus": "warning",
+          "discovered": false,
+          "portsScanned": false,
+          "x": 540,
+          "y": 400,
+          "description": "Simulated domain controller providing identity and DNS records."
+        },
+        {
+          "id": "corp-db",
+          "envId": "corporate",
+          "hostname": "db01",
+          "fqdn": "db01.meridian.sim",
+          "ip": "10.42.0.25",
+          "role": "database",
+          "os": "Ubuntu Linux",
+          "osVersion": "22.04 LTS",
+          "zone": "data",
+          "interfaces": [
+            {
+              "name": "eth0",
+              "ip": "10.42.0.25",
+              "subnet": "255.255.255.0",
+              "mac": "02:CF:42:00:00:25",
+              "up": true
+            }
+          ],
+          "services": [
+            {
+              "port": 5432,
+              "protocol": "tcp",
+              "state": "open",
+              "service": "postgresql",
+              "version": "PostgreSQL 14.9",
+              "banner": "Exposed to internal VLAN",
+              "encrypted": false,
+              "vulnerabilityIds": [
+                "corp-v-db"
+              ]
+            },
+            {
+              "port": 22,
+              "protocol": "tcp",
+              "state": "filtered",
+              "service": "ssh",
+              "version": "OpenSSH 9.0",
+              "banner": "SSH-2.0-OpenSSH_9.0",
+              "encrypted": true
+            }
+          ],
+          "securityStatus": "vulnerable",
+          "discovered": false,
+          "portsScanned": false,
+          "x": 740,
+          "y": 160,
+          "description": "Primary corporate database storing employee directory and asset inventory."
+        },
+        {
+          "id": "corp-ws-alice",
+          "envId": "corporate",
+          "hostname": "ws-alice",
+          "fqdn": "ws-alice.meridian.sim",
+          "ip": "10.42.0.30",
+          "role": "workstation",
+          "os": "Ubuntu Desktop",
+          "osVersion": "24.04",
+          "zone": "internal",
+          "interfaces": [
+            {
+              "name": "eth0",
+              "ip": "10.42.0.30",
+              "subnet": "255.255.255.0",
+              "mac": "02:CF:42:00:00:30",
+              "up": true
+            }
+          ],
+          "services": [
+            {
+              "port": 22,
+              "protocol": "tcp",
+              "state": "open",
+              "service": "ssh",
+              "version": "OpenSSH 9.6p1",
+              "banner": "SSH-2.0-OpenSSH_9.6p1",
+              "encrypted": true
+            }
+          ],
+          "securityStatus": "compromised",
+          "discovered": false,
+          "portsScanned": false,
+          "x": 740,
+          "y": 300,
+          "description": "Finance analyst workstation flagged for suspicious cron job and staged archive.",
+          "owner": "Alice Morgan (Synthetic)"
+        },
+        {
+          "id": "corp-ws-bob",
+          "envId": "corporate",
+          "hostname": "ws-bob",
+          "fqdn": "ws-bob.meridian.sim",
+          "ip": "10.42.0.31",
+          "role": "workstation",
+          "os": "Linux Desktop",
+          "osVersion": "24.04",
+          "zone": "internal",
+          "interfaces": [
+            {
+              "name": "eth0",
+              "ip": "10.42.0.31",
+              "subnet": "255.255.255.0",
+              "mac": "02:CF:42:00:00:31",
+              "up": true
+            }
+          ],
+          "services": [],
+          "securityStatus": "secure",
+          "discovered": false,
+          "portsScanned": false,
+          "x": 740,
+          "y": 420,
+          "description": "Developer workstation running standard endpoint controls.",
+          "owner": "Bob Chen (Synthetic)"
+        },
+        {
+          "id": "corp-soc",
+          "envId": "corporate",
+          "hostname": "soc01",
+          "fqdn": "soc01.meridian.sim",
+          "ip": "10.42.0.50",
+          "role": "siem",
+          "os": "ForgeSIEM",
+          "osVersion": "2.3",
+          "zone": "management",
+          "interfaces": [
+            {
+              "name": "eth0",
+              "ip": "10.42.0.50",
+              "subnet": "255.255.255.0",
+              "mac": "02:CF:42:00:00:50",
+              "up": true
+            }
+          ],
+          "services": [
+            {
+              "port": 443,
+              "protocol": "tcp",
+              "state": "open",
+              "service": "https",
+              "version": "ForgeSIEM Console",
+              "banner": "SIEM Telemetry Collector",
+              "encrypted": true
+            },
+            {
+              "port": 514,
+              "protocol": "udp",
+              "state": "open",
+              "service": "syslog",
+              "version": "rsyslog-tls",
+              "banner": "Central log receiver",
+              "encrypted": false
+            }
+          ],
+          "securityStatus": "secure",
+          "discovered": false,
+          "portsScanned": false,
+          "x": 900,
+          "y": 260,
+          "description": "Central logging and detection server feeding the CyberForge SOC console."
+        }
+      ],
+      "links": [
+        {
+          "id": "cl-1",
+          "fromHostId": "corp-kali",
+          "toHostId": "corp-rtr",
+          "label": "Assessment VLAN"
+        },
+        {
+          "id": "cl-2",
+          "fromHostId": "corp-rtr",
+          "toHostId": "corp-fw",
+          "label": "WAN-DMZ"
+        },
+        {
+          "id": "cl-3",
+          "fromHostId": "corp-fw",
+          "toHostId": "corp-web",
+          "label": "DMZ"
+        },
+        {
+          "id": "cl-4",
+          "fromHostId": "corp-fw",
+          "toHostId": "corp-files",
+          "label": "Internal"
+        },
+        {
+          "id": "cl-5",
+          "fromHostId": "corp-fw",
+          "toHostId": "corp-dc",
+          "label": "Identity"
+        },
+        {
+          "id": "cl-6",
+          "fromHostId": "corp-web",
+          "toHostId": "corp-db",
+          "label": "SQL",
+          "encrypted": false
+        },
+        {
+          "id": "cl-7",
+          "fromHostId": "corp-files",
+          "toHostId": "corp-ws-alice",
+          "label": "SMB"
+        },
+        {
+          "id": "cl-8",
+          "fromHostId": "corp-dc",
+          "toHostId": "corp-ws-bob",
+          "label": "LDAP"
+        },
+        {
+          "id": "cl-9",
+          "fromHostId": "corp-db",
+          "toHostId": "corp-soc",
+          "label": "Logs"
+        },
+        {
+          "id": "cl-10",
+          "fromHostId": "corp-ws-alice",
+          "toHostId": "corp-soc",
+          "label": "EDR"
+        }
+      ],
+      "firewallRules": [
+        {
+          "id": "c-fw-1",
+          "envId": "corporate",
+          "order": 1,
+          "enabled": true,
+          "action": "allow",
+          "direction": "inbound",
+          "src": "any",
+          "dst": "10.42.0.15",
+          "port": "80,443",
+          "protocol": "tcp",
+          "comment": "Public intranet HTTP/HTTPS"
+        },
+        {
+          "id": "c-fw-2",
+          "envId": "corporate",
+          "order": 2,
+          "enabled": true,
+          "action": "allow",
+          "direction": "inbound",
+          "src": "10.42.0.0/24",
+          "dst": "10.42.0.20",
+          "port": "21,445,22",
+          "protocol": "tcp",
+          "comment": "Legacy file server access (overly permissive)"
+        },
+        {
+          "id": "c-fw-3",
+          "envId": "corporate",
+          "order": 3,
+          "enabled": true,
+          "action": "allow",
+          "direction": "inbound",
+          "src": "10.42.0.0/24",
+          "dst": "10.42.0.25",
+          "port": "5432",
+          "protocol": "tcp",
+          "comment": "Direct PostgreSQL access from VLAN (should restrict to web01)"
+        },
+        {
+          "id": "c-fw-4",
+          "envId": "corporate",
+          "order": 4,
+          "enabled": true,
+          "action": "deny",
+          "direction": "inbound",
+          "src": "any",
+          "dst": "10.42.0.2",
+          "port": "443",
+          "protocol": "tcp",
+          "comment": "Block external firewall admin access"
+        }
+      ]
+    },
+    "nexbank": {
+      "id": "nexbank",
+      "name": "NexBank Virtual Banking Environment",
+      "shortName": "NexBank",
+      "tagline": "Synthetic retail banking architecture for full-stack security assessment",
+      "description": "A realistic fictional banking infrastructure featuring a customer portal, employee dashboard, authentication service, internal JSON API, synthetic customer & transaction databases, and SIEM monitoring.",
+      "subnet": "10.88.0.0/24",
+      "domain": "nexbank.sim",
+      "difficulty": "standard",
+      "attackerIp": "10.88.0.5",
+      "securityHeaders": {
+        "csp": false,
+        "hsts": false,
+        "xFrameOptions": false,
+        "xContentTypeOptions": false,
+        "referrerPolicy": false
+      },
+      "mfaEnabled": false,
+      "passwordPolicyStrong": false,
+      "sqliPatched": false,
+      "idorPatched": false,
+      "xssPatched": false,
+      "csrfPatched": false,
+      "devEndpointDisabled": false,
+      "defaultCredsChanged": false,
+      "anonFtpDisabled": true,
+      "wirelessAps": [],
+      "hosts": [
+        {
+          "id": "nb-kali",
+          "envId": "nexbank",
+          "hostname": "kali-analyst",
+          "fqdn": "kali.nexbank.sim",
+          "ip": "10.88.0.5",
+          "role": "attacker",
+          "os": "Kali GNU/Linux",
+          "osVersion": "2026.4 (Simulated)",
+          "zone": "external",
+          "interfaces": [
+            {
+              "name": "eth0",
+              "ip": "10.88.0.5",
+              "subnet": "255.255.255.0",
+              "mac": "02:CF:88:00:00:05",
+              "up": true
+            }
+          ],
+          "services": [],
+          "securityStatus": "secure",
+          "discovered": true,
+          "portsScanned": true,
+          "x": 85,
+          "y": 250,
+          "description": "Authorized penetration-testing workstation for NexBank engagement."
+        },
+        {
+          "id": "nb-fw",
+          "envId": "nexbank",
+          "hostname": "fw-edge",
+          "fqdn": "fw-edge.nexbank.sim",
+          "ip": "10.88.0.1",
+          "role": "firewall",
+          "os": "BankGuard FW",
+          "osVersion": "5.0",
+          "zone": "dmz",
+          "interfaces": [
+            {
+              "name": "eth0",
+              "ip": "10.88.0.1",
+              "subnet": "255.255.255.0",
+              "mac": "02:CF:88:00:00:01",
+              "up": true
+            }
+          ],
+          "services": [
+            {
+              "port": 443,
+              "protocol": "tcp",
+              "state": "filtered",
+              "service": "https-mgmt",
+              "version": "BankGuard",
+              "banner": "Filtered",
+              "encrypted": true
+            }
+          ],
+          "securityStatus": "secure",
+          "discovered": true,
+          "portsScanned": false,
+          "x": 240,
+          "y": 250,
+          "description": "Edge firewall protecting NexBank DMZ and internal banking zones."
+        },
+        {
+          "id": "nb-web",
+          "envId": "nexbank",
+          "hostname": "web",
+          "fqdn": "web.nexbank.sim",
+          "ip": "10.88.0.10",
+          "role": "web",
+          "os": "Ubuntu Linux",
+          "osVersion": "22.04 LTS",
+          "zone": "dmz",
+          "interfaces": [
+            {
+              "name": "eth0",
+              "ip": "10.88.0.10",
+              "subnet": "255.255.255.0",
+              "mac": "02:CF:88:00:00:10",
+              "up": true
+            }
+          ],
+          "services": [
+            {
+              "port": 80,
+              "protocol": "tcp",
+              "state": "open",
+              "service": "http",
+              "version": "nginx 1.20.2",
+              "banner": "nginx/1.20.2 NexBank Web",
+              "encrypted": false,
+              "vulnerabilityIds": [
+                "nb-v-headers",
+                "nb-v-sqli"
+              ]
+            },
+            {
+              "port": 443,
+              "protocol": "tcp",
+              "state": "open",
+              "service": "https",
+              "version": "nginx 1.20.2",
+              "banner": "NexBank Retail Banking",
+              "encrypted": true,
+              "vulnerabilityIds": [
+                "nb-v-headers"
+              ]
+            }
+          ],
+          "securityStatus": "vulnerable",
+          "discovered": false,
+          "portsScanned": false,
+          "x": 420,
+          "y": 120,
+          "description": "Public NexBank website and customer online banking login."
+        },
+        {
+          "id": "nb-portal",
+          "envId": "nexbank",
+          "hostname": "portal",
+          "fqdn": "portal.nexbank.sim",
+          "ip": "10.88.0.15",
+          "role": "web",
+          "os": "Ubuntu Linux",
+          "osVersion": "22.04 LTS",
+          "zone": "internal",
+          "interfaces": [
+            {
+              "name": "eth0",
+              "ip": "10.88.0.15",
+              "subnet": "255.255.255.0",
+              "mac": "02:CF:88:00:00:15",
+              "up": true
+            }
+          ],
+          "services": [
+            {
+              "port": 8080,
+              "protocol": "tcp",
+              "state": "open",
+              "service": "http-proxy",
+              "version": "Node Express (Sim)",
+              "banner": "NexBank Employee Portal",
+              "encrypted": false,
+              "vulnerabilityIds": [
+                "nb-v-rbac"
+              ]
+            }
+          ],
+          "securityStatus": "vulnerable",
+          "discovered": false,
+          "portsScanned": false,
+          "x": 420,
+          "y": 250,
+          "description": "Internal employee operations portal and administrative dashboard."
+        },
+        {
+          "id": "nb-api",
+          "envId": "nexbank",
+          "hostname": "api",
+          "fqdn": "api.nexbank.sim",
+          "ip": "10.88.0.20",
+          "role": "api",
+          "os": "Alpine Linux",
+          "osVersion": "3.19",
+          "zone": "internal",
+          "interfaces": [
+            {
+              "name": "eth0",
+              "ip": "10.88.0.20",
+              "subnet": "255.255.255.0",
+              "mac": "02:CF:88:00:00:20",
+              "up": true
+            }
+          ],
+          "services": [
+            {
+              "port": 8000,
+              "protocol": "tcp",
+              "state": "open",
+              "service": "http-api",
+              "version": "NexAPI v1.4",
+              "banner": "JSON REST API",
+              "encrypted": false,
+              "vulnerabilityIds": [
+                "nb-v-idor",
+                "nb-v-dev"
+              ]
+            }
+          ],
+          "securityStatus": "vulnerable",
+          "discovered": false,
+          "portsScanned": false,
+          "x": 420,
+          "y": 380,
+          "description": "Core banking JSON API serving account lookups, transfers, and debug metrics."
+        },
+        {
+          "id": "nb-auth",
+          "envId": "nexbank",
+          "hostname": "auth",
+          "fqdn": "auth.nexbank.sim",
+          "ip": "10.88.0.25",
+          "role": "auth",
+          "os": "Ubuntu Linux",
+          "osVersion": "22.04 LTS",
+          "zone": "internal",
+          "interfaces": [
+            {
+              "name": "eth0",
+              "ip": "10.88.0.25",
+              "subnet": "255.255.255.0",
+              "mac": "02:CF:88:00:00:25",
+              "up": true
+            }
+          ],
+          "services": [
+            {
+              "port": 8443,
+              "protocol": "tcp",
+              "state": "open",
+              "service": "https-auth",
+              "version": "NexAuth 2.1",
+              "banner": "Token/Session Service",
+              "encrypted": true,
+              "vulnerabilityIds": [
+                "nb-v-auth"
+              ]
+            }
+          ],
+          "securityStatus": "warning",
+          "discovered": false,
+          "portsScanned": false,
+          "x": 620,
+          "y": 120,
+          "description": "Identity and session broker handling customer and staff authentication."
+        },
+        {
+          "id": "nb-db-cust",
+          "envId": "nexbank",
+          "hostname": "db-cust",
+          "fqdn": "db-cust.nexbank.sim",
+          "ip": "10.88.0.30",
+          "role": "database",
+          "os": "Debian Linux",
+          "osVersion": "12",
+          "zone": "data",
+          "interfaces": [
+            {
+              "name": "eth0",
+              "ip": "10.88.0.30",
+              "subnet": "255.255.255.0",
+              "mac": "02:CF:88:00:00:30",
+              "up": true
+            }
+          ],
+          "services": [
+            {
+              "port": 3306,
+              "protocol": "tcp",
+              "state": "open",
+              "service": "mysql",
+              "version": "MySQL 8.0.34",
+              "banner": "NexBank Customer DB",
+              "encrypted": false,
+              "vulnerabilityIds": [
+                "nb-v-db-acl"
+              ]
+            }
+          ],
+          "securityStatus": "vulnerable",
+          "discovered": false,
+          "portsScanned": false,
+          "x": 620,
+          "y": 250,
+          "description": "Synthetic customer profiles, account numbers, and hashed credentials."
+        },
+        {
+          "id": "nb-db-tx",
+          "envId": "nexbank",
+          "hostname": "db-tx",
+          "fqdn": "db-tx.nexbank.sim",
+          "ip": "10.88.0.35",
+          "role": "database",
+          "os": "Debian Linux",
+          "osVersion": "12",
+          "zone": "data",
+          "interfaces": [
+            {
+              "name": "eth0",
+              "ip": "10.88.0.35",
+              "subnet": "255.255.255.0",
+              "mac": "02:CF:88:00:00:35",
+              "up": true
+            }
+          ],
+          "services": [
+            {
+              "port": 5432,
+              "protocol": "tcp",
+              "state": "filtered",
+              "service": "postgresql",
+              "version": "PostgreSQL 15.4",
+              "banner": "Transaction Ledger",
+              "encrypted": true
+            }
+          ],
+          "securityStatus": "secure",
+          "discovered": false,
+          "portsScanned": false,
+          "x": 620,
+          "y": 380,
+          "description": "Synthetic transaction ledger queried by the NexBank web and API tiers."
+        },
+        {
+          "id": "nb-siem",
+          "envId": "nexbank",
+          "hostname": "siem",
+          "fqdn": "siem.nexbank.sim",
+          "ip": "10.88.0.40",
+          "role": "siem",
+          "os": "NexSIEM",
+          "osVersion": "3.0",
+          "zone": "management",
+          "interfaces": [
+            {
+              "name": "eth0",
+              "ip": "10.88.0.40",
+              "subnet": "255.255.255.0",
+              "mac": "02:CF:88:00:00:40",
+              "up": true
+            }
+          ],
+          "services": [
+            {
+              "port": 443,
+              "protocol": "tcp",
+              "state": "open",
+              "service": "https",
+              "version": "NexSIEM Collector",
+              "banner": "Security Monitoring",
+              "encrypted": true
+            }
+          ],
+          "securityStatus": "secure",
+          "discovered": false,
+          "portsScanned": false,
+          "x": 820,
+          "y": 250,
+          "description": "Bank security monitoring and fraud telemetry platform."
+        }
+      ],
+      "links": [
+        {
+          "id": "nl-1",
+          "fromHostId": "nb-kali",
+          "toHostId": "nb-fw",
+          "label": "Assessment"
+        },
+        {
+          "id": "nl-2",
+          "fromHostId": "nb-fw",
+          "toHostId": "nb-web",
+          "label": "HTTPS"
+        },
+        {
+          "id": "nl-3",
+          "fromHostId": "nb-fw",
+          "toHostId": "nb-portal",
+          "label": "Internal"
+        },
+        {
+          "id": "nl-4",
+          "fromHostId": "nb-fw",
+          "toHostId": "nb-api",
+          "label": "API"
+        },
+        {
+          "id": "nl-5",
+          "fromHostId": "nb-web",
+          "toHostId": "nb-auth",
+          "label": "Auth",
+          "encrypted": true
+        },
+        {
+          "id": "nl-6",
+          "fromHostId": "nb-portal",
+          "toHostId": "nb-db-cust",
+          "label": "SQL"
+        },
+        {
+          "id": "nl-7",
+          "fromHostId": "nb-api",
+          "toHostId": "nb-db-tx",
+          "label": "Ledger"
+        },
+        {
+          "id": "nl-8",
+          "fromHostId": "nb-db-cust",
+          "toHostId": "nb-siem",
+          "label": "Audit"
+        },
+        {
+          "id": "nl-9",
+          "fromHostId": "nb-api",
+          "toHostId": "nb-siem",
+          "label": "Logs"
+        }
+      ],
+      "firewallRules": [
+        {
+          "id": "nb-fw-1",
+          "envId": "nexbank",
+          "order": 1,
+          "enabled": true,
+          "action": "allow",
+          "direction": "inbound",
+          "src": "any",
+          "dst": "10.88.0.10",
+          "port": "80,443",
+          "protocol": "tcp",
+          "comment": "Customer web tier"
+        },
+        {
+          "id": "nb-fw-2",
+          "envId": "nexbank",
+          "order": 2,
+          "enabled": true,
+          "action": "allow",
+          "direction": "inbound",
+          "src": "10.88.0.0/24",
+          "dst": "10.88.0.15",
+          "port": "8080",
+          "protocol": "tcp",
+          "comment": "Employee portal (missing IP allowlist)"
+        },
+        {
+          "id": "nb-fw-3",
+          "envId": "nexbank",
+          "order": 3,
+          "enabled": true,
+          "action": "allow",
+          "direction": "inbound",
+          "src": "10.88.0.0/24",
+          "dst": "10.88.0.20",
+          "port": "8000",
+          "protocol": "tcp",
+          "comment": "Internal JSON API"
+        },
+        {
+          "id": "nb-fw-4",
+          "envId": "nexbank",
+          "order": 4,
+          "enabled": true,
+          "action": "allow",
+          "direction": "inbound",
+          "src": "10.88.0.0/24",
+          "dst": "10.88.0.30",
+          "port": "3306",
+          "protocol": "tcp",
+          "comment": "Overly permissive MySQL access"
+        }
+      ]
+    },
+    "homenet": {
+      "id": "homenet",
+      "name": "Personal Device Environment",
+      "shortName": "HomeNet",
+      "tagline": "Residential wireless network, router, smartphone, laptop, and IoT sensors",
+      "description": "A simulated home network showcasing personal device security, Wi-Fi encryption risks (WEP/Open/WPS vs WPA2/WPA3), default router credentials, and insecure smart-home protocols.",
+      "subnet": "192.168.100.0/24",
+      "domain": "homenet.sim",
+      "difficulty": "beginner",
+      "attackerIp": "192.168.100.5",
+      "securityHeaders": {
+        "csp": false,
+        "hsts": false,
+        "xFrameOptions": false,
+        "xContentTypeOptions": false,
+        "referrerPolicy": false
+      },
+      "mfaEnabled": false,
+      "passwordPolicyStrong": false,
+      "sqliPatched": true,
+      "idorPatched": true,
+      "xssPatched": true,
+      "csrfPatched": true,
+      "devEndpointDisabled": true,
+      "defaultCredsChanged": false,
+      "anonFtpDisabled": true,
+      "wirelessAps": [
+        {
+          "id": "ap-1",
+          "envId": "homenet",
+          "bssid": "02:1A:2B:3C:4D:01",
+          "ssid": "HomeNet-5G",
+          "channel": 36,
+          "frequency": "5 GHz",
+          "encryption": "WPA2-CCMP",
+          "wpsEnabled": false,
+          "signalDbm": -48,
+          "clients": 3,
+          "hidden": false,
+          "securityNotes": "Proper AES/CCMP encryption. Consider upgrading to WPA3-SAE if all clients support it.",
+          "remediated": true
+        },
+        {
+          "id": "ap-2",
+          "envId": "homenet",
+          "bssid": "02:1A:2B:3C:4D:02",
+          "ssid": "HomeNet-Guest",
+          "channel": 6,
+          "frequency": "2.4 GHz",
+          "encryption": "OPEN",
+          "wpsEnabled": false,
+          "signalDbm": -55,
+          "clients": 1,
+          "hidden": false,
+          "securityNotes": "Unencrypted open network allows passive traffic interception and rogue client access.",
+          "remediated": false
+        },
+        {
+          "id": "ap-3",
+          "envId": "homenet",
+          "bssid": "02:1A:2B:3C:4D:03",
+          "ssid": "Legacy-IoT",
+          "channel": 11,
+          "frequency": "2.4 GHz",
+          "encryption": "WEP",
+          "wpsEnabled": true,
+          "signalDbm": -62,
+          "clients": 2,
+          "hidden": false,
+          "securityNotes": "Broken WEP encryption plus WPS PIN enabled — trivially weakened against offline attacks.",
+          "remediated": false
+        }
+      ],
+      "hosts": [
+        {
+          "id": "hn-kali",
+          "envId": "homenet",
+          "hostname": "kali-audit",
+          "fqdn": "kali.homenet.sim",
+          "ip": "192.168.100.5",
+          "role": "attacker",
+          "os": "Kali GNU/Linux",
+          "osVersion": "2026.4 (Simulated)",
+          "zone": "external",
+          "interfaces": [
+            {
+              "name": "eth0",
+              "ip": "192.168.100.5",
+              "subnet": "255.255.255.0",
+              "mac": "02:CF:64:00:00:05",
+              "up": true
+            },
+            {
+              "name": "wlan0mon",
+              "ip": "0.0.0.0",
+              "subnet": "0.0.0.0",
+              "mac": "02:CF:64:AA:BB:05",
+              "up": true
+            }
+          ],
+          "services": [],
+          "securityStatus": "secure",
+          "discovered": true,
+          "portsScanned": true,
+          "x": 110,
+          "y": 260,
+          "description": "Wireless and personal device audit station."
+        },
+        {
+          "id": "hn-router",
+          "envId": "homenet",
+          "hostname": "router-home",
+          "fqdn": "router-home.sim",
+          "ip": "192.168.100.1",
+          "role": "router",
+          "os": "HomeLinkOS",
+          "osVersion": "2.1.4",
+          "zone": "dmz",
+          "interfaces": [
+            {
+              "name": "br0",
+              "ip": "192.168.100.1",
+              "subnet": "255.255.255.0",
+              "mac": "02:1A:2B:3C:4D:00",
+              "up": true
+            }
+          ],
+          "services": [
+            {
+              "port": 80,
+              "protocol": "tcp",
+              "state": "open",
+              "service": "http",
+              "version": "RouterAdmin 2.1",
+              "banner": "Default admin panel",
+              "encrypted": false,
+              "vulnerabilityIds": [
+                "hn-v-router-creds"
+              ]
+            },
+            {
+              "port": 53,
+              "protocol": "udp",
+              "state": "open",
+              "service": "domain",
+              "version": "dnsmasq",
+              "banner": "Local DNS",
+              "encrypted": false
+            }
+          ],
+          "securityStatus": "vulnerable",
+          "discovered": true,
+          "portsScanned": false,
+          "x": 320,
+          "y": 260,
+          "description": "Residential broadband gateway still configured with vendor default credentials."
+        },
+        {
+          "id": "hn-ap",
+          "envId": "homenet",
+          "hostname": "ap-livingroom",
+          "fqdn": "ap-livingroom.sim",
+          "ip": "192.168.100.2",
+          "role": "ap",
+          "os": "AirOS-Sim",
+          "osVersion": "3.0",
+          "zone": "internal",
+          "interfaces": [
+            {
+              "name": "wlan0",
+              "ip": "192.168.100.2",
+              "subnet": "255.255.255.0",
+              "mac": "02:1A:2B:3C:4D:01",
+              "up": true
+            }
+          ],
+          "services": [
+            {
+              "port": 80,
+              "protocol": "tcp",
+              "state": "open",
+              "service": "http",
+              "version": "AP Console",
+              "banner": "Wireless Config UI",
+              "encrypted": false,
+              "vulnerabilityIds": [
+                "hn-v-wep",
+                "hn-v-open-wifi"
+              ]
+            }
+          ],
+          "securityStatus": "vulnerable",
+          "discovered": false,
+          "portsScanned": false,
+          "x": 520,
+          "y": 260,
+          "description": "Dual-band access point broadcasting HomeNet-5G, Guest, and Legacy-IoT SSIDs."
+        },
+        {
+          "id": "hn-laptop",
+          "envId": "homenet",
+          "hostname": "laptop-alex",
+          "fqdn": "laptop-alex.sim",
+          "ip": "192.168.100.10",
+          "role": "workstation",
+          "os": "Ubuntu Desktop",
+          "osVersion": "24.04",
+          "zone": "internal",
+          "interfaces": [
+            {
+              "name": "wlan0",
+              "ip": "192.168.100.10",
+              "subnet": "255.255.255.0",
+              "mac": "02:CF:64:00:00:10",
+              "up": true
+            }
+          ],
+          "services": [],
+          "securityStatus": "secure",
+          "discovered": false,
+          "portsScanned": false,
+          "x": 720,
+          "y": 110,
+          "description": "Alex’s personal laptop with full disk encryption and host firewall enabled.",
+          "owner": "Alex Rivera (Synthetic)"
+        },
+        {
+          "id": "hn-phone",
+          "envId": "homenet",
+          "hostname": "phone-alex",
+          "fqdn": "phone-alex.sim",
+          "ip": "192.168.100.15",
+          "role": "phone",
+          "os": "MobileOS (Sim)",
+          "osVersion": "16",
+          "zone": "internal",
+          "interfaces": [
+            {
+              "name": "wlan0",
+              "ip": "192.168.100.15",
+              "subnet": "255.255.255.0",
+              "mac": "02:CF:64:00:00:15",
+              "up": true
+            }
+          ],
+          "services": [],
+          "securityStatus": "secure",
+          "discovered": false,
+          "portsScanned": false,
+          "x": 720,
+          "y": 210,
+          "description": "Personal smartphone connected to HomeNet-5G with automatic updates enabled."
+        },
+        {
+          "id": "hn-cam",
+          "envId": "homenet",
+          "hostname": "cam-porch",
+          "fqdn": "cam-porch.sim",
+          "ip": "192.168.100.20",
+          "role": "iot",
+          "os": "Embedded Linux",
+          "osVersion": "4.14",
+          "zone": "iot",
+          "interfaces": [
+            {
+              "name": "wlan0",
+              "ip": "192.168.100.20",
+              "subnet": "255.255.255.0",
+              "mac": "02:CF:64:00:00:20",
+              "up": true
+            }
+          ],
+          "services": [
+            {
+              "port": 23,
+              "protocol": "tcp",
+              "state": "open",
+              "service": "telnet",
+              "version": "BusyBox telnetd",
+              "banner": "IoT-Cam Login (cleartext)",
+              "encrypted": false,
+              "vulnerabilityIds": [
+                "hn-v-telnet"
+              ]
+            },
+            {
+              "port": 554,
+              "protocol": "tcp",
+              "state": "open",
+              "service": "rtsp",
+              "version": "RTSP 1.0",
+              "banner": "Unauthenticated video stream (sim)",
+              "encrypted": false
+            }
+          ],
+          "securityStatus": "vulnerable",
+          "discovered": false,
+          "portsScanned": false,
+          "x": 720,
+          "y": 325,
+          "description": "Smart porch camera joined to Legacy-IoT with exposed cleartext Telnet."
+        },
+        {
+          "id": "hn-therm",
+          "envId": "homenet",
+          "hostname": "thermostat-hall",
+          "fqdn": "thermostat-hall.sim",
+          "ip": "192.168.100.21",
+          "role": "iot",
+          "os": "RTOS-Sim",
+          "osVersion": "1.8",
+          "zone": "iot",
+          "interfaces": [
+            {
+              "name": "wlan0",
+              "ip": "192.168.100.21",
+              "subnet": "255.255.255.0",
+              "mac": "02:CF:64:00:00:21",
+              "up": true
+            }
+          ],
+          "services": [
+            {
+              "port": 1883,
+              "protocol": "tcp",
+              "state": "open",
+              "service": "mqtt",
+              "version": "Mosquitto 1.6 (no TLS)",
+              "banner": "MQTT broker",
+              "encrypted": false,
+              "vulnerabilityIds": [
+                "hn-v-mqtt"
+              ]
+            }
+          ],
+          "securityStatus": "warning",
+          "discovered": false,
+          "portsScanned": false,
+          "x": 720,
+          "y": 430,
+          "description": "Hallway smart thermostat publishing telemetry over unencrypted MQTT."
+        }
+      ],
+      "links": [
+        {
+          "id": "hl-1",
+          "fromHostId": "hn-kali",
+          "toHostId": "hn-router",
+          "label": "LAN"
+        },
+        {
+          "id": "hl-2",
+          "fromHostId": "hn-router",
+          "toHostId": "hn-ap",
+          "label": "Bridge"
+        },
+        {
+          "id": "hl-3",
+          "fromHostId": "hn-ap",
+          "toHostId": "hn-laptop",
+          "label": "WPA2",
+          "encrypted": true
+        },
+        {
+          "id": "hl-4",
+          "fromHostId": "hn-ap",
+          "toHostId": "hn-phone",
+          "label": "WPA2",
+          "encrypted": true
+        },
+        {
+          "id": "hl-5",
+          "fromHostId": "hn-ap",
+          "toHostId": "hn-cam",
+          "label": "WEP",
+          "encrypted": false
+        },
+        {
+          "id": "hl-6",
+          "fromHostId": "hn-ap",
+          "toHostId": "hn-therm",
+          "label": "WEP",
+          "encrypted": false
+        }
+      ],
+      "firewallRules": [
+        {
+          "id": "hn-fw-1",
+          "envId": "homenet",
+          "order": 1,
+          "enabled": true,
+          "action": "allow",
+          "direction": "inbound",
+          "src": "192.168.100.0/24",
+          "dst": "192.168.100.20",
+          "port": "23",
+          "protocol": "tcp",
+          "comment": "Unrestricted IoT Telnet access"
+        },
+        {
+          "id": "hn-fw-2",
+          "envId": "homenet",
+          "order": 2,
+          "enabled": true,
+          "action": "allow",
+          "direction": "inbound",
+          "src": "192.168.100.0/24",
+          "dst": "192.168.100.1",
+          "port": "80",
+          "protocol": "tcp",
+          "comment": "HTTP router admin page"
+        }
+      ]
+    },
+    "vulnshop": {
+      "id": "vulnshop",
+      "name": "VulnShop Web Application Lab",
+      "shortName": "VulnShop",
+      "tagline": "Deliberately vulnerable storefront for HTTP, SQLi, XSS, CSRF & IDOR practice",
+      "description": "An isolated e-commerce training target built to demonstrate how web vulnerabilities behave across HTTP requests, cookies, sessions, database queries, and defensive security headers.",
+      "subnet": "10.55.0.0/24",
+      "domain": "vulnshop.sim",
+      "difficulty": "beginner",
+      "attackerIp": "10.55.0.5",
+      "securityHeaders": {
+        "csp": false,
+        "hsts": false,
+        "xFrameOptions": false,
+        "xContentTypeOptions": false,
+        "referrerPolicy": false
+      },
+      "mfaEnabled": false,
+      "passwordPolicyStrong": false,
+      "sqliPatched": false,
+      "idorPatched": false,
+      "xssPatched": false,
+      "csrfPatched": false,
+      "devEndpointDisabled": false,
+      "defaultCredsChanged": false,
+      "anonFtpDisabled": true,
+      "wirelessAps": [],
+      "hosts": [
+        {
+          "id": "vs-kali",
+          "envId": "vulnshop",
+          "hostname": "kali-web",
+          "fqdn": "kali.vulnshop.sim",
+          "ip": "10.55.0.5",
+          "role": "attacker",
+          "os": "Kali GNU/Linux",
+          "osVersion": "2026.4 (Simulated)",
+          "zone": "external",
+          "interfaces": [
+            {
+              "name": "eth0",
+              "ip": "10.55.0.5",
+              "subnet": "255.255.255.0",
+              "mac": "02:CF:55:00:00:05",
+              "up": true
+            }
+          ],
+          "services": [],
+          "securityStatus": "secure",
+          "discovered": true,
+          "portsScanned": true,
+          "x": 130,
+          "y": 250,
+          "description": "Web assessment workstation with proxy inspection tools."
+        },
+        {
+          "id": "vs-gw",
+          "envId": "vulnshop",
+          "hostname": "gw",
+          "fqdn": "gw.vulnshop.sim",
+          "ip": "10.55.0.1",
+          "role": "router",
+          "os": "EdgeProxy",
+          "osVersion": "1.1",
+          "zone": "dmz",
+          "interfaces": [
+            {
+              "name": "eth0",
+              "ip": "10.55.0.1",
+              "subnet": "255.255.255.0",
+              "mac": "02:CF:55:00:00:01",
+              "up": true
+            }
+          ],
+          "services": [
+            {
+              "port": 80,
+              "protocol": "tcp",
+              "state": "open",
+              "service": "http",
+              "version": "haproxy",
+              "banner": "Reverse proxy",
+              "encrypted": false
+            }
+          ],
+          "securityStatus": "secure",
+          "discovered": true,
+          "portsScanned": false,
+          "x": 340,
+          "y": 250,
+          "description": "Lab gateway routing HTTP requests into VulnShop."
+        },
+        {
+          "id": "vs-app",
+          "envId": "vulnshop",
+          "hostname": "app",
+          "fqdn": "app.vulnshop.sim",
+          "ip": "10.55.0.10",
+          "role": "web",
+          "os": "Ubuntu Linux",
+          "osVersion": "22.04 LTS",
+          "zone": "dmz",
+          "interfaces": [
+            {
+              "name": "eth0",
+              "ip": "10.55.0.10",
+              "subnet": "255.255.255.0",
+              "mac": "02:CF:55:00:00:10",
+              "up": true
+            }
+          ],
+          "services": [
+            {
+              "port": 80,
+              "protocol": "tcp",
+              "state": "open",
+              "service": "http",
+              "version": "VulnShop 1.0 (Apache 2.4.52)",
+              "banner": "VulnShop Training App",
+              "encrypted": false,
+              "vulnerabilityIds": [
+                "vs-v-sqli",
+                "vs-v-xss",
+                "vs-v-idor",
+                "vs-v-csrf",
+                "vs-v-headers",
+                "vs-v-backup"
+              ]
+            },
+            {
+              "port": 22,
+              "protocol": "tcp",
+              "state": "open",
+              "service": "ssh",
+              "version": "OpenSSH 8.9p1",
+              "banner": "SSH-2.0-OpenSSH_8.9p1",
+              "encrypted": true
+            }
+          ],
+          "securityStatus": "vulnerable",
+          "discovered": false,
+          "portsScanned": false,
+          "x": 560,
+          "y": 250,
+          "description": "Intentionally vulnerable storefront supporting search, login, profile updates, and reviews."
+        },
+        {
+          "id": "vs-db",
+          "envId": "vulnshop",
+          "hostname": "db",
+          "fqdn": "db.vulnshop.sim",
+          "ip": "10.55.0.20",
+          "role": "database",
+          "os": "Debian Linux",
+          "osVersion": "12",
+          "zone": "data",
+          "interfaces": [
+            {
+              "name": "eth0",
+              "ip": "10.55.0.20",
+              "subnet": "255.255.255.0",
+              "mac": "02:CF:55:00:00:20",
+              "up": true
+            }
+          ],
+          "services": [
+            {
+              "port": 3306,
+              "protocol": "tcp",
+              "state": "filtered",
+              "service": "mysql",
+              "version": "MySQL 8.0",
+              "banner": "Internal DB",
+              "encrypted": false
+            }
+          ],
+          "securityStatus": "warning",
+          "discovered": false,
+          "portsScanned": false,
+          "x": 770,
+          "y": 250,
+          "description": "Backing synthetic storefront database for products, users, reviews, and orders."
+        }
+      ],
+      "links": [
+        {
+          "id": "vl-1",
+          "fromHostId": "vs-kali",
+          "toHostId": "vs-gw",
+          "label": "HTTP"
+        },
+        {
+          "id": "vl-2",
+          "fromHostId": "vs-gw",
+          "toHostId": "vs-app",
+          "label": "Proxy"
+        },
+        {
+          "id": "vl-3",
+          "fromHostId": "vs-app",
+          "toHostId": "vs-db",
+          "label": "SQL"
+        }
+      ],
+      "firewallRules": [
+        {
+          "id": "vs-fw-1",
+          "envId": "vulnshop",
+          "order": 1,
+          "enabled": true,
+          "action": "allow",
+          "direction": "inbound",
+          "src": "any",
+          "dst": "10.55.0.10",
+          "port": "80,22",
+          "protocol": "tcp",
+          "comment": "Allow HTTP lab traffic"
+        },
+        {
+          "id": "vs-fw-2",
+          "envId": "vulnshop",
+          "order": 2,
+          "enabled": true,
+          "action": "deny",
+          "direction": "inbound",
+          "src": "10.55.0.5",
+          "dst": "10.55.0.20",
+          "port": "3306",
+          "protocol": "tcp",
+          "comment": "Block direct DB access from workstation"
+        }
+      ]
+    }
+  },
+  "vfs": {
+    "/home": {
+      "path": "/home",
+      "type": "dir",
+      "permissions": "0755",
+      "owner": "kali",
+      "group": "kali",
+      "size": 4096,
+      "createdAt": "2026-12-29T21:05:43.756Z",
+      "modifiedAt": "2026-12-29T21:05:43.756Z",
+      "accessedAt": "2026-12-29T21:05:43.756Z"
+    },
+    "/home/kali": {
+      "path": "/home/kali",
+      "type": "dir",
+      "permissions": "0755",
+      "owner": "kali",
+      "group": "kali",
+      "size": 4096,
+      "createdAt": "2026-12-29T21:05:43.756Z",
+      "modifiedAt": "2026-12-29T21:05:43.756Z",
+      "accessedAt": "2026-12-29T21:05:43.756Z"
+    },
+    "/home/kali/notes": {
+      "path": "/home/kali/notes",
+      "type": "dir",
+      "permissions": "0755",
+      "owner": "kali",
+      "group": "kali",
+      "size": 4096,
+      "createdAt": "2026-12-29T21:05:43.756Z",
+      "modifiedAt": "2026-12-29T21:05:43.756Z",
+      "accessedAt": "2026-12-29T21:05:43.756Z"
+    },
+    "/home/kali/labs": {
+      "path": "/home/kali/labs",
+      "type": "dir",
+      "permissions": "0755",
+      "owner": "kali",
+      "group": "kali",
+      "size": 4096,
+      "createdAt": "2026-12-29T21:05:43.756Z",
+      "modifiedAt": "2026-12-29T21:05:43.756Z",
+      "accessedAt": "2026-12-29T21:05:43.756Z"
+    },
+    "/home/kali/wordlists": {
+      "path": "/home/kali/wordlists",
+      "type": "dir",
+      "permissions": "0755",
+      "owner": "kali",
+      "group": "kali",
+      "size": 4096,
+      "createdAt": "2026-12-29T21:05:43.756Z",
+      "modifiedAt": "2026-12-29T21:05:43.756Z",
+      "accessedAt": "2026-12-29T21:05:43.756Z"
+    },
+    "/home/kali/reports": {
+      "path": "/home/kali/reports",
+      "type": "dir",
+      "permissions": "0755",
+      "owner": "kali",
+      "group": "kali",
+      "size": 4096,
+      "createdAt": "2026-12-29T21:05:43.756Z",
+      "modifiedAt": "2026-12-29T21:05:43.756Z",
+      "accessedAt": "2026-12-29T21:05:43.756Z"
+    },
+    "/home/kali/evidence": {
+      "path": "/home/kali/evidence",
+      "type": "dir",
+      "permissions": "0755",
+      "owner": "kali",
+      "group": "kali",
+      "size": 4096,
+      "createdAt": "2026-12-29T21:05:43.756Z",
+      "modifiedAt": "2026-12-29T21:05:43.756Z",
+      "accessedAt": "2026-12-29T21:05:43.756Z"
+    },
+    "/etc": {
+      "path": "/etc",
+      "type": "dir",
+      "permissions": "0755",
+      "owner": "root",
+      "group": "root",
+      "size": 4096,
+      "createdAt": "2026-12-29T21:05:43.756Z",
+      "modifiedAt": "2026-12-29T21:05:43.756Z",
+      "accessedAt": "2026-12-29T21:05:43.756Z"
+    },
+    "/var": {
+      "path": "/var",
+      "type": "dir",
+      "permissions": "0755",
+      "owner": "root",
+      "group": "root",
+      "size": 4096,
+      "createdAt": "2026-12-29T21:05:43.757Z",
+      "modifiedAt": "2026-12-29T21:05:43.757Z",
+      "accessedAt": "2026-12-29T21:05:43.757Z"
+    },
+    "/var/log": {
+      "path": "/var/log",
+      "type": "dir",
+      "permissions": "0755",
+      "owner": "root",
+      "group": "root",
+      "size": 4096,
+      "createdAt": "2026-12-29T21:05:43.757Z",
+      "modifiedAt": "2026-12-29T21:05:43.757Z",
+      "accessedAt": "2026-12-29T21:05:43.757Z"
+    },
+    "/var/log/forensics": {
+      "path": "/var/log/forensics",
+      "type": "dir",
+      "permissions": "0755",
+      "owner": "root",
+      "group": "root",
+      "size": 4096,
+      "createdAt": "2026-12-29T21:05:43.757Z",
+      "modifiedAt": "2026-12-29T21:05:43.757Z",
+      "accessedAt": "2026-12-29T21:05:43.757Z"
+    },
+    "/tmp": {
+      "path": "/tmp",
+      "type": "dir",
+      "permissions": "0755",
+      "owner": "root",
+      "group": "root",
+      "size": 4096,
+      "createdAt": "2026-12-29T21:05:43.757Z",
+      "modifiedAt": "2026-12-29T21:05:43.757Z",
+      "accessedAt": "2026-12-29T21:05:43.757Z"
+    },
+    "/opt": {
+      "path": "/opt",
+      "type": "dir",
+      "permissions": "0755",
+      "owner": "root",
+      "group": "root",
+      "size": 4096,
+      "createdAt": "2026-12-29T21:05:43.757Z",
+      "modifiedAt": "2026-12-29T21:05:43.757Z",
+      "accessedAt": "2026-12-29T21:05:43.757Z"
+    },
+    "/opt/cyberforge": {
+      "path": "/opt/cyberforge",
+      "type": "dir",
+      "permissions": "0755",
+      "owner": "root",
+      "group": "root",
+      "size": 4096,
+      "createdAt": "2026-12-29T21:05:43.757Z",
+      "modifiedAt": "2026-12-29T21:05:43.757Z",
+      "accessedAt": "2026-12-29T21:05:43.757Z"
+    },
+    "/usr": {
+      "path": "/usr",
+      "type": "dir",
+      "permissions": "0755",
+      "owner": "root",
+      "group": "root",
+      "size": 4096,
+      "createdAt": "2026-12-29T21:05:43.757Z",
+      "modifiedAt": "2026-12-29T21:05:43.757Z",
+      "accessedAt": "2026-12-29T21:05:43.757Z"
+    },
+    "/usr/share": {
+      "path": "/usr/share",
+      "type": "dir",
+      "permissions": "0755",
+      "owner": "root",
+      "group": "root",
+      "size": 4096,
+      "createdAt": "2026-12-29T21:05:43.757Z",
+      "modifiedAt": "2026-12-29T21:05:43.757Z",
+      "accessedAt": "2026-12-29T21:05:43.757Z"
+    },
+    "/usr/share/wordlists": {
+      "path": "/usr/share/wordlists",
+      "type": "dir",
+      "permissions": "0755",
+      "owner": "root",
+      "group": "root",
+      "size": 4096,
+      "createdAt": "2026-12-29T21:05:43.757Z",
+      "modifiedAt": "2026-12-29T21:05:43.757Z",
+      "accessedAt": "2026-12-29T21:05:43.757Z"
+    },
+    "/home/kali/README.txt": {
+      "path": "/home/kali/README.txt",
+      "type": "file",
+      "permissions": "0644",
+      "owner": "kali",
+      "group": "kali",
+      "content": "==========================================================\n CyberForge Kali Workstation (Isolated Simulation Sandbox)\n Tagline: Learn. Explore. Simulate. Secure.\n==========================================================\n\nNotice: Every target IP, domain (.sim), credential, and database\nrecord inside this environment is 100% synthetic.\n\nActive virtual ranges:\n  corporate : 10.42.0.0/24   (Meridian Tech Corp)\n  nexbank   : 10.88.0.0/24   (NexBank Virtual Banking)\n  homenet   : 192.168.100.0/24 (Personal Device Lab)\n  vulnshop  : 10.55.0.0/24   (VulnShop Web App Lab)\n\nStart exploring with: nmap -sn 10.42.0.0/24\nView all labs: ls ~/labs\nType \"help\" or \"man nmap\" for contextual guidance.",
+      "size": 691,
+      "createdAt": "2026-12-20T09:00:00.000Z",
+      "modifiedAt": "2026-12-28T08:15:00.000Z",
+      "accessedAt": "2026-12-28T08:15:00.000Z",
+      "hidden": false
+    },
+    "/home/kali/notes/scope.txt": {
+      "path": "/home/kali/notes/scope.txt",
+      "type": "file",
+      "permissions": "0644",
+      "owner": "kali",
+      "group": "kali",
+      "content": "Authorized Assessment Scope (Simulated)\n----------------------------------------\n- Meridian Tech Corp: 10.42.0.0/24 (*.meridian.sim)\n- NexBank Virtual Banking: 10.88.0.0/24 (*.nexbank.sim)\n- HomeNet Wireless Lab: 192.168.100.0/24 (*.sim)\n- VulnShop Web Lab: 10.55.0.0/24 (*.vulnshop.sim)\n\nOut of scope: All public IPs and external domains.\nThe CyberForge Isolation Guard enforces this boundary.",
+      "size": 394,
+      "createdAt": "2026-12-20T09:00:00.000Z",
+      "modifiedAt": "2026-12-28T08:15:00.000Z",
+      "accessedAt": "2026-12-28T08:15:00.000Z",
+      "hidden": false
+    },
+    "/home/kali/labs/nexbank_scope.txt": {
+      "path": "/home/kali/labs/nexbank_scope.txt",
+      "type": "file",
+      "permissions": "0644",
+      "owner": "kali",
+      "group": "kali",
+      "content": "NexBank Security Assessment Brief\nClient: NexBank (Fictional Training Institution)\nSubnet: 10.88.0.0/24\nPrimary Targets:\n  10.88.0.10  web.nexbank.sim     (Public banking site)\n  10.88.0.15  portal.nexbank.sim  (Employee portal)\n  10.88.0.20  api.nexbank.sim     (Internal JSON API)\n  10.88.0.25  auth.nexbank.sim    (Authentication service)\n  10.88.0.30  db-cust.nexbank.sim (Customer database)\n  10.88.0.35  db-tx.nexbank.sim   (Transaction database)\n  10.88.0.40  siem.nexbank.sim    (Security monitoring)",
+      "size": 508,
+      "createdAt": "2026-12-20T09:00:00.000Z",
+      "modifiedAt": "2026-12-28T08:15:00.000Z",
+      "accessedAt": "2026-12-28T08:15:00.000Z",
+      "hidden": false
+    },
+    "/home/kali/labs/corp_hashes.txt": {
+      "path": "/home/kali/labs/corp_hashes.txt",
+      "type": "file",
+      "permissions": "0644",
+      "owner": "kali",
+      "group": "kali",
+      "content": "# Meridian Tech Corp — Legacy Synthetic Password Audit Dump\nsvc_backup:0c5c6b074b571085270f2e4563f44579\nj.carter:541964299fdf7446cd43adf5ea2c9cd8\nm.lin:482c811da5d5b4bc6d497ffa98491e38\nhelpdesk:8312d4efb3cb4ce747cf1cd02a385df2e23c4be3\ndev_stage:3fc0a7acf087f549ac2b266baf94b8b1\na.patel:$2b$12$SYNT.7K9mPq2xV8nR4cW1eStrongSaltedExampleHash",
+      "size": 338,
+      "createdAt": "2026-12-20T09:00:00.000Z",
+      "modifiedAt": "2026-12-28T08:15:00.000Z",
+      "accessedAt": "2026-12-28T08:15:00.000Z",
+      "hidden": false,
+      "forensicTag": "password-audit"
+    },
+    "/home/kali/labs/nexbank_hashes.txt": {
+      "path": "/home/kali/labs/nexbank_hashes.txt",
+      "type": "file",
+      "permissions": "0644",
+      "owner": "kali",
+      "group": "kali",
+      "content": "# NexBank Synthetic Customer Hash Sample\nnadia.mansour:b01a856e51361f01e75706d5ec916a5f\ntariq.hassan:201f00b5ca5d65a1c118e5e32431514c\nelena.vance:0d107d09f5bbe40cade3de5c71e9e9b7\nomar.khalil:266dc3e74edb8ac20cc6b04308647d9bcbaefcfc01f8fac0cff3df5743c5ed37",
+      "size": 255,
+      "createdAt": "2026-12-20T09:00:00.000Z",
+      "modifiedAt": "2026-12-28T08:15:00.000Z",
+      "accessedAt": "2026-12-28T08:15:00.000Z",
+      "hidden": false,
+      "forensicTag": "password-audit"
+    },
+    "/home/kali/wordlists/common.txt": {
+      "path": "/home/kali/wordlists/common.txt",
+      "type": "file",
+      "permissions": "0644",
+      "owner": "kali",
+      "group": "kali",
+      "content": "password\npassword123\n123456\nadmin\nadmin123\nqwerty123\nwelcome1\nletmein\nbackup2024\nSummer2025!\nmeridian1\nnexbank123\ncyberforge\nroot\nchangeme\nspring2026\ndragon\nfootball",
+      "size": 165,
+      "createdAt": "2026-12-20T09:00:00.000Z",
+      "modifiedAt": "2026-12-28T08:15:00.000Z",
+      "accessedAt": "2026-12-28T08:15:00.000Z",
+      "hidden": false
+    },
+    "/home/kali/wordlists/dirs.txt": {
+      "path": "/home/kali/wordlists/dirs.txt",
+      "type": "file",
+      "permissions": "0644",
+      "owner": "kali",
+      "group": "kali",
+      "content": "admin\nadmin-backup\napi\napi/dev/debug\napi/v1/accounts\nbackup\nconfig\ndashboard\ndebug\ndocs\nemployee\nhealth\nlogin\nportal\nrobots.txt\nserver-status\nuploads\n.env\n.git",
+      "size": 159,
+      "createdAt": "2026-12-20T09:00:00.000Z",
+      "modifiedAt": "2026-12-28T08:15:00.000Z",
+      "accessedAt": "2026-12-28T08:15:00.000Z",
+      "hidden": false
+    },
+    "/home/kali/labs/packet_sample.log": {
+      "path": "/home/kali/labs/packet_sample.log",
+      "type": "file",
+      "permissions": "0644",
+      "owner": "kali",
+      "group": "kali",
+      "content": "08:11:02.104211 IP 10.42.0.30.51422 > 10.42.0.25.5432: Flags [S], seq 100231, win 64240, length 0\n08:11:02.105004 IP 10.42.0.25.5432 > 10.42.0.30.51422: Flags [S.], seq 992102, ack 100232, length 0\n08:11:04.220190 IP 10.42.0.5.44812 > 10.42.0.15.80: HTTP GET /admin-backup/config.bak\n08:11:04.224810 IP 10.42.0.15.80 > 10.42.0.5.44812: HTTP/1.1 200 OK (length 842)\n08:12:19.004120 IP 10.42.0.30.40918 > 10.42.0.20.21: FTP USER anonymous\n08:12:19.018412 IP 10.42.0.20.21 > 10.42.0.30.40918: 230 Anonymous access granted\n08:14:01.918200 IP 10.42.0.30.59201 > 10.42.0.15.22: SSH-2.0-OpenSSH_8.2p1 Failed password for admin",
+      "size": 619,
+      "createdAt": "2026-12-20T09:00:00.000Z",
+      "modifiedAt": "2026-12-28T08:15:00.000Z",
+      "accessedAt": "2026-12-28T08:15:00.000Z",
+      "hidden": false
+    },
+    "/home/kali/labs/.secret_hint.txt": {
+      "path": "/home/kali/labs/.secret_hint.txt",
+      "type": "file",
+      "permissions": "0644",
+      "owner": "kali",
+      "group": "kali",
+      "content": "Hidden dotfile check succeeded! Use \"ls -la\" to inspect hidden files during recon and forensics.\n",
+      "size": 97,
+      "createdAt": "2026-12-20T09:00:00.000Z",
+      "modifiedAt": "2026-12-28T08:15:00.000Z",
+      "accessedAt": "2026-12-28T08:15:00.000Z",
+      "hidden": true
+    },
+    "/usr/share/wordlists/rockyou-mini.txt": {
+      "path": "/usr/share/wordlists/rockyou-mini.txt",
+      "type": "file",
+      "permissions": "0644",
+      "owner": "kali",
+      "group": "kali",
+      "content": "123456\npassword\npassword123\nadmin123\nqwerty123\nwelcome1\nletmein\nbackup2024\nSummer2025!\nmeridian1\nnexbank123\n",
+      "size": 108,
+      "createdAt": "2026-12-20T09:00:00.000Z",
+      "modifiedAt": "2026-12-28T08:15:00.000Z",
+      "accessedAt": "2026-12-28T08:15:00.000Z",
+      "hidden": false
+    },
+    "/etc/hosts": {
+      "path": "/etc/hosts",
+      "type": "file",
+      "permissions": "0644",
+      "owner": "root",
+      "group": "root",
+      "content": "127.0.0.1       localhost kali.cyberforge.sim\n10.42.0.1       rtr-core.meridian.sim\n10.42.0.15      web01.meridian.sim\n10.42.0.20      files01.meridian.sim\n10.42.0.25      db01.meridian.sim\n10.42.0.30      ws-alice.meridian.sim\n10.88.0.10      web.nexbank.sim\n10.88.0.15      portal.nexbank.sim\n10.88.0.20      api.nexbank.sim\n10.55.0.10      app.vulnshop.sim",
+      "size": 359,
+      "createdAt": "2026-12-20T09:00:00.000Z",
+      "modifiedAt": "2026-12-28T08:15:00.000Z",
+      "accessedAt": "2026-12-28T08:15:00.000Z",
+      "hidden": false
+    },
+    "/etc/passwd": {
+      "path": "/etc/passwd",
+      "type": "file",
+      "permissions": "0644",
+      "owner": "root",
+      "group": "root",
+      "content": "root:x:0:0:root:/root:/bin/bash\ndaemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin\nwww-data:x:33:33:www-data:/var/www:/usr/sbin/nologin\npostgres:x:114:120:PostgreSQL administrator:/var/lib/postgresql:/bin/bash\nkali:x:1000:1000:CyberForge Analyst:/home/kali:/bin/bash\nsvc_backup:x:1001:1001:Legacy Backup Agent:/opt/backup:/bin/bash",
+      "size": 328,
+      "createdAt": "2026-12-20T09:00:00.000Z",
+      "modifiedAt": "2026-12-28T08:15:00.000Z",
+      "accessedAt": "2026-12-28T08:15:00.000Z",
+      "hidden": false
+    },
+    "/var/log/syslog": {
+      "path": "/var/log/syslog",
+      "type": "file",
+      "permissions": "0644",
+      "owner": "root",
+      "group": "adm",
+      "content": "Dec 28 08:00:01 kali systemd[1]: Started CyberForge Isolated Simulation Kernel.\nDec 28 08:01:14 kali NetworkManager[412]: eth0 assigned virtual IP 10.42.0.5/24\nDec 28 08:02:00 kali cron[518]: (root) CMD (synthetic-log-rotate --quiet)\nDec 28 08:14:32 ws-alice svc-updater-tmp[2844]: WARNING outbound beacon simulated to 10.42.0.20:21\nDec 28 08:15:10 ws-alice sudo[2901]: alice : TTY=pts/1 ; COMMAND=/bin/cat /etc/shadow",
+      "size": 418,
+      "createdAt": "2026-12-20T09:00:00.000Z",
+      "modifiedAt": "2026-12-28T08:15:00.000Z",
+      "accessedAt": "2026-12-28T08:15:00.000Z",
+      "hidden": false
+    },
+    "/var/log/auth.log": {
+      "path": "/var/log/auth.log",
+      "type": "file",
+      "permissions": "0640",
+      "owner": "root",
+      "group": "adm",
+      "content": "Dec 28 08:09:11 web01 sshd[1821]: Failed password for invalid user admin from 10.42.0.30 port 49112 ssh2\nDec 28 08:09:14 web01 sshd[1821]: Failed password for invalid user admin from 10.42.0.30 port 49113 ssh2\nDec 28 08:09:17 web01 sshd[1821]: Failed password for invalid user root from 10.42.0.30 port 49114 ssh2\nDec 28 08:09:20 web01 sshd[1821]: Failed password for svc_backup from 10.42.0.30 port 49115 ssh2\nDec 28 08:09:24 web01 sshd[1825]: Accepted password for svc_backup from 10.42.0.30 port 49120 ssh2\nDec 28 08:11:40 db01 postgres[902]: FATAL: password authentication failed for user \"postgres\"\nDec 28 08:12:04 db01 postgres[908]: connection authorized: user=readonly database=meridian_corp",
+      "size": 699,
+      "createdAt": "2026-12-20T09:00:00.000Z",
+      "modifiedAt": "2026-12-28T08:15:00.000Z",
+      "accessedAt": "2026-12-28T08:15:00.000Z",
+      "hidden": false
+    },
+    "/var/log/forensics/ws_alice_cron.txt": {
+      "path": "/var/log/forensics/ws_alice_cron.txt",
+      "type": "file",
+      "permissions": "0644",
+      "owner": "root",
+      "group": "root",
+      "content": "# /etc/cron.d/sys_cache_sync (Captured Forensic Copy)\n*/15 * * * * root /tmp/.sync_agent --archive /home/alice/projects --dest ftp://10.42.0.20/drop\n# Suspicious: non-standard hidden binary in /tmp executing every 15 minutes",
+      "size": 224,
+      "createdAt": "2026-12-20T09:00:00.000Z",
+      "modifiedAt": "2026-12-28T08:10:44.000Z",
+      "accessedAt": "2026-12-28T08:10:44.000Z",
+      "hidden": false,
+      "forensicTag": "persistence-sim"
+    },
+    "/tmp/.cache_export.tar": {
+      "path": "/tmp/.cache_export.tar",
+      "type": "file",
+      "permissions": "0644",
+      "owner": "alice",
+      "group": "alice",
+      "content": "SYNTHETIC_ARCHIVE_HEADER::employees_q4.csv::projects_roadmap.pdf::sha256_marker=cf-ws-alice-001",
+      "size": 95,
+      "createdAt": "2026-12-20T09:00:00.000Z",
+      "modifiedAt": "2026-12-28T08:13:20.000Z",
+      "accessedAt": "2026-12-28T08:13:20.000Z",
+      "hidden": true,
+      "forensicTag": "staging"
+    },
+    "/opt/cyberforge/banner.txt": {
+      "path": "/opt/cyberforge/banner.txt",
+      "type": "file",
+      "permissions": "0644",
+      "owner": "root",
+      "group": "root",
+      "content": "CyberForge Isolated Range Engine v1.1.0 — Strictly Synthetic Training Sandbox\n",
+      "size": 78,
+      "createdAt": "2026-12-20T09:00:00.000Z",
+      "modifiedAt": "2026-12-28T08:15:00.000Z",
+      "accessedAt": "2026-12-28T08:15:00.000Z",
+      "hidden": false
+    }
+  },
+  "processes": [
+    {
+      "pid": 1,
+      "user": "root",
+      "cpu": 0.1,
+      "mem": 0.4,
+      "tty": "?",
+      "stat": "Ss",
+      "start": "08:00",
+      "command": "/sbin/init --sim-sandbox"
+    },
+    {
+      "pid": 412,
+      "user": "root",
+      "cpu": 0.2,
+      "mem": 0.7,
+      "tty": "?",
+      "stat": "Ssl",
+      "start": "08:01",
+      "command": "/usr/sbin/NetworkManager --virtual"
+    },
+    {
+      "pid": 518,
+      "user": "root",
+      "cpu": 0,
+      "mem": 0.2,
+      "tty": "?",
+      "stat": "Ss",
+      "start": "08:02",
+      "command": "/usr/sbin/cron -f"
+    },
+    {
+      "pid": 690,
+      "user": "postgres",
+      "cpu": 0.6,
+      "mem": 2.1,
+      "tty": "?",
+      "stat": "Ss",
+      "start": "08:02",
+      "command": "postgres: simulated cluster 16/main"
+    },
+    {
+      "pid": 742,
+      "user": "www-data",
+      "cpu": 0.4,
+      "mem": 1.5,
+      "tty": "?",
+      "stat": "S",
+      "start": "08:03",
+      "command": "nginx: worker process (cyberforge-sim)"
+    },
+    {
+      "pid": 1024,
+      "user": "kali",
+      "cpu": 1.2,
+      "mem": 1.8,
+      "tty": "pts/0",
+      "stat": "Ss",
+      "start": "08:05",
+      "command": "/bin/zsh -l (isolated)"
+    },
+    {
+      "pid": 1188,
+      "user": "kali",
+      "cpu": 0.3,
+      "mem": 0.9,
+      "tty": "pts/0",
+      "stat": "S",
+      "start": "08:06",
+      "command": "cyberforge-agent --range-monitor"
+    },
+    {
+      "pid": 2844,
+      "user": "alice",
+      "cpu": 3.8,
+      "mem": 1.1,
+      "tty": "?",
+      "stat": "Rl",
+      "start": "08:14",
+      "command": "/tmp/.sync_agent --watch /home/alice/projects",
+      "suspicious": true
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "id": "corp-v-ftp",
+      "envId": "corporate",
+      "hostId": "corp-files",
+      "title": "Anonymous FTP Enabled on files01",
+      "category": "Configuration",
+      "severity": "high",
+      "cvss": 7.5,
+      "cwe": "CWE-284",
+      "status": "open",
+      "description": "The legacy vsftpd server on 10.42.0.20 allows anonymous login over cleartext TCP port 21.",
+      "impact": "Unauthorized users inside the subnet can browse or stage internal archives without accountability.",
+      "remediationSteps": [
+        "Disable anonymous_enable in vsftpd configuration.",
+        "Replace cleartext FTP with SFTP/SSH using key authentication.",
+        "Restrict port 21 via firewall policy."
+      ],
+      "remediationActionId": "disable_anon_ftp",
+      "detectionHint": "Scan 10.42.0.20 with nmap -sV or inspect packet_sample.log."
+    },
+    {
+      "id": "corp-v-db",
+      "envId": "corporate",
+      "hostId": "corp-db",
+      "title": "Exposed PostgreSQL Port 5432 to Internal VLAN",
+      "category": "Network",
+      "severity": "high",
+      "cvss": 8.1,
+      "cwe": "CWE-1327",
+      "status": "open",
+      "description": "db01.meridian.sim accepts direct PostgreSQL connections from any host on 10.42.0.0/24.",
+      "impact": "Compromised workstations can directly probe and brute-force database credentials.",
+      "remediationSteps": [
+        "Update firewall ACL to allow port 5432 solely from web01 (10.42.0.15).",
+        "Enforce TLS connections and SCRAM-SHA-256 authentication."
+      ],
+      "remediationActionId": "restrict_corp_db",
+      "detectionHint": "Run nmap -sV 10.42.0.25 to discover port 5432."
+    },
+    {
+      "id": "corp-v-ssh",
+      "envId": "corporate",
+      "hostId": "corp-web",
+      "title": "Outdated OpenSSH Banner & Weak Legacy Passwords",
+      "category": "Authentication",
+      "severity": "medium",
+      "cvss": 6.5,
+      "cwe": "CWE-521",
+      "status": "open",
+      "description": "web01 runs OpenSSH 8.2p1 with password login enabled for service accounts using weak hashes.",
+      "impact": "Increases risk of credential stuffing and dictionary auditing against svc_backup.",
+      "remediationSteps": [
+        "Upgrade OpenSSH to a current supported release.",
+        "Disable password authentication and enforce SSH keys + MFA on jump hosts.",
+        "Migrate legacy MD5/SHA-1 hashes to salted Argon2id/bcrypt."
+      ],
+      "remediationActionId": "harden_passwords",
+      "detectionHint": "Audit ~/labs/corp_hashes.txt with john or hashcat."
+    },
+    {
+      "id": "corp-v-http-hdr",
+      "envId": "corporate",
+      "hostId": "corp-web",
+      "title": "Missing HTTP Security Headers on Intranet",
+      "category": "Configuration",
+      "severity": "medium",
+      "cvss": 5.3,
+      "cwe": "CWE-693",
+      "status": "open",
+      "description": "web01 responses omit Content-Security-Policy, HSTS, and X-Content-Type-Options headers.",
+      "impact": "Leaves intranet browsers exposed to clickjacking, MIME sniffing, and injected script risks.",
+      "remediationSteps": [
+        "Add CSP, Strict-Transport-Security, X-Frame-Options, and X-Content-Type-Options headers."
+      ],
+      "remediationActionId": "enable_security_headers",
+      "detectionHint": "Inspect headers using curl -I http://web01.meridian.sim or nikto."
+    },
+    {
+      "id": "corp-v-backup",
+      "envId": "corporate",
+      "hostId": "corp-web",
+      "title": "Exposed Backup Directory (/admin-backup)",
+      "category": "Web",
+      "severity": "high",
+      "cvss": 7.4,
+      "cwe": "CWE-538",
+      "status": "open",
+      "description": "An accessible /admin-backup/ path discloses configuration templates over HTTP.",
+      "impact": "Assists reconnaissance by revealing internal paths, service versions, and schema names.",
+      "remediationSteps": [
+        "Remove backups from web root.",
+        "Restrict sensitive paths with authentication and deny rules."
+      ],
+      "remediationActionId": "disable_dev_endpoints",
+      "detectionHint": "Run gobuster dir against http://web01.meridian.sim."
+    },
+    {
+      "id": "nb-v-sqli",
+      "envId": "nexbank",
+      "hostId": "nb-web",
+      "title": "SQL Injection in Transaction Search",
+      "category": "Database",
+      "severity": "critical",
+      "cvss": 9.8,
+      "cwe": "CWE-89",
+      "status": "open",
+      "description": "The NexBank transaction search input interpolates untrusted query text directly into SQL.",
+      "impact": "Allows retrieval of synthetic transaction rows across unrelated customer accounts.",
+      "remediationSteps": [
+        "Use parameterized queries / prepared statements for all database queries.",
+        "Apply strict input validation and least-privilege read-only DB roles.",
+        "Monitor anomalous SQL keywords and result-set spikes in SIEM."
+      ],
+      "remediationActionId": "patch_sqli",
+      "detectionHint": "Test transaction search in NexBank or run sqlmap against http://web.nexbank.sim/api/transactions?q=coffee."
+    },
+    {
+      "id": "nb-v-idor",
+      "envId": "nexbank",
+      "hostId": "nb-api",
+      "title": "IDOR on Account Lookup API (/api/v1/accounts/:id)",
+      "category": "Access Control",
+      "severity": "high",
+      "cvss": 8.2,
+      "cwe": "CWE-639",
+      "status": "open",
+      "description": "The API returns synthetic customer account records by ID without verifying session ownership.",
+      "impact": "Any authenticated user can enumerate other accounts by changing the numeric identifier.",
+      "remediationSteps": [
+        "Enforce server-side object-level authorization comparing session user ID to record owner.",
+        "Replace sequential numeric IDs with opaque UUIDs as defense in depth."
+      ],
+      "remediationActionId": "patch_idor",
+      "detectionHint": "Query http://api.nexbank.sim/api/v1/accounts/1002 using curl or NexBank API Explorer."
+    },
+    {
+      "id": "nb-v-dev",
+      "envId": "nexbank",
+      "hostId": "nb-api",
+      "title": "Exposed Development Endpoint (/api/dev/debug)",
+      "category": "Configuration",
+      "severity": "high",
+      "cvss": 7.5,
+      "cwe": "CWE-489",
+      "status": "open",
+      "description": "An unauthenticated debug endpoint exposes internal service topology and environment flags.",
+      "impact": "Gives attackers internal hostnames, version info, and diagnostic configuration details.",
+      "remediationSteps": [
+        "Disable debug routes in production builds.",
+        "Enforce authentication and internal network ACLs."
+      ],
+      "remediationActionId": "disable_dev_endpoints",
+      "detectionHint": "Discover with gobuster dir -u http://api.nexbank.sim or curl http://api.nexbank.sim/api/dev/debug."
+    },
+    {
+      "id": "nb-v-rbac",
+      "envId": "nexbank",
+      "hostId": "nb-portal",
+      "title": "Weak Access Control on Employee Portal",
+      "category": "Access Control",
+      "severity": "high",
+      "cvss": 8,
+      "cwe": "CWE-863",
+      "status": "open",
+      "description": "portal.nexbank.sim trusts a client-modifiable role indicator and lacks strict network allowlisting.",
+      "impact": "Could allow non-privileged sessions to inspect staff audit views.",
+      "remediationSteps": [
+        "Validate RBAC roles strictly server-side.",
+        "Restrict portal access to VPN/admin VLAN with MFA."
+      ],
+      "remediationActionId": "enable_mfa",
+      "detectionHint": "Inspect employee portal routes in NexBank app or scan 10.88.0.15."
+    },
+    {
+      "id": "nb-v-auth",
+      "envId": "nexbank",
+      "hostId": "nb-auth",
+      "title": "Weak MD5 Customer Password Hashes & Missing MFA",
+      "category": "Cryptography",
+      "severity": "high",
+      "cvss": 7.8,
+      "cwe": "CWE-328",
+      "status": "open",
+      "description": "Legacy synthetic accounts use unsalted MD5 hashes without multi-factor authentication.",
+      "impact": "Offline dictionary attacks recover weak passwords rapidly if hashes are exposed.",
+      "remediationSteps": [
+        "Migrate to salted Argon2id or bcrypt.",
+        "Require MFA for customer and employee logins."
+      ],
+      "remediationActionId": "harden_passwords",
+      "detectionHint": "Run john or hashcat on ~/labs/nexbank_hashes.txt."
+    },
+    {
+      "id": "nb-v-db-acl",
+      "envId": "nexbank",
+      "hostId": "nb-db-cust",
+      "title": "Incorrect Database Network Permissions (Port 3306 Open)",
+      "category": "Database",
+      "severity": "high",
+      "cvss": 7.9,
+      "cwe": "CWE-284",
+      "status": "open",
+      "description": "Customer database MySQL port 3306 is reachable from the entire 10.88.0.0/24 segment.",
+      "impact": "Expands lateral movement blast radius from web or workstation tiers.",
+      "remediationSteps": [
+        "Deny direct MySQL access from untrusted hosts via firewall.",
+        "Allow only api.nexbank.sim over TLS."
+      ],
+      "remediationActionId": "restrict_nexbank_db",
+      "detectionHint": "Run nmap -sV 10.88.0.30."
+    },
+    {
+      "id": "nb-v-headers",
+      "envId": "nexbank",
+      "hostId": "nb-web",
+      "title": "Missing HTTP Security Headers on NexBank Web",
+      "category": "Configuration",
+      "severity": "medium",
+      "cvss": 5.4,
+      "cwe": "CWE-693",
+      "status": "open",
+      "description": "CSP, HSTS, X-Frame-Options, and X-Content-Type-Options are absent on web.nexbank.sim.",
+      "impact": "Increases clickjacking, protocol downgrade, and injected script exposure.",
+      "remediationSteps": [
+        "Configure CSP, HSTS, X-Frame-Options: DENY, X-Content-Type-Options: nosniff, and Referrer-Policy."
+      ],
+      "remediationActionId": "enable_security_headers",
+      "detectionHint": "Run curl -I http://web.nexbank.sim or nikto -h http://web.nexbank.sim."
+    },
+    {
+      "id": "hn-v-router-creds",
+      "envId": "homenet",
+      "hostId": "hn-router",
+      "title": "Default Router Administrative Credentials",
+      "category": "Authentication",
+      "severity": "high",
+      "cvss": 8.6,
+      "cwe": "CWE-798",
+      "status": "open",
+      "description": "router-home.sim still uses vendor default admin login over unencrypted HTTP.",
+      "impact": "Allows full router takeover, DNS tampering, and firewall disabling from local devices.",
+      "remediationSteps": [
+        "Change default router password to a strong unique passphrase.",
+        "Enable HTTPS-only administration."
+      ],
+      "remediationActionId": "change_default_creds",
+      "detectionHint": "Inspect 192.168.100.1 via curl or nmap."
+    },
+    {
+      "id": "hn-v-wep",
+      "envId": "homenet",
+      "hostId": "hn-ap",
+      "title": "Weak WEP Encryption & WPS Enabled on Legacy-IoT",
+      "category": "Wireless",
+      "severity": "critical",
+      "cvss": 9.1,
+      "cwe": "CWE-327",
+      "status": "open",
+      "description": "The Legacy-IoT SSID uses obsolete WEP encryption with WPS PIN setup active.",
+      "impact": "Attackers within radio range can recover access keys and join the home IoT segment.",
+      "remediationSteps": [
+        "Replace WEP with WPA2-CCMP or WPA3-SAE.",
+        "Disable WPS immediately.",
+        "Isolate IoT on a dedicated VLAN."
+      ],
+      "remediationActionId": "harden_wifi",
+      "detectionHint": "Run airodump-ng wlan0mon or iwlist wlan0 scan."
+    },
+    {
+      "id": "hn-v-open-wifi",
+      "envId": "homenet",
+      "hostId": "hn-ap",
+      "title": "Unencrypted Open Guest Wi-Fi Network",
+      "category": "Wireless",
+      "severity": "medium",
+      "cvss": 6.1,
+      "cwe": "CWE-319",
+      "status": "open",
+      "description": "HomeNet-Guest broadcasts without link-layer encryption or client isolation.",
+      "impact": "Local eavesdroppers can observe unencrypted metadata and target adjacent guest devices.",
+      "remediationSteps": [
+        "Enable WPA2/WPA3 passphrase on the guest network.",
+        "Enable AP client isolation."
+      ],
+      "remediationActionId": "harden_wifi",
+      "detectionHint": "Run airodump-ng wlan0mon to inspect SSID encryption modes."
+    },
+    {
+      "id": "hn-v-telnet",
+      "envId": "homenet",
+      "hostId": "hn-cam",
+      "title": "Cleartext Telnet Exposed on Smart Camera",
+      "category": "Network",
+      "severity": "high",
+      "cvss": 7.5,
+      "cwe": "CWE-319",
+      "status": "open",
+      "description": "cam-porch.sim exposes TCP port 23 (Telnet) transmitting credentials in cleartext.",
+      "impact": "Risk of unauthorized camera feed access and IoT botnet recruitment.",
+      "remediationSteps": [
+        "Disable Telnet on the camera.",
+        "Block port 23 at the router firewall."
+      ],
+      "remediationActionId": "disable_iot_telnet",
+      "detectionHint": "Scan 192.168.100.20 with nmap -sV."
+    },
+    {
+      "id": "hn-v-mqtt",
+      "envId": "homenet",
+      "hostId": "hn-therm",
+      "title": "Unencrypted MQTT Telemetry on Smart Thermostat",
+      "category": "Configuration",
+      "severity": "medium",
+      "cvss": 5.5,
+      "cwe": "CWE-319",
+      "status": "open",
+      "description": "thermostat-hall.sim serves MQTT on port 1883 without TLS or client authentication.",
+      "impact": "Local devices can read or spoof home occupancy/temperature messages.",
+      "remediationSteps": [
+        "Migrate MQTT to port 8883 with TLS and per-device certificates."
+      ],
+      "remediationActionId": "harden_mqtt",
+      "detectionHint": "Scan 192.168.100.21 with nmap."
+    },
+    {
+      "id": "vs-v-sqli",
+      "envId": "vulnshop",
+      "hostId": "vs-app",
+      "title": "SQL Injection in Product Search & Login",
+      "category": "Database",
+      "severity": "critical",
+      "cvss": 9.8,
+      "cwe": "CWE-89",
+      "status": "open",
+      "description": "Search and login forms concatenate raw input into simulated SQL queries.",
+      "impact": "Permits authentication bypass and synthetic user table disclosure.",
+      "remediationSteps": [
+        "Switch to parameterized prepared statements.",
+        "Enforce least-privilege database accounts."
+      ],
+      "remediationActionId": "patch_sqli",
+      "detectionHint": "Test ' OR '1'='1 in VulnShop search or run sqlmap -u http://app.vulnshop.sim/search?q=jacket."
+    },
+    {
+      "id": "vs-v-xss",
+      "envId": "vulnshop",
+      "hostId": "vs-app",
+      "title": "Cross-Site Scripting (XSS) in Search & Reviews",
+      "category": "Web",
+      "severity": "high",
+      "cvss": 7.4,
+      "cwe": "CWE-79",
+      "status": "open",
+      "description": "Untrusted review and search strings are reflected without contextual output encoding.",
+      "impact": "Allows malicious scripts to hijack non-HttpOnly session cookies or deface the storefront.",
+      "remediationSteps": [
+        "Contextually encode all untrusted output.",
+        "Deploy a strict Content-Security-Policy.",
+        "Set HttpOnly on session cookies."
+      ],
+      "remediationActionId": "patch_xss",
+      "detectionHint": "Submit <script>alert(1)</script> in VulnShop search or product review box (sandboxed demo)."
+    },
+    {
+      "id": "vs-v-idor",
+      "envId": "vulnshop",
+      "hostId": "vs-app",
+      "title": "IDOR on User Profile API (/api/users/:id)",
+      "category": "Access Control",
+      "severity": "high",
+      "cvss": 7.5,
+      "cwe": "CWE-639",
+      "status": "open",
+      "description": "Profile endpoint exposes synthetic user emails and roles without checking caller ownership.",
+      "impact": "Enumerating user IDs exposes personal account metadata.",
+      "remediationSteps": [
+        "Authorize every object access against the authenticated session user ID."
+      ],
+      "remediationActionId": "patch_idor",
+      "detectionHint": "Run curl http://app.vulnshop.sim/api/users/1 and /api/users/2."
+    },
+    {
+      "id": "vs-v-csrf",
+      "envId": "vulnshop",
+      "hostId": "vs-app",
+      "title": "Missing CSRF Token on Email Update Form",
+      "category": "Web",
+      "severity": "medium",
+      "cvss": 6.5,
+      "cwe": "CWE-352",
+      "status": "open",
+      "description": "Account email update accepts cross-origin state-changing requests with no anti-CSRF token or SameSite=Strict cookie.",
+      "impact": "A third-party page could trigger unwanted account changes in an authenticated browser.",
+      "remediationSteps": [
+        "Validate synchronizer CSRF tokens on POST/PUT requests.",
+        "Set SameSite=Lax/Strict on session cookies."
+      ],
+      "remediationActionId": "patch_csrf",
+      "detectionHint": "Inspect email change request headers inside VulnShop HTTP inspector or burpsuite."
+    },
+    {
+      "id": "vs-v-headers",
+      "envId": "vulnshop",
+      "hostId": "vs-app",
+      "title": "Missing Security Headers on Storefront",
+      "category": "Configuration",
+      "severity": "medium",
+      "cvss": 5.3,
+      "cwe": "CWE-693",
+      "status": "open",
+      "description": "Responses lack CSP, HSTS, X-Frame-Options, and X-Content-Type-Options.",
+      "impact": "Weakens browser-side defense in depth against injection and framing attacks.",
+      "remediationSteps": [
+        "Add standard security headers in reverse proxy / Express middleware."
+      ],
+      "remediationActionId": "enable_security_headers",
+      "detectionHint": "Run curl -I http://app.vulnshop.sim or nikto -h http://app.vulnshop.sim."
+    },
+    {
+      "id": "vs-v-backup",
+      "envId": "vulnshop",
+      "hostId": "vs-app",
+      "title": "Exposed /admin-backup Directory",
+      "category": "Web",
+      "severity": "high",
+      "cvss": 7.1,
+      "cwe": "CWE-538",
+      "status": "open",
+      "description": "Legacy backup directory is enumerable at http://app.vulnshop.sim/admin-backup.",
+      "impact": "Leaks internal config hints and historical schema comments.",
+      "remediationSteps": [
+        "Remove backup archives from public web root.",
+        "Deny hidden/backup routes in web server config."
+      ],
+      "remediationActionId": "disable_dev_endpoints",
+      "detectionHint": "Run gobuster dir -u http://app.vulnshop.sim."
+    }
+  ],
+  "capturedTraffic": [],
+  "socEvents": [
+    {
+      "id": "evt-seed-1",
+      "envId": "corporate",
+      "timestamp": "2026-12-29T21:05:43.755Z",
+      "sourceIp": "10.42.0.30",
+      "destIp": "10.42.0.15",
+      "destPort": 22,
+      "protocol": "SSH",
+      "hostId": "corp-web",
+      "category": "auth",
+      "eventType": "SSH_BRUTE_FORCE",
+      "severity": "high",
+      "summary": "4 failed SSH login attempts from ws-alice (10.42.0.30) to web01",
+      "rawLog": "sshd[1821]: Failed password for invalid user admin from 10.42.0.30 port 49112 ssh2 (repeated 4x)",
+      "suspicious": true,
+      "matchedRuleId": "rule-auth-fail"
+    },
+    {
+      "id": "evt-seed-2",
+      "envId": "corporate",
+      "timestamp": "2026-12-29T21:05:43.755Z",
+      "sourceIp": "10.42.0.30",
+      "destIp": "10.42.0.20",
+      "destPort": 21,
+      "protocol": "FTP",
+      "hostId": "corp-files",
+      "category": "network",
+      "eventType": "CLEARTEXT_ACCESS",
+      "severity": "medium",
+      "summary": "Anonymous FTP session opened to files01.meridian.sim",
+      "rawLog": "vsftpd[904]: OK LOGIN: Client \"10.42.0.30\" anon password \"guest@\"",
+      "suspicious": true,
+      "matchedRuleId": "rule-cleartext"
+    },
+    {
+      "id": "evt-seed-3",
+      "envId": "nexbank",
+      "timestamp": "2026-12-29T21:05:43.755Z",
+      "sourceIp": "10.88.0.10",
+      "destIp": "10.88.0.30",
+      "destPort": 3306,
+      "protocol": "MYSQL",
+      "hostId": "nb-db-cust",
+      "category": "database",
+      "eventType": "SYSTEM_AUDIT",
+      "severity": "info",
+      "summary": "Scheduled synthetic ledger integrity check completed",
+      "rawLog": "nexbank-audit: ledger_checksum=OK records=6 mode=training",
+      "suspicious": false
+    }
+  ],
+  "socAlerts": [
+    {
+      "id": "alt-seed-1",
+      "envId": "corporate",
+      "ruleId": "rule-auth-fail",
+      "ruleName": "Repeated Authentication Failures",
+      "severity": "high",
+      "status": "new",
+      "title": "Repeated Authentication Failures (10.42.0.15)",
+      "whySuspicious": "Multiple failed SSH login attempts originated from workstation ws-alice targeting web01.",
+      "recommendedAction": "Inspect /var/log/auth.log, investigate ws-alice in Digital Forensics, and disable password SSH auth.",
+      "sourceIp": "10.42.0.30",
+      "targetHostId": "corp-web",
+      "createdAt": "2026-12-29T21:05:43.755Z",
+      "updatedAt": "2026-12-29T21:05:43.755Z",
+      "eventIds": [
+        "evt-seed-1"
+      ],
+      "count": 4
+    },
+    {
+      "id": "alt-seed-2",
+      "envId": "corporate",
+      "ruleId": "rule-cleartext",
+      "ruleName": "Cleartext Protocol / Wireless Weakness",
+      "severity": "medium",
+      "status": "new",
+      "title": "Anonymous FTP Session (10.42.0.20)",
+      "whySuspicious": "Cleartext FTP access allows unencrypted file staging and anonymous browsing.",
+      "recommendedAction": "Disable anonymous FTP and migrate file transfers to SFTP.",
+      "sourceIp": "10.42.0.30",
+      "targetHostId": "corp-files",
+      "createdAt": "2026-12-29T21:05:43.755Z",
+      "updatedAt": "2026-12-29T21:05:43.755Z",
+      "eventIds": [
+        "evt-seed-2"
+      ],
+      "count": 1
+    }
+  ],
+  "detectionRules": [
+    {
+      "id": "rule-port-scan",
+      "name": "Network Port Scan / Host Sweep",
+      "category": "network",
+      "severity": "medium",
+      "enabled": true,
+      "description": "Detects active TCP/UDP port sweeps or ICMP discovery bursts from a single source IP.",
+      "matchEventTypes": [
+        "PORT_SCAN",
+        "HOST_SWEEP"
+      ],
+      "threshold": 1,
+      "triggerCount": 0
+    },
+    {
+      "id": "rule-auth-fail",
+      "name": "Repeated Authentication Failures",
+      "category": "auth",
+      "severity": "high",
+      "enabled": true,
+      "description": "Flags failed login attempts or SSH brute-force activity against accounts.",
+      "matchEventTypes": [
+        "AUTH_FAILURE",
+        "SSH_BRUTE_FORCE"
+      ],
+      "threshold": 1,
+      "triggerCount": 0
+    },
+    {
+      "id": "rule-sqli",
+      "name": "SQL Injection Pattern Detected",
+      "category": "database",
+      "severity": "critical",
+      "enabled": true,
+      "description": "Matches tautology, UNION SELECT, or SQLMap probes in HTTP query parameters and forms.",
+      "matchEventTypes": [
+        "SQL_INJECTION_ATTEMPT",
+        "SQL_INJECTION_SUCCESS"
+      ],
+      "threshold": 1,
+      "triggerCount": 0
+    },
+    {
+      "id": "rule-dir-enum",
+      "name": "Web Directory Brute-Force Burst",
+      "category": "web",
+      "severity": "medium",
+      "enabled": true,
+      "description": "Detects automated directory enumeration tools such as gobuster or nikto scanning web paths.",
+      "matchEventTypes": [
+        "DIR_ENUMERATION",
+        "VULN_SCAN"
+      ],
+      "threshold": 1,
+      "triggerCount": 0
+    },
+    {
+      "id": "rule-idor",
+      "name": "IDOR Unauthorized Object Access",
+      "category": "web",
+      "severity": "high",
+      "enabled": true,
+      "description": "Detects cross-account numeric identifier probes on REST API endpoints.",
+      "matchEventTypes": [
+        "IDOR_ACCESS",
+        "ACCESS_CONTROL_VIOLATION"
+      ],
+      "threshold": 1,
+      "triggerCount": 0
+    },
+    {
+      "id": "rule-xss",
+      "name": "Cross-Site Scripting Payload",
+      "category": "web",
+      "severity": "high",
+      "enabled": true,
+      "description": "Flags script tags or event-handler payloads submitted to search or review forms.",
+      "matchEventTypes": [
+        "XSS_ATTEMPT"
+      ],
+      "threshold": 1,
+      "triggerCount": 0
+    },
+    {
+      "id": "rule-dev-endpoint",
+      "name": "Exposed Dev / Backup Endpoint Access",
+      "category": "web",
+      "severity": "high",
+      "enabled": true,
+      "description": "Alerts when sensitive development, debug, or backup directories are requested.",
+      "matchEventTypes": [
+        "DEV_ENDPOINT_ACCESS"
+      ],
+      "threshold": 1,
+      "triggerCount": 0
+    },
+    {
+      "id": "rule-db-probe",
+      "name": "Direct Database Port Probe",
+      "category": "database",
+      "severity": "high",
+      "enabled": true,
+      "description": "Flags unauthorized workstations probing TCP 3306 or 5432 directly.",
+      "matchEventTypes": [
+        "DB_PORT_PROBE"
+      ],
+      "threshold": 1,
+      "triggerCount": 0
+    },
+    {
+      "id": "rule-perm-mod",
+      "name": "Suspicious File / Permission Change",
+      "category": "filesystem",
+      "severity": "medium",
+      "enabled": true,
+      "description": "Detects broad chmod/chown modifications or hidden staging files under /tmp.",
+      "matchEventTypes": [
+        "PERMISSION_CHANGE",
+        "FILE_MODIFICATION"
+      ],
+      "threshold": 1,
+      "triggerCount": 0
+    },
+    {
+      "id": "rule-cleartext",
+      "name": "Cleartext Protocol / Wireless Weakness",
+      "category": "wireless",
+      "severity": "medium",
+      "enabled": true,
+      "description": "Alerts on anonymous FTP, Telnet, WEP/Open wireless discovery, or unencrypted MQTT traffic.",
+      "matchEventTypes": [
+        "CLEARTEXT_ACCESS",
+        "WIRELESS_AUDIT"
+      ],
+      "threshold": 1,
+      "triggerCount": 0
+    },
+    {
+      "id": "rule-tamper",
+      "name": "Evidence Preservation & Tampering Check",
+      "category": "forensics",
+      "severity": "critical",
+      "enabled": true,
+      "description": "Tracks deletion attempts against logs or forensic evidence integrity checks.",
+      "matchEventTypes": [
+        "EVIDENCE_TAMPERING",
+        "LOG_DELETION"
+      ],
+      "threshold": 1,
+      "triggerCount": 0
+    }
+  ],
+  "attackChain": [
+    {
+      "id": "atk-seed-1",
+      "envId": "corporate",
+      "timestamp": "2026-12-29T21:05:43.758Z",
+      "stage": "attacker",
+      "label": "Assessment Station Ready",
+      "commandOrAction": "Workspace initialized",
+      "targetHost": "kali.meridian.sim",
+      "whyItWorked": "Authorized training workstation booted on isolated VLAN.",
+      "evidenceCreated": "Initial session record logged",
+      "howToPrevent": "Maintain strict segmentation between test and production environments.",
+      "severity": "info"
+    }
+  ],
+  "databases": {
+    "nexbank": {
+      "customers": [
+        {
+          "id": "1001",
+          "name": "Nadia Mansour",
+          "email": "nadia.mansour@nexbank.sim",
+          "accountNumber": "SYN-NB-1001",
+          "tier": "Premier",
+          "balance": 24850.4,
+          "passwordHash": "b01a856e51361f01e75706d5ec916a5f",
+          "hashAlgo": "MD5",
+          "mfaEnabled": false,
+          "role": "customer",
+          "lastLogin": "2026-12-28T07:55:00.000Z"
+        },
+        {
+          "id": "1002",
+          "name": "Tariq Hassan",
+          "email": "tariq.hassan@nexbank.sim",
+          "accountNumber": "SYN-NB-1002",
+          "tier": "Business",
+          "balance": 118420,
+          "passwordHash": "201f00b5ca5d65a1c118e5e32431514c",
+          "hashAlgo": "MD5",
+          "mfaEnabled": false,
+          "role": "customer",
+          "lastLogin": "2026-12-27T19:22:00.000Z"
+        },
+        {
+          "id": "1003",
+          "name": "Elena Vance",
+          "email": "elena.vance@nexbank.sim",
+          "accountNumber": "SYN-NB-1003",
+          "tier": "Standard",
+          "balance": 6412.75,
+          "passwordHash": "0d107d09f5bbe40cade3de5c71e9e9b7",
+          "hashAlgo": "MD5",
+          "mfaEnabled": false,
+          "role": "employee",
+          "lastLogin": "2026-12-28T08:10:00.000Z"
+        },
+        {
+          "id": "1004",
+          "name": "Omar Khalil",
+          "email": "omar.khalil@nexbank.sim",
+          "accountNumber": "SYN-NB-1004",
+          "tier": "Premier",
+          "balance": 54900.15,
+          "passwordHash": "266dc3e74edb8ac20cc6b04308647d9bcbaefcfc01f8fac0cff3df5743c5ed37",
+          "hashAlgo": "SHA256",
+          "mfaEnabled": true,
+          "role": "admin",
+          "lastLogin": "2026-12-28T08:01:00.000Z"
+        }
+      ],
+      "transactions": [
+        {
+          "id": "tx-501",
+          "accountNumber": "SYN-NB-1001",
+          "merchant": "Cairo Coffee Roasters (Sim)",
+          "category": "Dining",
+          "amount": 18.5,
+          "direction": "debit",
+          "status": "completed",
+          "date": "2026-12-27",
+          "reference": "REF-88410"
+        },
+        {
+          "id": "tx-502",
+          "accountNumber": "SYN-NB-1001",
+          "merchant": "Meridian Payroll Deposit (Sim)",
+          "category": "Income",
+          "amount": 4200,
+          "direction": "credit",
+          "status": "completed",
+          "date": "2026-12-25",
+          "reference": "REF-88312"
+        },
+        {
+          "id": "tx-503",
+          "accountNumber": "SYN-NB-1001",
+          "merchant": "CloudLab Hosting (Sim)",
+          "category": "Software",
+          "amount": 49,
+          "direction": "debit",
+          "status": "completed",
+          "date": "2026-12-22",
+          "reference": "REF-88205"
+        },
+        {
+          "id": "tx-504",
+          "accountNumber": "SYN-NB-1002",
+          "merchant": "Atlas Logistics Wire (Sim)",
+          "category": "Commercial",
+          "amount": 14500,
+          "direction": "debit",
+          "status": "flagged",
+          "date": "2026-12-28",
+          "reference": "REF-88901"
+        },
+        {
+          "id": "tx-505",
+          "accountNumber": "SYN-NB-1002",
+          "merchant": "Horizon Trade Settlement (Sim)",
+          "category": "Income",
+          "amount": 28000,
+          "direction": "credit",
+          "status": "completed",
+          "date": "2026-12-24",
+          "reference": "REF-88299"
+        },
+        {
+          "id": "tx-506",
+          "accountNumber": "SYN-NB-1003",
+          "merchant": "Metro Rail Pass (Sim)",
+          "category": "Transit",
+          "amount": 65,
+          "direction": "debit",
+          "status": "completed",
+          "date": "2026-12-26",
+          "reference": "REF-88355"
+        },
+        {
+          "id": "tx-507",
+          "accountNumber": "SYN-NB-1004",
+          "merchant": "CyberForge Security Audit Retainer (Sim)",
+          "category": "Compliance",
+          "amount": 9200,
+          "direction": "debit",
+          "status": "pending",
+          "date": "2026-12-28",
+          "reference": "REF-88950"
+        }
+      ],
+      "auditLogs": [
+        {
+          "id": "aud-1",
+          "timestamp": "2026-12-28T07:55:00.000Z",
+          "actor": "nadia.mansour",
+          "action": "LOGIN",
+          "detail": "Authenticated via password (MFA not enabled)"
+        },
+        {
+          "id": "aud-2",
+          "timestamp": "2026-12-28T08:05:12.000Z",
+          "actor": "api-gateway",
+          "action": "DEV_ROUTE_ACTIVE",
+          "detail": "/api/dev/debug responded 200 OK (misconfiguration)"
+        },
+        {
+          "id": "aud-3",
+          "timestamp": "2026-12-28T08:08:40.000Z",
+          "actor": "tx-service",
+          "action": "FLAGGED_TX",
+          "detail": "TX tx-504 marked for routine compliance review"
+        }
+      ]
+    },
+    "vulnshop": {
+      "users": [
+        {
+          "id": 1,
+          "username": "guest_buyer",
+          "email": "buyer@vulnshop.sim",
+          "role": "shopper",
+          "passwordHash": "54142ab823c4bec6d64b2a38ff59a55c",
+          "membership": "Standard"
+        },
+        {
+          "id": 2,
+          "username": "sara.mod",
+          "email": "sara.mod@vulnshop.sim",
+          "role": "moderator",
+          "passwordHash": "3d369a7b6084d323a5354c45c0a0cbb6",
+          "membership": "Staff"
+        },
+        {
+          "id": 3,
+          "username": "admin_store",
+          "email": "admin@vulnshop.sim",
+          "role": "admin",
+          "passwordHash": "0192023a7bbd73250516f069df18b500",
+          "membership": "Administrator"
+        }
+      ],
+      "products": [
+        {
+          "id": 1,
+          "sku": "CF-101",
+          "name": "Encrypted USB Key (Sim)",
+          "category": "Hardware",
+          "price": 49.99,
+          "stock": 24,
+          "description": "Fictional hardware security token for FIDO2 education."
+        },
+        {
+          "id": 2,
+          "sku": "CF-102",
+          "name": "Hardened Field Jacket",
+          "category": "Apparel",
+          "price": 119,
+          "stock": 12,
+          "description": "Utility jacket with RF-shielded pocket demonstration."
+        },
+        {
+          "id": 3,
+          "sku": "CF-103",
+          "name": "Packet Analysis Handbook",
+          "category": "Books",
+          "price": 38.5,
+          "stock": 45,
+          "description": "Structured reference on TCP/IP headers and Wireshark filters."
+        },
+        {
+          "id": 4,
+          "sku": "CF-104",
+          "name": "HomeLab Firewall Appliance",
+          "category": "Networking",
+          "price": 199,
+          "stock": 7,
+          "description": "Simulated compact gateway supporting VLAN segmentation."
+        }
+      ],
+      "reviews": [
+        {
+          "id": 1,
+          "productId": 1,
+          "author": "guest_buyer",
+          "rating": 5,
+          "comment": "Great training demo for learning MFA concepts.",
+          "createdAt": "2026-12-20T12:00:00.000Z"
+        },
+        {
+          "id": 2,
+          "productId": 3,
+          "author": "sara.mod",
+          "rating": 4,
+          "comment": "Clear TCP handshake diagrams.",
+          "createdAt": "2026-12-22T15:30:00.000Z"
+        }
+      ],
+      "orders": [
+        {
+          "id": "ORD-701",
+          "userId": 1,
+          "item": "Packet Analysis Handbook",
+          "total": 38.5,
+          "status": "Shipped"
+        },
+        {
+          "id": "ORD-702",
+          "userId": 2,
+          "item": "Encrypted USB Key (Sim)",
+          "total": 49.99,
+          "status": "Processing"
+        }
+      ]
+    },
+    "corporate": {
+      "employees": [
+        {
+          "id": 1,
+          "name": "Alice Morgan",
+          "dept": "Finance",
+          "role": "Analyst",
+          "email": "alice.morgan@meridian.sim",
+          "cleared": true
+        },
+        {
+          "id": 2,
+          "name": "Bob Chen",
+          "dept": "Engineering",
+          "role": "Developer",
+          "email": "bob.chen@meridian.sim",
+          "cleared": true
+        },
+        {
+          "id": 3,
+          "name": "Priya Nair",
+          "dept": "Security",
+          "role": "SOC Lead",
+          "email": "priya.nair@meridian.sim",
+          "cleared": true
+        },
+        {
+          "id": 4,
+          "name": "David Ross",
+          "dept": "IT Ops",
+          "role": "Backup Admin",
+          "email": "david.ross@meridian.sim",
+          "cleared": false
+        }
+      ],
+      "assets": [
+        {
+          "id": "AST-01",
+          "host": "web01.meridian.sim",
+          "owner": "Engineering",
+          "classification": "Internal"
+        },
+        {
+          "id": "AST-02",
+          "host": "files01.meridian.sim",
+          "owner": "IT Ops",
+          "classification": "Confidential"
+        },
+        {
+          "id": "AST-03",
+          "host": "db01.meridian.sim",
+          "owner": "Data Team",
+          "classification": "Restricted"
+        }
+      ]
+    }
+  },
+  "hashes": [
+    {
+      "id": "hash-c-1",
+      "envId": "corporate",
+      "account": "svc_backup",
+      "algorithm": "MD5",
+      "hash": "0c5c6b074b571085270f2e4563f44579",
+      "salted": false,
+      "plaintext": "backup2024",
+      "cracked": false,
+      "policyNote": "Unsalted MD5 is obsolete and vulnerable to rapid offline dictionary auditing."
+    },
+    {
+      "id": "hash-c-2",
+      "envId": "corporate",
+      "account": "j.carter",
+      "algorithm": "MD5",
+      "hash": "541964299fdf7446cd43adf5ea2c9cd8",
+      "salted": false,
+      "plaintext": "Summer2025!",
+      "cracked": false,
+      "policyNote": "Predictable seasonal password pattern stored with weak MD5."
+    },
+    {
+      "id": "hash-c-3",
+      "envId": "corporate",
+      "account": "m.lin",
+      "algorithm": "MD5",
+      "hash": "482c811da5d5b4bc6d497ffa98491e38",
+      "salted": false,
+      "plaintext": "password123",
+      "cracked": false,
+      "policyNote": "Top dictionary password — immediately blocked by modern password policies."
+    },
+    {
+      "id": "hash-c-4",
+      "envId": "corporate",
+      "account": "helpdesk",
+      "algorithm": "SHA1",
+      "hash": "8312d4efb3cb4ce747cf1cd02a385df2e23c4be3",
+      "salted": false,
+      "plaintext": "meridian1",
+      "cracked": false,
+      "policyNote": "Company name + digit in unsalted SHA-1."
+    },
+    {
+      "id": "hash-c-5",
+      "envId": "corporate",
+      "account": "dev_stage",
+      "algorithm": "MD5",
+      "hash": "3fc0a7acf087f549ac2b266baf94b8b1",
+      "salted": false,
+      "plaintext": "qwerty123",
+      "cracked": false,
+      "policyNote": "Keyboard walk pattern in unsalted MD5."
+    },
+    {
+      "id": "hash-c-6",
+      "envId": "corporate",
+      "account": "a.patel",
+      "algorithm": "bcrypt-sim",
+      "hash": "$2b$12$SYNT.7K9mPq2xV8nR4cW1eStrongSaltedExampleHash",
+      "salted": true,
+      "cracked": false,
+      "policyNote": "Proper slow salted adaptive hash (bcrypt cost 12) — resistant to dictionary attack."
+    },
+    {
+      "id": "hash-nb-1",
+      "envId": "nexbank",
+      "account": "nadia.mansour",
+      "algorithm": "MD5",
+      "hash": "b01a856e51361f01e75706d5ec916a5f",
+      "salted": false,
+      "plaintext": "nexbank123",
+      "cracked": false,
+      "policyNote": "Brand-based weak password in unsalted MD5."
+    },
+    {
+      "id": "hash-nb-2",
+      "envId": "nexbank",
+      "account": "tariq.hassan",
+      "algorithm": "MD5",
+      "hash": "201f00b5ca5d65a1c118e5e32431514c",
+      "salted": false,
+      "plaintext": "welcome1",
+      "cracked": false,
+      "policyNote": "Common dictionary password stored insecurely."
+    },
+    {
+      "id": "hash-nb-3",
+      "envId": "nexbank",
+      "account": "elena.vance",
+      "algorithm": "MD5",
+      "hash": "0d107d09f5bbe40cade3de5c71e9e9b7",
+      "salted": false,
+      "plaintext": "letmein",
+      "cracked": false,
+      "policyNote": "Legacy weak credential lacking MFA."
+    },
+    {
+      "id": "hash-nb-4",
+      "envId": "nexbank",
+      "account": "omar.khalil",
+      "algorithm": "SHA256",
+      "hash": "266dc3e74edb8ac20cc6b04308647d9bcbaefcfc01f8fac0cff3df5743c5ed37",
+      "salted": true,
+      "cracked": false,
+      "policyNote": "High-entropy passphrase (note: Argon2id/bcrypt is preferred over raw SHA-256)."
+    }
+  ],
+  "terminalSessions": {
+    "term-1": {
+      "id": "term-1",
+      "title": "Kali-1",
+      "cwd": "/home/kali",
+      "user": "kali",
+      "host": "kali",
+      "envId": "corporate",
+      "history": [],
+      "entries": [
+        {
+          "id": "term-my973vwr-2",
+          "timestamp": "2026-12-29T21:05:43.756Z",
+          "cwd": "/home/kali",
+          "command": "",
+          "output": "CyberForge Kali Simulator v1.1.0 — Isolated Offline Training Environment\nSynthetic ranges ready: corporate | nexbank | homenet | vulnshop\nType \"help\" for supported tools or \"cat README.txt\" to begin.",
+          "exitCode": 0
+        }
+      ],
+      "msf": {
+        "active": false,
+        "module": null,
+        "rhosts": "",
+        "rport": "",
+        "target": ""
+      },
+      "createdAt": "2026-12-29T21:05:43.756Z"
+    }
+  },
+  "forensicCases": {
+    "case-ws-alice": {
+      "id": "case-ws-alice",
+      "code": "CF-DFIR-001",
+      "title": "Compromised Workstation (ws-alice)",
+      "envId": "corporate",
+      "difficulty": "Intermediate",
+      "summary": "Investigate synthetic workstation ws-alice.meridian.sim after SOC flagged repeated SSH failures, a suspicious scheduled task, and a hidden archive in /tmp.",
+      "compromisedHosts": [
+        "corp-ws-alice",
+        "corp-web"
+      ],
+      "evidenceItems": [
+        {
+          "id": "ev-c1-cron",
+          "name": "sys_cache_sync",
+          "path": "/etc/cron.d/sys_cache_sync",
+          "hostId": "corp-ws-alice",
+          "type": "file",
+          "sizeBytes": 148,
+          "content": "# Scheduled persistence entry discovered on ws-alice\n*/15 * * * * root /tmp/.sync_agent --archive /home/alice/projects --dest ftp://10.42.0.20/drop\n",
+          "macb": {
+            "modified": "2026-12-28T08:10:44.000Z",
+            "accessed": "2026-12-28T08:15:01.000Z",
+            "changed": "2026-12-28T08:10:44.000Z",
+            "born": "2026-12-28T08:10:44.000Z"
+          },
+          "owner": "root:root",
+          "permissions": "-rw-r--r--",
+          "sha256": "ad609be32fee726257317493b3ac2242594e307e2c427caec81f5561ebd49f72",
+          "md5": "5d03a264fdd5bfa8df2ba52a07d2e3a9",
+          "suspicious": true,
+          "suspiciousReason": "Executes a hidden binary located inside /tmp every 15 minutes and stages data to anonymous FTP.",
+          "tags": [
+            "persistence",
+            "cron",
+            "suspicious"
+          ]
+        },
+        {
+          "id": "ev-c1-auth",
+          "name": "auth.log",
+          "path": "/var/log/auth.log",
+          "hostId": "corp-web",
+          "type": "log",
+          "sizeBytes": 509,
+          "content": "Dec 28 08:09:11 web01 sshd[1821]: Failed password for invalid user admin from 10.42.0.30 port 49112 ssh2\nDec 28 08:09:14 web01 sshd[1821]: Failed password for invalid user admin from 10.42.0.30 port 49113 ssh2\nDec 28 08:09:17 web01 sshd[1821]: Failed password for invalid user root from 10.42.0.30 port 49114 ssh2\nDec 28 08:09:20 web01 sshd[1821]: Failed password for svc_backup from 10.42.0.30 port 49115 ssh2\nDec 28 08:09:24 web01 sshd[1825]: Accepted password for svc_backup from 10.42.0.30 port 49120 ssh2",
+          "macb": {
+            "modified": "2026-12-28T08:09:24.000Z",
+            "accessed": "2026-12-28T08:16:00.000Z",
+            "changed": "2026-12-28T08:09:24.000Z",
+            "born": "2026-12-28T00:00:00.000Z"
+          },
+          "owner": "root:adm",
+          "permissions": "-rw-r-----",
+          "sha256": "169de6d2d24b342bce25f29fd8e53c75a144c28206297aa7730391bd7211578f",
+          "md5": "2e679b9fe550d30739e32e6bb155e269",
+          "suspicious": true,
+          "suspiciousReason": "Repeated SSH login failures followed immediately by a successful login for legacy account svc_backup.",
+          "tags": [
+            "ssh",
+            "brute-force",
+            "auth"
+          ]
+        },
+        {
+          "id": "ev-c1-archive",
+          "name": ".cache_export.tar",
+          "path": "/tmp/.cache_export.tar",
+          "hostId": "corp-ws-alice",
+          "type": "archive",
+          "sizeBytes": 95,
+          "content": "SYNTHETIC_ARCHIVE_HEADER::employees_q4.csv::projects_roadmap.pdf::sha256_marker=cf-ws-alice-001",
+          "macb": {
+            "modified": "2026-12-28T08:13:20.000Z",
+            "accessed": "2026-12-28T08:14:00.000Z",
+            "changed": "2026-12-28T08:13:20.000Z",
+            "born": "2026-12-28T08:13:18.000Z"
+          },
+          "owner": "alice:alice",
+          "permissions": "-rw-rw-rw-",
+          "sha256": "bd20fd10bd17f3d8aea65510593a7df579c5fb962ccefe576f8e7947e41c3e80",
+          "md5": "28c7620f46e42361da0e4ff1be283a89",
+          "suspicious": true,
+          "suspiciousReason": "Hidden world-writable archive created in /tmp containing synthetic Q4 finance filenames.",
+          "tags": [
+            "staging",
+            "hidden",
+            "exfil-sim"
+          ]
+        },
+        {
+          "id": "ev-c1-proc",
+          "name": "ps_snapshot.txt",
+          "path": "/evidence/ps_snapshot.txt",
+          "hostId": "corp-ws-alice",
+          "type": "process",
+          "sizeBytes": 136,
+          "content": "PID 2844 | USER alice | CPU 3.8% | CMD /tmp/.sync_agent --watch /home/alice/projects\nPID 1024 | USER kali  | CPU 1.2% | CMD /bin/zsh -l\n",
+          "macb": {
+            "modified": "2026-12-28T08:14:32.000Z",
+            "accessed": "2026-12-28T08:14:32.000Z",
+            "changed": "2026-12-28T08:14:32.000Z",
+            "born": "2026-12-28T08:14:32.000Z"
+          },
+          "owner": "root:root",
+          "permissions": "-r--r--r--",
+          "sha256": "6198910647d26c49ca4b4b5bae2db993235a9bc58d5431a12d5757ab476aac78",
+          "md5": "2868017edf19463fb655b25d5d10fd0a",
+          "suspicious": true,
+          "suspiciousReason": "Suspicious background process executing directly out of /tmp/.sync_agent.",
+          "tags": [
+            "process",
+            "memory"
+          ]
+        },
+        {
+          "id": "ev-c1-hosts",
+          "name": "hosts",
+          "path": "/etc/hosts",
+          "hostId": "corp-ws-alice",
+          "type": "metadata",
+          "sizeBytes": 111,
+          "content": "127.0.0.1 localhost\n10.42.0.15 web01.meridian.sim\n10.42.0.20 files01.meridian.sim\n10.42.0.25 db01.meridian.sim\n",
+          "macb": {
+            "modified": "2026-11-12T10:00:00.000Z",
+            "accessed": "2026-12-28T08:05:00.000Z",
+            "changed": "2026-11-12T10:00:00.000Z",
+            "born": "2026-08-01T09:00:00.000Z"
+          },
+          "owner": "root:root",
+          "permissions": "-rw-r--r--",
+          "sha256": "5a48b436c601d1f57a7b22f6c558c561a7d9038e82869b5215c9230747a5f8c1",
+          "md5": "b954242add064c10147f566414b0c054",
+          "suspicious": false,
+          "tags": [
+            "baseline",
+            "network"
+          ]
+        }
+      ],
+      "collectedEvidenceIds": [],
+      "custodyLog": [],
+      "notes": "",
+      "expectedKeywords": [
+        "cron",
+        "ssh",
+        "svc_backup",
+        "archive",
+        "hash",
+        "mfa",
+        "ftp"
+      ],
+      "xpReward": 250,
+      "timeline": [
+        {
+          "id": "tl-1-1",
+          "timestamp": "2026-12-28T08:02:00.000Z",
+          "hostId": "corp-ws-alice",
+          "source": "syslog",
+          "event": "Routine synthetic log rotation completed",
+          "severity": "info",
+          "suspicious": false,
+          "flaggedByUser": false
+        },
+        {
+          "id": "tl-1-2",
+          "timestamp": "2026-12-28T08:09:11.000Z",
+          "hostId": "corp-web",
+          "source": "auth.log",
+          "event": "Multiple failed SSH logins from 10.42.0.30",
+          "severity": "high",
+          "suspicious": true,
+          "flaggedByUser": false
+        },
+        {
+          "id": "tl-1-3",
+          "timestamp": "2026-12-28T08:09:24.000Z",
+          "hostId": "corp-web",
+          "source": "auth.log",
+          "event": "Accepted password for legacy account svc_backup",
+          "severity": "high",
+          "suspicious": true,
+          "flaggedByUser": false
+        },
+        {
+          "id": "tl-1-4",
+          "timestamp": "2026-12-28T08:10:44.000Z",
+          "hostId": "corp-ws-alice",
+          "source": "cron",
+          "event": "Created /etc/cron.d/sys_cache_sync executing /tmp/.sync_agent",
+          "severity": "critical",
+          "suspicious": true,
+          "flaggedByUser": false
+        },
+        {
+          "id": "tl-1-5",
+          "timestamp": "2026-12-28T08:13:20.000Z",
+          "hostId": "corp-ws-alice",
+          "source": "filesystem",
+          "event": "Hidden archive /tmp/.cache_export.tar created (0666)",
+          "severity": "high",
+          "suspicious": true,
+          "flaggedByUser": false
+        },
+        {
+          "id": "tl-1-6",
+          "timestamp": "2026-12-28T08:14:32.000Z",
+          "hostId": "corp-ws-alice",
+          "source": "edr",
+          "event": "PID 2844 (/tmp/.sync_agent) initiated outbound FTP transfer to files01",
+          "severity": "critical",
+          "suspicious": true,
+          "flaggedByUser": false
+        }
+      ]
+    },
+    "case-meridian-breach": {
+      "id": "case-meridian-breach",
+      "code": "CF-DFIR-002",
+      "title": "Multi-Host Incident Investigation",
+      "envId": "corporate",
+      "difficulty": "Advanced",
+      "summary": "Reconstruct a coordinated simulated security incident crossing web01, ws-alice, db01, and files01. Correlate web logs, database audit entries, FTP staging, and log tampering alerts.",
+      "compromisedHosts": [
+        "corp-web",
+        "corp-ws-alice",
+        "corp-db",
+        "corp-files"
+      ],
+      "evidenceItems": [
+        {
+          "id": "ev-c2-web",
+          "name": "web01_access.log",
+          "path": "/var/log/apache2/access.log",
+          "hostId": "corp-web",
+          "type": "log",
+          "sizeBytes": 249,
+          "content": "10.42.0.30 - - [28/Dec/2026:08:04:10] \"GET /admin-backup/config.bak HTTP/1.1\" 200 842\n10.42.0.30 - - [28/Dec/2026:08:04:22] \"GET /robots.txt HTTP/1.1\" 200 124\n10.42.0.30 - - [28/Dec/2026:08:06:15] \"GET /search?q=%27%20OR%201%3D1-- HTTP/1.1\" 200 4120",
+          "macb": {
+            "modified": "2026-12-28T08:06:15.000Z",
+            "accessed": "2026-12-28T08:20:00.000Z",
+            "changed": "2026-12-28T08:06:15.000Z",
+            "born": "2026-12-28T00:00:00.000Z"
+          },
+          "owner": "www-data:adm",
+          "permissions": "-rw-r-----",
+          "sha256": "9f518494c047feab6351897564252d467121aae6391dbf9a0dd2bb2fac255639",
+          "md5": "5ed86d66e9bdd95e25bd992e2b1d0a4f",
+          "suspicious": true,
+          "suspiciousReason": "Shows initial backup file discovery followed by an HTTP SQL injection attempt.",
+          "tags": [
+            "web",
+            "recon",
+            "sqli"
+          ]
+        },
+        {
+          "id": "ev-c2-db",
+          "name": "postgres_audit.log",
+          "path": "/var/log/postgresql/audit.log",
+          "hostId": "corp-db",
+          "type": "log",
+          "sizeBytes": 272,
+          "content": "2026-12-28 08:11:40 UTC FATAL: password authentication failed for user \"postgres\" from 10.42.0.30\n2026-12-28 08:12:04 UTC LOG: connection authorized: user=svc_backup database=meridian_corp\n2026-12-28 08:12:28 UTC AUDIT: SELECT * FROM employees; rows=4 (unusual bulk query)",
+          "macb": {
+            "modified": "2026-12-28T08:12:28.000Z",
+            "accessed": "2026-12-28T08:22:00.000Z",
+            "changed": "2026-12-28T08:12:28.000Z",
+            "born": "2026-12-28T00:00:00.000Z"
+          },
+          "owner": "postgres:postgres",
+          "permissions": "-rw-------",
+          "sha256": "57683f43a4cb09be9c9e45334d8fc3e55a47b260f6f493fb4d61d9fe2997acf8",
+          "md5": "8a233ee7e9043a71e5c05b391e651903",
+          "suspicious": true,
+          "suspiciousReason": "Direct login to PostgreSQL from workstation ws-alice using svc_backup followed by bulk table read.",
+          "tags": [
+            "database",
+            "lateral-movement"
+          ]
+        },
+        {
+          "id": "ev-c2-ftp",
+          "name": "vsftpd.log",
+          "path": "/var/log/vsftpd.log",
+          "hostId": "corp-files",
+          "type": "log",
+          "sizeBytes": 144,
+          "content": "Dec 28 08:13:55 files01 vsftpd: [10.42.0.30] ANON LOGIN OK\nDec 28 08:14:02 files01 vsftpd: [10.42.0.30] STOR /drop/.cache_export.tar (96 bytes)\n",
+          "macb": {
+            "modified": "2026-12-28T08:14:02.000Z",
+            "accessed": "2026-12-28T08:14:10.000Z",
+            "changed": "2026-12-28T08:14:02.000Z",
+            "born": "2026-12-28T00:00:00.000Z"
+          },
+          "owner": "root:root",
+          "permissions": "-rw-------",
+          "sha256": "7f31abe7ffa0c68c18f842c94cd8a77d5af39f73e6cd1d346429d10cf9b3d0f5",
+          "md5": "78c395d9a612698026730b6e2a95222a",
+          "suspicious": true,
+          "suspiciousReason": "Anonymous FTP accepted upload of the staged archive from ws-alice.",
+          "tags": [
+            "ftp",
+            "staging"
+          ]
+        },
+        {
+          "id": "ev-c2-tamper",
+          "name": "syslog_trunc_alert.txt",
+          "path": "/var/log/forensics/syslog_trunc_alert.txt",
+          "hostId": "corp-ws-alice",
+          "type": "metadata",
+          "sizeBytes": 167,
+          "content": "ALERT: Attempted log truncation command detected via history buffer (truncated=blocked by append-only SIEM forwarding).\nOriginal copy preserved at soc01.meridian.sim.\n",
+          "macb": {
+            "modified": "2026-12-28T08:15:40.000Z",
+            "accessed": "2026-12-28T08:16:12.000Z",
+            "changed": "2026-12-28T08:15:40.000Z",
+            "born": "2026-12-28T08:15:40.000Z"
+          },
+          "owner": "root:adm",
+          "permissions": "-r--r--r--",
+          "sha256": "f8072b5fe3bd18b51dea53d4ef042d173821a22cf9a30c3384a8d2494610ff9d",
+          "md5": "50df379fb5d8f49e7d6faf35d62edb59",
+          "suspicious": true,
+          "suspiciousReason": "Demonstrates why centralized append-only logging prevents attackers from erasing tracks.",
+          "tags": [
+            "log-tampering",
+            "siem"
+          ]
+        }
+      ],
+      "collectedEvidenceIds": [],
+      "custodyLog": [],
+      "notes": "",
+      "expectedKeywords": [
+        "backup",
+        "sql",
+        "postgres",
+        "firewall",
+        "ftp",
+        "siem",
+        "tamper",
+        "segmentation"
+      ],
+      "xpReward": 400,
+      "timeline": [
+        {
+          "id": "tl-2-1",
+          "timestamp": "2026-12-28T08:04:10.000Z",
+          "hostId": "corp-web",
+          "source": "apache2",
+          "event": "Backup config file /admin-backup/config.bak downloaded",
+          "severity": "high",
+          "suspicious": true,
+          "flaggedByUser": false
+        },
+        {
+          "id": "tl-2-2",
+          "timestamp": "2026-12-28T08:06:15.000Z",
+          "hostId": "corp-web",
+          "source": "apache2",
+          "event": "SQL injection query executed on /search endpoint",
+          "severity": "critical",
+          "suspicious": true,
+          "flaggedByUser": false
+        },
+        {
+          "id": "tl-2-3",
+          "timestamp": "2026-12-28T08:11:40.000Z",
+          "hostId": "corp-db",
+          "source": "postgresql",
+          "event": "Direct failed postgres auth from workstation 10.42.0.30",
+          "severity": "high",
+          "suspicious": true,
+          "flaggedByUser": false
+        },
+        {
+          "id": "tl-2-4",
+          "timestamp": "2026-12-28T08:12:28.000Z",
+          "hostId": "corp-db",
+          "source": "postgresql",
+          "event": "Bulk SELECT * FROM employees executed by svc_backup",
+          "severity": "critical",
+          "suspicious": true,
+          "flaggedByUser": false
+        },
+        {
+          "id": "tl-2-5",
+          "timestamp": "2026-12-28T08:14:02.000Z",
+          "hostId": "corp-files",
+          "source": "vsftpd",
+          "event": "Anonymous FTP accepted .cache_export.tar upload",
+          "severity": "high",
+          "suspicious": true,
+          "flaggedByUser": false
+        },
+        {
+          "id": "tl-2-6",
+          "timestamp": "2026-12-28T08:15:40.000Z",
+          "hostId": "corp-ws-alice",
+          "source": "siem",
+          "event": "Log truncation attempt blocked by remote SIEM forwarding",
+          "severity": "critical",
+          "suspicious": true,
+          "flaggedByUser": false
+        }
+      ]
+    }
+  },
+  "progression": {
+    "username": "Analyst",
+    "rankTitle": "Security Apprentice",
+    "totalXp": 0,
+    "level": 1,
+    "streakDays": 1,
+    "lastActiveDate": "2026-12-29",
+    "learningMinutes": 0,
+    "commandsExecuted": 0,
+    "successfulCommands": 0,
+    "dailyActivityMinutes": [
+      {
+        "date": "2026-12-23",
+        "minutes": 0,
+        "xp": 0
+      },
+      {
+        "date": "2026-12-24",
+        "minutes": 0,
+        "xp": 0
+      },
+      {
+        "date": "2026-12-25",
+        "minutes": 0,
+        "xp": 0
+      },
+      {
+        "date": "2026-12-26",
+        "minutes": 0,
+        "xp": 0
+      },
+      {
+        "date": "2026-12-27",
+        "minutes": 0,
+        "xp": 0
+      },
+      {
+        "date": "2026-12-28",
+        "minutes": 0,
+        "xp": 0
+      },
+      {
+        "date": "2026-12-29",
+        "minutes": 0,
+        "xp": 0
+      }
+    ],
+    "lessonProgress": {},
+    "missionProgress": {},
+    "skillXp": {
+      "linux": 0,
+      "networking": 0,
+      "recon": 0,
+      "web": 0,
+      "database": 0,
+      "authentication": 0,
+      "pentest": 0,
+      "forensics": 0,
+      "incident_response": 0,
+      "defense": 0
+    },
+    "achievements": [
+      {
+        "id": "ach-first-cmd",
+        "title": "Terminal Initiated",
+        "description": "Execute your first simulated command in the Kali Workspace.",
+        "category": "Academy",
+        "xpBonus": 50,
+        "unlocked": false,
+        "progress": 0,
+        "target": 1
+      },
+      {
+        "id": "ach-cmd-25",
+        "title": "Shell Operator",
+        "description": "Execute 25 commands in the isolated simulation sandbox.",
+        "category": "Academy",
+        "xpBonus": 100,
+        "unlocked": false,
+        "progress": 0,
+        "target": 25
+      },
+      {
+        "id": "ach-first-lesson",
+        "title": "First Lesson Complete",
+        "description": "Finish your first Learning Academy lesson with quiz and exercise.",
+        "category": "Academy",
+        "xpBonus": 75,
+        "unlocked": false,
+        "progress": 0,
+        "target": 1
+      },
+      {
+        "id": "ach-5-lessons",
+        "title": "Dedicated Student",
+        "description": "Complete 5 Learning Academy lessons.",
+        "category": "Academy",
+        "xpBonus": 150,
+        "unlocked": false,
+        "progress": 0,
+        "target": 5
+      },
+      {
+        "id": "ach-recon-5",
+        "title": "Cartographer",
+        "description": "Discover 5 or more virtual hosts across any CyberForge range.",
+        "category": "Recon",
+        "xpBonus": 100,
+        "unlocked": false,
+        "progress": 0,
+        "target": 5
+      },
+      {
+        "id": "ach-nexbank-sqli",
+        "title": "Query Inspector",
+        "description": "Validate and understand SQL injection in a simulated target.",
+        "category": "Web",
+        "xpBonus": 120,
+        "unlocked": false,
+        "progress": 0,
+        "target": 1
+      },
+      {
+        "id": "ach-first-patch",
+        "title": "Blue Team Fixer",
+        "description": "Remediate your first vulnerability and verify hardened behavior.",
+        "category": "Defense",
+        "xpBonus": 125,
+        "unlocked": false,
+        "progress": 0,
+        "target": 1
+      },
+      {
+        "id": "ach-3-patches",
+        "title": "Security Hardener",
+        "description": "Remediate 3 vulnerabilities across virtual infrastructures.",
+        "category": "Defense",
+        "xpBonus": 200,
+        "unlocked": false,
+        "progress": 0,
+        "target": 3
+      },
+      {
+        "id": "ach-soc-analyst",
+        "title": "Alert Triager",
+        "description": "Investigate or resolve a security alert inside the SOC console.",
+        "category": "Defense",
+        "xpBonus": 100,
+        "unlocked": false,
+        "progress": 0,
+        "target": 1
+      },
+      {
+        "id": "ach-forensics-coc",
+        "title": "Chain Keeper",
+        "description": "Preserve 3 forensic evidence items with verified SHA-256 hashes.",
+        "category": "Forensics",
+        "xpBonus": 150,
+        "unlocked": false,
+        "progress": 0,
+        "target": 3
+      },
+      {
+        "id": "ach-forensics-report",
+        "title": "Incident Chronicler",
+        "description": "Submit a graded Digital Forensics incident report.",
+        "category": "Forensics",
+        "xpBonus": 175,
+        "unlocked": false,
+        "progress": 0,
+        "target": 1
+      },
+      {
+        "id": "ach-hash-audit",
+        "title": "Hash Auditor",
+        "description": "Analyze weak synthetic password hashes using john or hashcat.",
+        "category": "Web",
+        "xpBonus": 100,
+        "unlocked": false,
+        "progress": 0,
+        "target": 1
+      },
+      {
+        "id": "ach-m1",
+        "title": "Range Recon Certified",
+        "description": "Complete Mission 1: First Network Assessment.",
+        "category": "Missions",
+        "xpBonus": 150,
+        "unlocked": false,
+        "progress": 0,
+        "target": 1
+      },
+      {
+        "id": "ach-m3",
+        "title": "NexBank Auditor",
+        "description": "Complete Mission 3: NexBank Security Assessment.",
+        "category": "Missions",
+        "xpBonus": 250,
+        "unlocked": false,
+        "progress": 0,
+        "target": 1
+      },
+      {
+        "id": "ach-m5",
+        "title": "Wireless Guardian",
+        "description": "Complete Mission 5: Wireless Security Lab.",
+        "category": "Missions",
+        "xpBonus": 175,
+        "unlocked": false,
+        "progress": 0,
+        "target": 1
+      },
+      {
+        "id": "ach-m7",
+        "title": "SOC Incident Commander",
+        "description": "Complete Mission 7: Advanced Incident Investigation.",
+        "category": "Missions",
+        "xpBonus": 300,
+        "unlocked": false,
+        "progress": 0,
+        "target": 1
+      },
+      {
+        "id": "ach-level-5",
+        "title": "Field Specialist",
+        "description": "Reach CyberForge Level 5.",
+        "category": "Mastery",
+        "xpBonus": 250,
+        "unlocked": false,
+        "progress": 1,
+        "target": 5
+      },
+      {
+        "id": "ach-all-missions",
+        "title": "Forge Master",
+        "description": "Complete all 7 CyberForge missions.",
+        "category": "Mastery",
+        "xpBonus": 500,
+        "unlocked": false,
+        "progress": 0,
+        "target": 7
+      }
+    ],
+    "dailyChallenges": [
+      {
+        "id": "dc-1",
+        "title": "Discover Corporate Hosts",
+        "description": "Run a ping sweep across the Meridian subnet (10.42.0.0/24).",
+        "envId": "corporate",
+        "suggestedCommand": "nmap -sn 10.42.0.0/24",
+        "xpReward": 60,
+        "completed": false
+      },
+      {
+        "id": "dc-2",
+        "title": "Inspect NexBank Security Headers",
+        "description": "Check HTTP response headers returned by web.nexbank.sim.",
+        "envId": "nexbank",
+        "suggestedCommand": "curl -I http://web.nexbank.sim",
+        "xpReward": 60,
+        "completed": false
+      },
+      {
+        "id": "dc-3",
+        "title": "Locate Suspicious Auth Failures",
+        "description": "Search /var/log/auth.log for failed SSH attempts using grep.",
+        "envId": "corporate",
+        "suggestedCommand": "grep Failed /var/log/auth.log",
+        "xpReward": 50,
+        "completed": false
+      },
+      {
+        "id": "dc-4",
+        "title": "Audit HomeNet Wireless Encryption",
+        "description": "Scan simulated Wi-Fi access points in the Personal Device Lab.",
+        "envId": "homenet",
+        "suggestedCommand": "airodump-ng wlan0mon",
+        "xpReward": 70,
+        "completed": false
+      },
+      {
+        "id": "dc-5",
+        "title": "Patch a Critical Weakness",
+        "description": "Remediate any open vulnerability inside Virtual Labs or Network Explorer.",
+        "envId": "nexbank",
+        "suggestedCommand": "Open Virtual Labs → Remediate",
+        "xpReward": 80,
+        "completed": false
+      }
+    ],
+    "certificates": [],
+    "recentLabs": [
+      {
+        "envId": "corporate",
+        "openedAt": "2026-12-29T21:05:43.763Z"
+      }
+    ],
+    "activityLog": [
+      {
+        "id": "act-init-1",
+        "timestamp": "2026-12-29T21:05:43.763Z",
+        "category": "lesson",
+        "title": "CyberForge Sandbox Initialized",
+        "detail": "Isolated training range ready across Corporate, NexBank, HomeNet, and VulnShop.",
+        "xpDelta": 0
+      }
+    ]
+  },
+  "settings": {
+    "theme": "dark",
+    "highContrast": false,
+    "reducedMotion": false,
+    "terminalFont": "JetBrains Mono",
+    "terminalFontSize": 13,
+    "assistanceMode": "guided",
+    "soundEnabled": false,
+    "showLineNumbers": false,
+    "defaultLayout": "kali-nexbank",
+    "learnerName": "Analyst"
+  },
+  "savedWorkspaces": [
+    {
+      "id": "ws-default-1",
+      "name": "NexBank Assessment Layout",
+      "preset": "kali-nexbank",
+      "envId": "nexbank",
+      "splitRatio": 50,
+      "showAttackChain": true,
+      "createdAt": "2026-12-29T21:05:43.763Z"
+    }
+  ],
+  "mentorHistory": [
+    {
+      "id": "msg-welcome",
+      "role": "mentor",
+      "content": "Welcome to **CyberForge**! I am your context-aware Cybersecurity Mentor. I track your active range, lesson, mission, and recent commands so I can give tailored hints, diagnose errors, and explain defensive controls—strictly inside our synthetic sandbox.",
+      "timestamp": "2026-12-29T21:05:43.763Z",
+      "contextTag": "Mentor Ready",
+      "suggestions": [
+        "Give me a hint",
+        "Explain nmap",
+        "Analyze my progress"
+      ]
+    }
+  ],
+  "discoveredHostsByEnv": {
+    "corporate": [
+      "corp-kali",
+      "corp-rtr"
+    ],
+    "nexbank": [
+      "nb-kali",
+      "nb-fw"
+    ],
+    "homenet": [
+      "hn-kali",
+      "hn-router"
+    ],
+    "vulnshop": [
+      "vs-kali",
+      "vs-gw"
+    ]
+  },
+  "inspectedAlertsCount": 0,
+  "commandsHistoryGlobal": [],
+  "webAppState": {
+    "nexbankUser": null,
+    "vulnshopUser": null,
+    "lastSqlQuery": "",
+    "lastXssWarning": null,
+    "lastCsrfNote": null
+  }
+}

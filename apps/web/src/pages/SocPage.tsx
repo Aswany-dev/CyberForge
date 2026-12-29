@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { ShieldAlert } from 'lucide-react';
-import type { AlertStatus } from '@cyberforge/sim-core';
+import type { AlertStatus } from '../types/sim';
 import { useCyberForge } from '../context/CyberForgeContext';
 import { AttackChainViz } from '../components/AttackChainViz';
 import { api } from '../api';
